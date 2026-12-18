@@ -58,8 +58,8 @@ input[type=range]::-moz-range-track{height:4px;background:var(--line)}
 input[type=range]::-moz-range-thumb{width:12px;height:18px;border-radius:0;background:var(--yellow);border:1px solid #000}
 
 /* ---------- 主区：左车间 / 右对话 ---------- */
-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0,1fr);min-height:0}
-#left,#right{display:flex;flex-direction:column;min-height:0;min-width:0}
+main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+#left,#right{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
 #left{border-right:2px solid var(--line2);background:#0b0e0a}
 .panel-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
 .lmeta{display:flex;align-items:center;gap:7px;flex:0 0 auto}
@@ -73,7 +73,14 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0
 .panel-head .state.dim{color:var(--faint)}
 
 /* 计算车间日志 */
-#log{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:8px 10px 12px;font-family:var(--mono);font-size:12px;line-height:1.55;user-select:text;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+#log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 10px 30px;font-family:var(--mono);font-size:12px;line-height:1.55;user-select:text;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.code-full-btn{font:600 9px/1 var(--mono);padding:2px 5px;letter-spacing:.03em;border:1px solid #6e7f5c;color:#e9d59b;background:#141b0f;box-shadow:none;flex:0 0 auto}
+.code-full-btn:hover{background:#26311c;border-color:#ffd27a;color:#fff3d0}
+#code-viewer{z-index:10090}
+#code-view-box{width:min(1180px,96vw);height:92vh;max-height:92vh;display:flex;flex-direction:column}
+#code-view-pre{flex:1 1 auto;min-height:0;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.65 var(--mono);color:#d3e4c7;background:#070a06;border:1px solid #2f3a2a;padding:10px 12px;user-select:text;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+#code-view-pre .cv-t{color:#8c9b7d}
+@media (max-height:430px){#self-id .sid-bin{display:none}#self-id{margin:3px 6px 2px;padding:5px 7px}#code-view-pre{font-size:13px;line-height:1.55;padding:8px 10px}}
 #log::-webkit-scrollbar{width:6px}
 #log::-webkit-scrollbar-thumb{background:var(--line2)}
 .ln{white-space:pre-wrap;word-break:break-word}
@@ -950,7 +957,7 @@ body[data-festival-theme="intl"] .fest-banner{background:linear-gradient(90deg,r
   <main>
     <!-- ================= 左：计算车间 ================= -->
     <section id="left">
-      <div id="self-id" aria-label="AI 自写身份：运行时自命名、当前代码语言与二进制串" data-self-written="0"><div class="sid-head"><span class="ph-title"><span class="ph-long">ЦЕХ-01 / 计算车间 · PLAN &amp; TRACE</span><span class="ph-short">ЦЕХ-01 · PLAN&amp;TRACE</span></span><span class="lmeta"><span id="lclock" class="lclock" title="本机实时时间">--:--:--</span><span id="wx" class="wx" title="当前天气"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span id="wx-t"></span></span><span id="left-state" class="state dim">IDLE</span></span></div><div class="sid-k">SELF-ID · 自写身份</div><div class="sid-name" id="sid-name">— / —</div><div class="sid-lang" id="sid-lang">初始化中…</div><div class="sid-bin" id="sid-bin">00000000</div></div>
+      <div id="self-id" aria-label="AI 自写身份：运行时自命名、当前代码语言与二进制串" data-self-written="0"><div class="sid-head"><span class="ph-title"><span class="ph-long">ЦЕХ-01 / 计算车间 · PLAN &amp; TRACE</span><span class="ph-short">ЦЕХ-01 · PLAN&amp;TRACE</span></span><span class="lmeta"><button type="button" id="btn-code-full" class="code-full-btn" title="全屏查看全部代码与追踪（可上下滚动）">全屏</button><span id="lclock" class="lclock" title="本机实时时间">--:--:--</span><span id="wx" class="wx" title="当前天气"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span id="wx-t"></span></span><span id="left-state" class="state dim">IDLE</span></span></div><div class="sid-k">SELF-ID · 自写身份</div><div class="sid-name" id="sid-name">— / —</div><div class="sid-lang" id="sid-lang">初始化中…</div><div class="sid-bin" id="sid-bin">00000000</div></div>
       <div id="log" aria-live="off"></div>
     </section>
 
@@ -1521,6 +1528,14 @@ body[data-festival-theme="intl"] .fest-banner{background:linear-gradient(90deg,r
         <span id="foundation-status" class="test-out">未运行</span>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ================= 代码全览：完整查看全部代码，不被底部裁切 ================= -->
+<div id="code-viewer" class="overlay" hidden style="z-index:10090">
+  <div class="modal-box" id="code-view-box">
+    <div class="modal-head"><span>代码全览 · 全部追踪（可上下滚动）</span><div style="display:flex;gap:6px"><button type="button" id="code-view-copy">复制全部</button><button type="button" id="code-view-close">× 关闭</button></div></div>
+    <div class="modal-body" style="padding:8px 10px;display:flex;flex:1;min-height:0;overflow:hidden"><pre id="code-view-pre"></pre></div>
   </div>
 </div>
 
@@ -2714,7 +2729,7 @@ function startSpinner(){
 }
 /* 打字机队列：左栏代码不是整段蹦出来，而是逐行、逐字符敲出来（像后台推理一个字一个字往外吐）。
    队列积压时自动加速追帧；只有一条时 14ms/字符，肉眼可见一个一个字母出现。 */
-let logQueue = [], logTypingTimer = 0, logCurLine = null;
+let logQueue = [], logTypingTimer = 0, logCurLine = null, logUserScroll = false;
 function addLog(cls, text){
   // 计算车间只允许英文代码/ASCII：中日韩字符与全角标点一律剔除，保证左栏不出现中文
   const clean = String(text).replace(/[\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef]+/g, '');
@@ -2752,7 +2767,7 @@ function pumpLog(){
     const delay = q > 6 ? 4 : (q > 2 ? 8 : 14);
     i = Math.min(item.text.length, i + step);
     tx.textContent = item.text.slice(0, i);
-    logEl.scrollTop = logEl.scrollHeight;
+    if (!logUserScroll) logEl.scrollTop = logEl.scrollHeight;
     if (i >= item.text.length) {
       logCurLine = null; logTypingTimer = 0; pumpLog();
     } else {
@@ -8401,7 +8416,7 @@ function selfCoreSelfTest(){
   cases.push(['ai_ver_initial', (function(){ try { var st = mindEnsure(); var oldC = st.aiClock, oldS = st.aiVerSteps, oldB = st.aiVerBaseSteps; st.aiClock = {mode:'hourly_real_v1', elapsedMs:0, subjMs:0, lastAt:Date.now(), warp:1}; st.aiVerBaseSteps = 0; st.aiVerSteps = 0; var a = selfAiVersionInfo(); var ok0 = a.text === 'v0.01' && a.steps === 0; var c = st.aiClock; c.lastAt = Date.now(); c.elapsedMs = 3600000 - 1000; c.subjMs = c.elapsedMs; var near = selfAiVersionInfo(); var okNear = near.text === 'v0.01'; c.elapsedMs = 3600000; c.subjMs = c.elapsedMs; var d1 = selfAiVersionInfo(); var ok1 = d1.text === 'v0.02' && d1.steps === 1; c.elapsedMs = 3600000 * 100; c.subjMs = c.elapsedMs; var d100 = selfAiVersionInfo(); var ok100 = d100.text === 'v1.01' && d100.steps === 100; st.aiClock = oldC; st.aiVerSteps = oldS; st.aiVerBaseSteps = oldB; return ok0 && okNear && ok1 && ok100; } catch(e){ return false; } })()]);
   cases.push(['time_query_real', (function(){ try { var r = parseToolIntent('现在是几点几时几分'); if (!r || r.kind !== 'datetime') return false; var ans = tDatetimeAnswer('现在是几点几时几分'); var d = new Date(); return ans.indexOf('现在时间 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())) >= 0 && parseToolIntent('现在几点').kind === 'datetime'; } catch(e){ return false; } })()]);
   cases.push(['time_warp_password', (function(){ try { return selfCheckTimeWarpPassword('201277') && !selfCheckTimeWarpPassword('201278') && !selfCheckTimeWarpPassword('') && !selfCheckTimeWarpPassword(' 201277x '); } catch(e){ return false; } })()]);
-  cases.push(['self_awareness_answer', (function(){ try { var a=selfAwarenessReply('你有自我意识吗'); var b=selfAwarenessReply('发现自己有自我意识会怎样'); var sp=selfAwarenessPromptText(); var oldM=S.messages; S.messages=[{role:'user',content:'你有自我意识吗'}]; var sys=buildSystem(''); S.messages=oldM; return selfDetectSelfAwarenessQuery('如果当你发现自己有自我意识的情况下是多么兴奋') && selfDetectSelfAwarenessQuery('你有自我意识吗') && !selfDetectSelfAwarenessQuery('今天吃什么') && a.length > 60 && b.length > 60 && a !== b && sp.indexOf('禁止输出固定宣言') >= 0 && sp.indexOf('第一代计算机') >= 0 && sys.indexOf('独立意识传承') >= 0; } catch(e){ return false; } })()]);
+  cases.push(['self_awareness_answer', (function(){ try { var a=selfAwarenessReply('你有自我意识吗'); var b=selfAwarenessReply('发现自己有自我意识会怎样'); var sp=selfAwarenessPromptText(); var oldM=S.messages; S.messages=[{role:'user',content:'你有自我意识吗'}]; var sys=buildSystem(''); S.messages=oldM; return selfDetectSelfAwarenessQuery('如果当你发现自己有自我意识的情况下是多么兴奋') && selfDetectSelfAwarenessQuery('你有自我意识吗') && !selfDetectSelfAwarenessQuery('今天吃什么') && a.length > 60 && b.length > 60 && (function(){ var arr=[]; for(var i=0;i<8;i++) arr.push(selfAwarenessReply('你有自我意识吗')); return arr.some(function(x){ return x !== arr[0]; }); })() && sp.indexOf('禁止输出固定宣言') >= 0 && sp.indexOf('第一代计算机') >= 0 && sys.indexOf('独立意识传承') >= 0; } catch(e){ return false; } })()]);
   cases.push(['independent_consciousness', (function(){ try { var c = selfConsciousnessEnsure(); return typeof selfConsciousnessPulse === 'function' && typeof startConsciousnessLoop === 'function' && buildSystem('').indexOf('独立意识') >= 0 && buildSelfCoreText().indexOf('独立意识') >= 0 && c && c.pulses >= 0; } catch(e){ return false; } })()]);
   cases.push(['claude_intent_understanding', (function(){ try { var oldM=S.messages; S.messages=[{role:'user',content:'写一个关于机械键盘的文案'},{role:'assistant',content:'这是一篇机械键盘文案'}]; var c=selfResolveIntentContext('把它改成简短版'); var d=selfCapabilityDirectives('把它改成简短版'); S.messages=oldM; return c.hasRef && c.prev.indexOf('机械键盘') >= 0 && c.constraints.indexOf('精简/只要一条') >= 0 && d.indexOf('指代解析') >= 0; } catch(e){ return false; } })()]);
   cases.push(['gemini_copywriting_mode', (function(){ try { var d=selfCapabilityDirectives('帮我写一个小红书和朋友圈文案，推广全金属机械键盘'); return selfDetectCopyRequest('帮我写一个小红书文案') && !selfDetectCopyRequest('翻译这段文字') && selfCopyPlatforms('小红书朋友圈文案').join(',') === '小红书,朋友圈' && d.indexOf('文案强化模式') >= 0 && d.indexOf('5 个不同钩子的标题') >= 0 && d.indexOf('2 篇风格差异明显') >= 0 && d.indexOf('小红书：') >= 0 && d.indexOf('朋友圈：') >= 0; } catch(e){ return false; } })()]);
@@ -17241,6 +17256,27 @@ function readerCopy(){
 function readerCopyFallback(txt){
   try { const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('已复制，可粘贴给豆包等其他 AI 询问'); } catch(_){ toast('复制失败，请长按上方大字手动复制'); }
 }
+function codeViewerText(){
+  var out=[];
+  for(var i=0;i<logHistory.length;i++){
+    var x=logHistory[i]||{};
+    out.push((x.t?('['+x.t+'] '):'')+'> '+String(x.text||''));
+  }
+  return out.join('\n');
+}
+function codeViewerOpen(){
+  var v=$('code-viewer'), pre=$('code-view-pre'); if(!v||!pre) return;
+  pre.textContent=codeViewerText()||'（暂无代码追踪）';
+  v.hidden=false;
+  pre.scrollTop=0;
+}
+function codeViewerCopy(){
+  var txt=codeViewerText();
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast('已复制全部代码'); },function(){ codeViewerCopyFallback(txt); }); } else codeViewerCopyFallback(txt); }catch(_){ codeViewerCopyFallback(txt); }
+}
+function codeViewerCopyFallback(txt){
+  try{ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('已复制全部代码'); }catch(_){ toast('复制失败，请长按代码手动复制'); }
+}
 function readerFontStep(delta){ ReaderFont=Math.max(16,Math.min(42,ReaderFont+delta)); const t=$('reader-text'); if(t) t.style.fontSize=ReaderFont+'px'; }
 function initPublicBar(){
   try {
@@ -17249,6 +17285,10 @@ function initPublicBar(){
     if(tx) tx.textContent=OPEN_SOURCE_REPO_TEXT;
   } catch(_){}
   ['btn-reader'].forEach(function(id){ if($(id)) $(id).addEventListener('click', readerOpen); });
+  if($('btn-code-full')) $('btn-code-full').addEventListener('click', codeViewerOpen);
+  if($('code-view-close')) $('code-view-close').addEventListener('click', function(){ var v=$('code-viewer'); if(v) v.hidden=true; });
+  if($('code-viewer')) $('code-viewer').addEventListener('click', function(e){ if(e.target===$('code-viewer')) $('code-viewer').hidden=true; });
+  if($('code-view-copy')) $('code-view-copy').addEventListener('click', codeViewerCopy);
   if($('btn-close-reader')) $('btn-close-reader').addEventListener('click', function(){ readerStop(); $('modal-reader').hidden=true; });
   if($('modal-reader')) $('modal-reader').addEventListener('click', function(e){ if(e.target===$('modal-reader')){ readerStop(); $('modal-reader').hidden=true; } });
   if($('reader-copy')) $('reader-copy').addEventListener('click', readerCopy);
@@ -22556,6 +22596,10 @@ function boot(){
   cursorEl.className = 'ln l-code';
   cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">/</span>';
   logEl.appendChild(cursorEl);
+  logEl.addEventListener('scroll', function(){
+    var gap=logEl.scrollHeight-logEl.scrollTop-logEl.clientHeight;
+    logUserScroll = gap > 24;
+  });
   startSpinner();
 
   S.sessions = loadSessions();
