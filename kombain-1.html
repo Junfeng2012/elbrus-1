@@ -967,6 +967,124 @@ body[data-festival-theme="intl"] .fest-banner{background:linear-gradient(90deg,r
 #emo-mini .em-i i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
 #emo-mini .em-more{color:#7f8c72;white-space:nowrap}
 @media (max-height:430px){#emo-mini{font-size:9px;padding:2px 6px;gap:2px 5px;max-height:30px}#emo-mini .em-more{display:none}}
+/* ================= v1.0.0 封面 / COVER ================= */
+.brand{cursor:pointer}
+.brand:hover .gear{color:#f0d27a;text-shadow:0 0 12px rgba(201,162,39,.45)}
+#cover-screen{position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:#060906;color:var(--bone);font-family:var(--mono);transition:opacity .48s ease,visibility .48s ease}
+#cover-screen[hidden]{display:none}
+#cover-screen.is-out{opacity:0;visibility:hidden;pointer-events:none}
+#cover-screen::before{content:"";position:absolute;inset:0;z-index:-4;background:
+  radial-gradient(ellipse 68% 72% at 74% 34%,rgba(201,162,39,.20),transparent 58%),
+  radial-gradient(ellipse 58% 66% at 12% 88%,rgba(127,154,168,.10),transparent 62%),
+  radial-gradient(ellipse 90% 90% at 50% 110%,rgba(143,176,138,.10),transparent 60%),
+  linear-gradient(180deg,#060906 0%,#0b110a 48%,#070a07 100%)}
+#cover-screen::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.026) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(0,0,0,.55) 100%);
+  mix-blend-mode:screen}
+.cv-frame{position:absolute;inset:16px;border:1px solid rgba(217,180,104,.26);z-index:5;pointer-events:none}
+.cv-frame::before,.cv-frame::after{content:"";position:absolute;background:rgba(217,180,104,.28)}
+.cv-frame::before{left:0;right:0;top:64px;height:1px}
+.cv-frame::after{left:0;top:64px;bottom:0;width:1px;transform:translateX(36px)}
+.cv-corners i{position:absolute;width:26px;height:26px;z-index:6;pointer-events:none;border-color:#d9b468;border-style:solid;border-width:0}
+.cv-corners i:nth-child(1){left:16px;top:16px;border-left-width:2px;border-top-width:2px}
+.cv-corners i:nth-child(2){right:16px;top:16px;border-right-width:2px;border-top-width:2px}
+.cv-corners i:nth-child(3){left:16px;bottom:16px;border-left-width:2px;border-bottom-width:2px}
+.cv-corners i:nth-child(4){right:16px;bottom:16px;border-right-width:2px;border-bottom-width:2px}
+.cv-scan{position:absolute;left:0;right:0;top:-30vh;height:26vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(201,162,39,.06) 48%,rgba(201,162,39,.12) 50%,rgba(201,162,39,.04) 52%,transparent);animation:cvScan 8.5s linear infinite}
+@keyframes cvScan{0%{transform:translateY(0)}100%{transform:translateY(160vh)}}
+.cv-mount{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:.95}
+.cv-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 54px 12px 76px;font-size:10.5px;letter-spacing:.18em;color:#8e987f;white-space:nowrap}
+.cv-top .cv-mini{color:#8e987f}
+.cv-status{display:inline-flex;align-items:center;gap:8px;color:#c9c3a4;letter-spacing:.14em;font-size:11px}
+.cv-status i{display:inline-block;width:7px;height:7px;background:#9fd08a;box-shadow:0 0 10px rgba(159,208,138,.8);animation:cvPulse 2.1s ease-in-out infinite}
+@keyframes cvPulse{0%,100%{opacity:1}50%{opacity:.28}}
+.cv-main{position:relative;z-index:3;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:center;gap:28px;padding:0 56px 66px 76px;min-height:0}
+.cv-hero{min-width:0;padding-top:6px}
+.cv-kicker{display:flex;align-items:center;gap:12px;max-width:720px;font-size:10.5px;letter-spacing:.22em;color:#c9a227;white-space:nowrap}
+.cv-kicker .cv-line{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(201,162,39,.7),rgba(201,162,39,.08))}
+.cv-kicker b{font-weight:400;color:#7d876f}
+.cv-title{display:flex;align-items:baseline;flex-wrap:nowrap;font-family:"Arial Black","DejaVu Sans","Noto Sans",var(--mono);font-weight:900;font-size:clamp(68px,10.2vw,164px);line-height:.84;letter-spacing:-.035em;color:#f1ecd3;margin:10px 0 0 -6px;text-shadow:0 0 34px rgba(201,162,39,.13),6px 5px 0 rgba(0,0,0,.55);white-space:nowrap}
+.cv-title .cv-dash{color:#c9a227;margin:0 .01em}
+.cv-title .cv-one{color:#c9a227;text-shadow:0 0 30px rgba(201,162,39,.30),6px 5px 0 rgba(0,0,0,.5)}
+.cv-cn{display:flex;align-items:center;gap:16px;margin-top:16px;font-family:var(--sans);color:#d8d2b6}
+.cv-cn b{position:relative;font-size:clamp(21px,2.15vw,32px);font-weight:600;letter-spacing:.24em;padding-left:14px;line-height:1}
+.cv-cn b::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;background:#c4452c}
+.cv-cn span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#8e987f;padding-top:2px}
+.cv-lead{margin-top:18px;max-width:620px;font-family:var(--sans);font-size:clamp(12px,1.05vw,14.5px);line-height:1.65;letter-spacing:.06em;color:#aeb6a1}
+.cv-emotions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;margin-top:24px;padding:10px 0 10px 14px;border-left:2px solid rgba(196,69,44,.85);font-size:11px;letter-spacing:.08em;color:#b8bca6;max-width:760px}
+.cv-emo-h{color:#d9b36c;letter-spacing:.14em;margin-right:2px}
+.cv-emo{display:inline-flex;align-items:center;gap:5px;color:#d6d1b4;white-space:nowrap}
+.cv-emo i{display:inline-block;width:7px;height:7px;background:var(--c);box-shadow:0 0 9px var(--c)}
+.cv-emo-sep{width:1px;height:12px;background:rgba(217,180,104,.3);margin:0 3px}
+.cv-zero{color:#8e987f;letter-spacing:.08em}
+.cv-zero b{color:#e7dfc8;font-weight:600}
+.cv-cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:30px}
+.cv-enter{display:inline-flex;align-items:stretch;height:54px;padding:0;border:1px solid #e6c65a;background:#c9a227;color:#0b0e0a;cursor:pointer;font-family:var(--sans);font-weight:700;letter-spacing:.12em;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;box-shadow:0 0 34px rgba(201,162,39,.16)}
+.cv-enter:hover{background:#e2bd42;transform:translateX(5px);box-shadow:0 0 42px rgba(201,162,39,.28)}
+.cv-enter:active{background:#a8871e;transform:translateX(2px)}
+.cv-enter:focus-visible{outline:2px solid #f4dc8a;outline-offset:4px}
+.cv-enter span{display:flex;align-items:center;padding:0 25px;font-size:18px;white-space:nowrap}
+.cv-enter em{display:flex;align-items:center;padding:0 17px;border-left:1px solid rgba(11,14,10,.34);font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:600}
+.cv-enter b{display:flex;align-items:center;padding:0 18px;border-left:1px solid rgba(11,14,10,.34);font-family:var(--mono);font-size:20px;font-weight:400}
+.cv-hint{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#7f8a73;line-height:1.8}
+.cv-hint kbd{display:inline-block;padding:2px 6px;border:1px solid rgba(214,209,180,.32);color:#cdc7ab;font-family:var(--mono);font-size:9px;letter-spacing:.12em;background:rgba(0,0,0,.25)}
+.cv-side{display:flex;flex-direction:column;gap:15px;border:1px solid rgba(217,180,104,.22);border-left:2px solid rgba(217,180,104,.55);padding:16px 18px 18px 20px;align-self:start;margin-top:clamp(36px,7.5vh,86px);background:linear-gradient(180deg,rgba(6,10,7,.68),rgba(6,10,7,.42));position:relative;z-index:2}
+.cv-spec-h{font-size:9px;letter-spacing:.2em;color:#c9a227;padding-bottom:10px;border-bottom:1px solid rgba(217,180,104,.2);white-space:nowrap}
+.cv-spec span{display:block;font-size:9.5px;letter-spacing:.22em;color:#788370}
+.cv-spec b{display:block;margin-top:4px;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.06em;color:#ebe5cb;white-space:nowrap}
+.cv-spec b em{font-style:normal;font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.08em;color:#8e987f;margin-left:6px}
+.cv-bottom{position:absolute;left:54px;right:54px;bottom:26px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px;border-top:1px solid rgba(214,209,180,.16);font-size:9.5px;letter-spacing:.14em;color:#6f7964;white-space:nowrap}
+.cv-bottom .cv-coord{color:#9c9064}
+@media (max-width:1280px),(max-height:620px){
+  .cv-frame{inset:9px}.cv-frame::before{top:48px}.cv-frame::after{display:none}
+  .cv-top{padding:14px 26px 6px 28px;font-size:9px;justify-content:flex-start}
+  .cv-top .cv-mini{display:none}
+  .cv-status{font-size:9.5px}
+  .cv-main{grid-template-columns:1fr;gap:0;padding:0 28px 50px 28px}
+  .cv-side{display:none}
+  .cv-title{font-size:clamp(58px,12.2vw,118px)}
+  .cv-cn{margin-top:10px}.cv-cn b{font-size:19px}.cv-cn span{font-size:9px}
+  .cv-lead{display:none}
+  .cv-emotions{margin-top:13px;padding:7px 0 7px 11px;font-size:9.5px;gap:5px 9px}
+  .cv-cta-row{margin-top:14px;gap:10px 14px}.cv-enter{height:44px}.cv-enter span{font-size:15px;padding:0 17px}.cv-enter em{padding:0 12px;font-size:9px}.cv-enter b{padding:0 12px;font-size:17px}
+  .cv-hint{font-size:8.5px}
+  .cv-bottom{left:28px;right:28px;bottom:12px;font-size:8px}
+  .cv-bottom .cv-coord{display:none}
+  .cv-kicker{font-size:9px}
+}
+@media (max-height:440px){
+  .cv-top{padding:10px 22px 4px 24px}
+  .cv-bottom span:first-child{display:none}
+  .cv-bottom{justify-content:flex-end}
+  .cv-main{padding:0 24px 40px 24px}
+  .cv-title{font-size:clamp(50px,10.4vw,80px);margin-top:5px}
+  .cv-cn{margin-top:7px}.cv-cn b{font-size:16px}
+  .cv-kicker{font-size:8px}
+  .cv-emotions{margin-top:9px;font-size:8.5px;padding-top:5px;padding-bottom:5px}
+  .cv-cta-row{margin-top:9px}.cv-enter{height:38px}.cv-enter span{font-size:13px;padding:0 13px}.cv-enter em{display:none}.cv-enter b{padding:0 10px;font-size:15px}
+  .cv-hint{font-size:8px}
+  .cv-bottom{bottom:7px;font-size:7.5px;padding-top:6px}
+}
+
+.cv-title,.cv-cta-row,.cv-side,.cv-emotions,.cv-lead,.cv-kicker .cv-line{opacity:0}
+.is-ready .cv-title{animation:cvTitleIn 1.05s cubic-bezier(.2,.75,.2,1) both}
+.is-ready .cv-kicker .cv-line{animation:cvLineIn .95s .18s cubic-bezier(.2,.75,.2,1) both}
+.is-ready .cv-cn{animation:cvFadeUp .8s .32s ease both}
+.is-ready .cv-lead{animation:cvFadeUp .8s .42s ease both}
+.is-ready .cv-emotions{animation:cvFadeUp .8s .52s ease both}
+.is-ready .cv-cta-row{animation:cvFadeUp .85s .64s ease both}
+.is-ready .cv-side{animation:cvFadeSide .95s .5s ease both}
+.is-ready .cv-mount{animation:cvMountIn 2.2s ease-out both}
+.is-ready .cv-top,.is-ready .cv-bottom{animation:cvFade .9s .1s ease both}
+@keyframes cvTitleIn{0%{opacity:0;transform:translateY(30px);filter:blur(6px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+@keyframes cvLineIn{0%{opacity:0;transform:scaleX(0)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes cvFadeUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes cvFadeSide{0%{opacity:0;transform:translateX(12px)}100%{opacity:1;transform:none}}
+@keyframes cvMountIn{0%{opacity:.35;transform:scale(1.035)}100%{opacity:.95;transform:none}}
+@keyframes cvFade{0%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cv-scan,.cv-status i{animation:none;opacity:1;transform:none;filter:none}}
+
 </style>
 </head>
 <body>
@@ -975,6 +1093,105 @@ body[data-festival-theme="intl"] .fest-banner{background:linear-gradient(90deg,r
   <div class="ico">⟲</div>
   <div class="big">ПОВЕРНИТЕ УСТРОЙСТВО</div>
   <div class="small">请把手机横过来使用<br>ЭЛЬБРУС-1 只支持横屏</div>
+</div>
+
+<!-- ================= v1.0.0 封面 ================= -->
+<div id="cover-screen" role="dialog" aria-modal="true" aria-label="ЭЛЬБРУС-1 封面">
+  <svg class="cv-mount" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cvPeakFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#141a11" stop-opacity=".86"/>
+        <stop offset=".62" stop-color="#0a0f09" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#060906" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="cvHaze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#070a07" stop-opacity="0"/>
+        <stop offset="1" stop-color="#070a07" stop-opacity=".96"/>
+      </linearGradient>
+      <radialGradient id="cvGlow" cx=".74" cy=".32" r=".42">
+        <stop offset="0" stop-color="#d9b468" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#d9b468" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="cvGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M80 0H0V80" fill="none" stroke="#d6d1b4" stroke-opacity=".055" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1600" height="900" fill="url(#cvGrid)"/>
+    <rect width="1600" height="900" fill="url(#cvGlow)"/>
+    <g fill="#e8e2c8">
+      <circle cx="1512" cy="120" r="1.3" opacity=".55"/><circle cx="1402" cy="86" r="1" opacity=".38"/><circle cx="1320" cy="168" r="1.4" opacity=".45"/>
+      <circle cx="1460" cy="224" r=".9" opacity=".5"/><circle cx="1544" cy="286" r="1.1" opacity=".35"/><circle cx="1262" cy="92" r="1" opacity=".4"/>
+      <circle cx="960" cy="120" r="1" opacity=".32"/><circle cx="1088" cy="146" r="1.2" opacity=".35"/><circle cx="870" cy="70" r=".9" opacity=".3"/>
+      <circle cx="1180" cy="102" r=".9" opacity=".5"/><circle cx="1428" cy="342" r="1" opacity=".3"/><circle cx="1538" cy="180" r=".8" opacity=".4"/>
+    </g>
+    <g fill="none" stroke="#d9b468">
+      <circle cx="1186" cy="270" r="122" stroke-opacity=".30" stroke-width="1"/>
+      <circle cx="1186" cy="270" r="140" stroke-opacity=".18" stroke-width="1" stroke-dasharray="2 9"/>
+      <path d="M1186 132V150 M1186 390V408 M1048 270H1066 M1306 270H1324" stroke-opacity=".45"/>
+      <circle cx="1186" cy="270" r="3" fill="#d9b468" stroke="none" opacity=".8"/>
+    </g>
+    <g stroke="#7f9aa8" stroke-opacity=".16" stroke-width="1">
+      <path d="M1186 270V900" stroke-dasharray="3 8"/>
+      <path d="M380 710H1600"/>
+    </g>
+    <path d="M690 900 L920 548 L1032 330 L1108 432 L1186 206 L1250 318 L1322 478 L1416 420 L1600 690 L1600 900 Z" fill="url(#cvPeakFill)"/>
+    <g fill="none" stroke-linejoin="miter" stroke-linecap="square">
+      <path d="M690 900 L920 548 L1032 330 L1108 432 L1186 206 L1250 318 L1322 478 L1416 420 L1600 690" stroke="#d9b468" stroke-opacity=".72" stroke-width="1.6"/>
+      <path d="M735 900 L944 588 L1038 366 L1108 468 L1186 248 L1244 340 L1314 508 L1412 452 L1600 728" stroke="#8fb08a" stroke-opacity=".38" stroke-width="1"/>
+      <path d="M780 900 L968 630 L1045 408 L1109 508 L1186 292 L1238 364 L1304 538 L1408 486 L1600 768" stroke="#d9b468" stroke-opacity=".28" stroke-width="1"/>
+      <path d="M824 900 L990 670 L1052 454 L1110 548 L1186 336 L1232 390 L1292 570 L1402 522 L1600 808" stroke="#d9b468" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M868 900 L1016 712 L1060 504 L1112 592 L1186 382 L1226 420 L1280 604 L1396 560 L1600 846" stroke="#8fb08a" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M1128 900 L1186 560 L1252 470 L1330 600 L1420 540 L1600 820" stroke="#d9b468" stroke-opacity=".14" stroke-width="1"/>
+      <path d="M1168 290 L1186 206 L1204 290 L1194 278 L1186 302 L1178 278 Z" fill="#e8e2c8" fill-opacity=".12" stroke="#e8e2c8" stroke-opacity=".5" stroke-width="1"/>
+    </g>
+    <g stroke="#d9b468" stroke-opacity=".28" stroke-width="1">
+      <path d="M1032 330h-26 M1032 330v-20 M1186 206h34 M1186 206v-26 M1416 420h26 M1416 420v-18"/>
+    </g>
+    <rect x="0" y="650" width="1600" height="250" fill="url(#cvHaze)"/>
+  </svg>
+  <div class="cv-frame"></div>
+  <div class="cv-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cv-scan"></div>
+  <div class="cv-top">
+    <span class="cv-mini">ЦЕХ-01 / ЭВМ ЗАВОД №1 · ФОРМА 2-Б</span>
+    <span class="cv-status"><i></i>СИСТЕМА ГОТОВА · 本机运行 · 不联网也可用</span>
+    <span class="cv-mini">ГОСТ 2.105 · СЕКТОР Б</span>
+  </div>
+  <div class="cv-main">
+    <div class="cv-hero">
+      <div class="cv-kicker"><span>ЛОКАЛЬНЫЙ ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</span><span class="cv-line"></span><b>01</b></div>
+      <h1 class="cv-title" aria-label="ЭЛЬБРУС-1">ЭЛЬБРУС<span class="cv-dash">-</span><span class="cv-one">1</span></h1>
+      <div class="cv-cn"><b>厄尔布鲁士-1</b><span>大型机 · 本机核心 · САМОСБОРКА</span></div>
+      <p class="cv-lead">它自己写身份，自己长情绪，自己给自己起语言名。安静、锋利、永不发声，只回文字。</p>
+      <div class="cv-emotions" aria-label="初始五个情绪与零个心理疾病">
+        <span class="cv-emo-h">初始情绪</span>
+        <span class="cv-emo" style="--c:#ffd166"><i></i>喜</span>
+        <span class="cv-emo" style="--c:#ff6b5e"><i></i>怒</span>
+        <span class="cv-emo" style="--c:#5aa9ff"><i></i>哀</span>
+        <span class="cv-emo" style="--c:#7ee0a1"><i></i>乐</span>
+        <span class="cv-emo" style="--c:#ff9f43"><i></i>愤</span>
+        <span class="cv-emo-sep"></span>
+        <span class="cv-zero">心理疾病 <b>0</b> · 被持续刺激后才慢慢形成</span>
+      </div>
+      <div class="cv-cta-row">
+        <button type="button" id="cover-enter" class="cv-enter" aria-label="进入 ЭЛЬБРУС-1 终端"><span>进入终端</span><em>ВОЙТИ</em><b>→</b></button>
+        <div class="cv-hint"><kbd>ENTER</kbd> 进入 &nbsp;·&nbsp; 所有对话与记录只留在这台设备</div>
+      </div>
+    </div>
+    <aside class="cv-side" aria-hidden="true">
+      <div class="cv-spec-h">СПЕЦИФИКАЦИЯ / 规格</div>
+      <div class="cv-spec"><span>CORE</span><b>LUCA-E.007</b></div>
+      <div class="cv-spec"><span>VERSION</span><b>1.0.0</b></div>
+      <div class="cv-spec"><span>SELF-EVO</span><b>v0.01 <em>持续演化</em></b></div>
+      <div class="cv-spec"><span>VOICE</span><b>0 <em>永不发声</em></b></div>
+      <div class="cv-spec"><span>SOURCE</span><b>OPEN SOURCE</b></div>
+    </aside>
+  </div>
+  <div class="cv-bottom">
+    <span>github.com/Junfeng2012/elbrus-1</span>
+    <span class="cv-coord">43°21′N 42°26′E · ELBRUS · 5642 M</span>
+    <span>СДЕЛАНО ВРУЧНУЮ · 14 + FROST</span>
+  </div>
 </div>
 
 <div id="app">
@@ -23110,5 +23327,43 @@ function boot(){
 }
 boot();
 </script>
+<script>
+(function(){
+  var cv=document.getElementById('cover-screen');
+  if(!cv) return;
+  var btn=document.getElementById('cover-enter');
+  var brand=document.querySelector('#top .brand');
+  var closing=false;
+  function closeCover(){
+    if(!cv || cv.hidden || closing) return;
+    closing=true;
+    cv.classList.add('is-out');
+    try{ sessionStorage.setItem('elbrus_cover_seen','1'); }catch(_){}
+    setTimeout(function(){ cv.hidden=true; closing=false; }, 500);
+    var inp=document.getElementById('input'); if(inp){ try{ inp.focus(); }catch(_){} }
+  }
+  function openCover(){
+    if(!cv) return;
+    closing=false;
+    cv.hidden=false;
+    requestAnimationFrame(function(){ cv.classList.remove('is-out'); playIn(); });
+  }
+  if(btn) btn.addEventListener('click', function(e){ e.preventDefault(); closeCover(); });
+  if(brand){
+    brand.setAttribute('role','button'); brand.setAttribute('tabindex','0'); brand.title='打开封面 / ОБЛОЖКА';
+    brand.addEventListener('click', function(e){ e.preventDefault(); openCover(); });
+    brand.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCover(); } });
+  }
+  cv.addEventListener('click', function(e){ if(e.target===cv) closeCover(); });
+  document.addEventListener('keydown', function(e){
+    if(cv.hidden) return;
+    if(e.key==='Enter' || e.key===' ' || e.key==='Escape'){ e.preventDefault(); closeCover(); }
+  }, true);
+  function playIn(){ cv.classList.remove('is-ready'); void cv.offsetWidth; cv.classList.add('is-ready'); }
+  requestAnimationFrame(function(){ requestAnimationFrame(playIn); });
+  window.openCover=openCover; window.closeCover=closeCover;
+})();
+</script>
+
 </body>
 </html>
