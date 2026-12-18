@@ -91,7 +91,7 @@
 RAW-MACHINE-0 → ASM-BOOT-1 → HIGH-COMPILER-2 → ORINARA-X.1.0 → …
 ```
 
-名字与自检、面板、介绍同步更新；具体实现见 `kombain-1.html` 中 `SELF_LANG_ROOT` 与 `selfLangAt()`。
+名字与自检、面板、介绍同步更新；具体实现见 `kombain-1.html` 中 `LUCA_LANG_NAME_ROOTS`、`lucaStageForSteps()` 与 `lucaDynamicLangAlias()`。
 
 ## 5. 自检记录
 
