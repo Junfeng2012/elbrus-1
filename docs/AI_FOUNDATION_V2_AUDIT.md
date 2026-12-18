@@ -98,3 +98,24 @@ RAW-MACHINE-0 → ASM-BOOT-1 → HIGH-COMPILER-2 → ORINARA-X.1.0 → …
 - `selfCoreSelfTest()`：110 项全部通过（`ok=true, n=110, fails=[]`）。
 - `foundationRunSelfCheck()`：PASS；`AI_GAP_REGISTRY` 共 52 项，其中 implemented 28、seed 24。
 - 底座登记、面板、系统提示与宣传片口径一致：10 条公开审计 / 28 项已落地 / 24 个未来初始接口。
+
+
+## 6. 人民声音与开源种子（v2.1）
+
+### 人民声音（12 组）
+
+覆盖：187,098 条公开访谈、1,334 份问卷、6,000+ 条评论、98.6 万件投诉、4,000+ 名师生调查、7 大聊天机器人跨平台帖文、Threads 100 万+ 条帖文、1,087 条经核验投诉。
+
+主要来自：公开访谈汇总、中国青年报社调查（74.8% 被 AI 哄舒服 / 45.7% 一质疑就改口）、小红书吐槽帖汇总、中消协 2026 上半年投诉（98.6 万件）、隐私与信任调查、麦可思/清华新媒体报告、青年使用与门槛调研、豆包公开问题库、ACM CHI 2026 跨模型讨论、Threads 反强制 AI 抗议、ChatGPT 投诉汇编、中老年低门槛反馈。应用内 `AI_PUBLIC_VOICE` 保存了每组的来源、发现与匿名示例。
+
+### 开源种子（全部 MIT）
+
+| 种子 | 作者 | 来源 | 内置内容 |
+| --- | --- | --- | --- |
+| micrograd | Andrej Karpathy | https://github.com/karpathy/micrograd | 原始 engine.py + 纯 JS 标量反向传播移植 |
+| Natural Porter | Chris Umbel / NaturalNode | https://github.com/NaturalNode/natural | Porter Stemmer 原始 JS 实现 |
+| nanoGPT | Andrej Karpathy | https://github.com/karpathy/nanoGPT | 原始 model.py（16,345 字符）|
+| minGPT | Andrej Karpathy | https://github.com/karpathy/minGPT | 原始 mingpt/model.py（14,686 字符）|
+| llama2.c | Andrej Karpathy | https://github.com/karpathy/llama2.c | 原始 run.c（38,541 字符）|
+
+许可证均为 MIT：可自由使用、修改、再发布，保留版权与许可声明即可，作者不追究。
