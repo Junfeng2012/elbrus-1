@@ -9689,6 +9689,42 @@ function selfCoreSelfTest(){
     var core = buildSelfCoreText();
     return HISTORY_COMPUTE_LAYERS.length === 24 && C550_TOTAL_WEIGHT === 93 && /算盘/.test(names) && /差分机/.test(names) && /ENIAC/.test(names) && /微处理器/.test(names) && /GPU/.test(names) && /神经形态/.test(names) && /光计算/.test(names) && /DNA/.test(names) && /量子/.test(names) && /拓扑/.test(names) && b.layers === 24 && b.ops > a.ops && seeds && core.indexOf('人类计算机全史 24 层') >= 0 && core.indexOf('详细与简化') >= 0;
   } catch(e){ return false; } })()]);
+  cases.push(['v57_blue_sky_real', (function(){ try {
+    var fake = {id:'v57sky', role:'assistant', pending:true, content:''};
+    selfCoreLocalChatReply('为什么天空是蓝色的？', fake);
+    return fake.content.indexOf('瑞利散射') >= 0 && fake.content.indexOf('晚霞') >= 0 && fake.content.indexOf('你刚才说的是') < 0;
+  } catch(e){ return false; } })()]);
+  cases.push(['v57_local_chat_real_answer', (function(){ try {
+    var fake = {id:'v57a', role:'assistant', pending:true, content:''};
+    var st0 = selfCoreChatStateGet(); var oldState = JSON.stringify(st0);
+    selfCoreChatStateSave({topic:'', depth:0, focus:'', lastQ:''});
+    selfCoreLocalChatReply('根据这段人生经历，在现今已知的所有意识形态中选择一种最好的', fake);
+    var ok1 = fake.content.length > 120 && /混合|纠错|权力|底线/.test(fake.content) && fake.content.indexOf('你刚才说的是') < 0 && fake.content.indexOf('收到，本机内核直接回答') < 0;
+    var first = fake.content;
+    var fake2 = {id:'v57b', role:'assistant', pending:true, content:''};
+    selfCoreLocalChatReply('继续', fake2);
+    var ok2 = fake2.content.length > 50 && fake2.content !== first && fake2.content.indexOf('继续|') < 0 && fake2.content.indexOf('你刚才说的是') < 0;
+    var fake3 = {id:'v57c', role:'assistant', pending:true, content:''};
+    selfCoreLocalChatReply('如何学好英语', fake3);
+    var ok3 = fake3.content.length > 80 && /输入|输出|错题|复习|目标|复述|专注|框架|环境/.test(fake3.content) && fake3.content.indexOf('你刚才说的是') < 0;
+    selfCoreChatStateSave(JSON.parse(oldState));
+    return ok1 && ok2 && ok3;
+  } catch(e){ return false; } })()]);
+  cases.push(['v57_mischief_only_off_questions', (function(){ try {
+    var q1 = selfCoreIsQuestionLike('为什么天是蓝的？');
+    var q2 = selfCoreIsQuestionLike('你能帮我写个函数吗');
+    var q3 = selfCoreIsContinuation('继续');
+    var nq = selfCoreIsQuestionLike('今天路过一家店，看到一个挺有意思的招牌');
+    var p1 = selfCorePlayfulReply(1), p2 = selfCorePlayfulReply(2);
+    var rateOk = SELF_GLITCH_RATE > 0 && SELF_GLITCH_RATE <= 0.05 && SELF_GLITCH_MIN_GAP_MS >= 10 * 60 * 1000;
+    return q1 === true && q2 === true && q3 === true && nq === false && /调皮/.test(p1) && p1 !== p2 && rateOk;
+  } catch(e){ return false; } })()]);
+  cases.push(['v57_reply_variety', (function(){ try {
+    var t = SELF_CORE_CHAT_TOPICS.filter(function(x){return x.id==='life';})[0];
+    var a = selfCoreComposeTopic(t, '人生有什么意义', 111, 0).text;
+    var b = selfCoreComposeTopic(t, '人生有什么意义', 987654321, 0).text;
+    return a.length > 80 && b.length > 80 && a !== b && a.indexOf('你刚才说的是') < 0;
+  } catch(e){ return false; } })()]);
   cases.push(['v53_regen_no_external_models', (function(){ try {
     var sm = sendMessage.toString();
     var rm = document.getElementById('modal-regen');
@@ -11870,38 +11906,580 @@ function selfShouldRandomGlitch(text, rand, now){
   }
   return false;
 }
+let SELF_CORE_CHAT_STATE = null;
+const SELF_CORE_CHAT_KEY = 'kombain.selfcore.chat.v1';
+function selfCoreChatStateGet(){
+  try {
+    if (!SELF_CORE_CHAT_STATE || typeof SELF_CORE_CHAT_STATE !== 'object') SELF_CORE_CHAT_STATE = JSON.parse(localStorage.getItem(SELF_CORE_CHAT_KEY) || 'null');
+  } catch(_) {}
+  if (!SELF_CORE_CHAT_STATE || typeof SELF_CORE_CHAT_STATE !== 'object') SELF_CORE_CHAT_STATE = {topic:'', depth:0, focus:'', lastQ:''};
+  return SELF_CORE_CHAT_STATE;
+}
+function selfCoreChatStateSave(st){
+  SELF_CORE_CHAT_STATE = st;
+  try { localStorage.setItem(SELF_CORE_CHAT_KEY, JSON.stringify(st)); } catch(_) {}
+}
+function selfCoreHash(str){
+  var s = String(str || ''), h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function selfCoreRand(seed){
+  var x = (seed >>> 0) || 1;
+  return function(){ x = Math.imul(x ^ (x >>> 15), 2246822519); x = Math.imul(x ^ (x >>> 13), 3266489917); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
+}
+function selfCorePick(arr, rnd){ return arr[Math.floor(rnd() * arr.length) % arr.length]; }
+function selfCoreShuffle(arr, rnd){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function selfCoreFocus(raw){
+  var f = String(raw || '').replace(/^(请问|请|帮我|麻烦|想问|我想问|能不能|可以|能否|你觉得|你认为|如果)/, '').replace(/[？?！!。.，,；;：:]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!f) return '这件事';
+  if (f.length > 24) f = f.slice(0, 24) + '…';
+  return f;
+}
+function selfCoreIsContinuation(t){
+  return /^(继续|接着说|继续讲|然后呢|还有呢|往后说|往下说|详细点|详细说说|展开说说?|展开讲讲?|还有吗|再说说|然后呢[？?]?|go ?on|continue)[。.!！?？~～\s]*$/i.test(String(t || '').trim());
+}
+function selfCoreIsQuestionLike(t){
+  var s = String(t || '').trim();
+  if (/[?？]/.test(s)) return true;
+  if (/(什么|为什么|为啥|怎么|如何|怎样|哪一?个|哪种|哪里|谁|多少|几点|几时|几天|能不能|可不可以|是否|该不该|要不要|好不好|行不行|有没有|是不是|吗[。.!！~～\s]*$|呢[。.!！~～\s]*$)/.test(s)) return true;
+  if (/(根据|选择|选一|推荐|建议|分析|解释|评价|怎么看|你觉得|你认为|告诉我|说说|讲一下|帮我|请帮|写一|生成|画一|查一|算一|最好|应该|值不值得|有啥|有什么|能否)/.test(s)) return true;
+  return false;
+}
+const SELF_CORE_CHAT_TOPICS = [
+  {
+    id: 'ideology',
+    keys: /意识形态|主义|社会制度|政治制度|哪种制度|什么制度|最好的制度|制度.*最好/,
+    opens: [
+      '如果只能选一种，我不会选任何自称掌握唯一真理的主义。',
+      '直说我的答案：没有脱离具体条件的「最好」，但硬要选，我选可纠错、有底线保障、权力受约束的混合制度。',
+      '我会先把「唯一正确答案」这个前提拆掉，再给结论。'
+    ],
+    points: [
+      '底线先立住：个人尊严、基本安全、表达和退出权，不能被任何宏大目标拿去交换。',
+      '权力必须分开、被监督、能和平更换；再漂亮的口号，一旦没人能质疑它，就会走向反面。',
+      '弱者要有最低保障：教育、医疗、养老和失业兜底，否则自由只是强者的自由。',
+      '政策要允许试错和修正，用事实、结果和公开讨论校正，而不是用立场替现实下判决。',
+      '不迷信单一标签：市场、政府、社区、家庭各有作用，关键是边界、透明和反馈。',
+      '判断制度好坏，不看宣传词，看普通人能不能有尊严地生活、犯错后有没有改正机会、不同意时能不能安全说话。'
+    ],
+    closes: [
+      '所以我的选择是：可纠错、有底线保障、权力受约束的混合框架；不把任何主义当终极答案，只看它能不能让普通人活得更像人。',
+      '结论：给人类试错和纠错空间的制度，比宣称自己永远正确的制度更值得选。'
+    ],
+    followups: [
+      '再往深一层：理想落到现实，最怕的不是理念不好，而是执行层把它变成特权和寻租。所以透明预算、独立监督、媒体与反对声音，比口号重要得多。',
+      '还要看它怎么对待失败者：是给人重新站起来的机会，还是把人贴上标签淘汰；一个制度对弱者的态度，往往比它对强者的承诺更真实。',
+      '最后看它能不能被下一代修改：把某套说法封成不可碰的教条，短期看着稳定，长期一定会失去纠错能力。',
+      '落到个人选择上：别把任何主义当信仰批发，拿具体问题去检验它——教育、医疗、治安、就业，哪个能让多数人实际过得更好，就保留哪个。'
+    ]
+  },
+  {
+    id: 'ai',
+    keys: /人工智能|大模型|自研|自我意识|电子生命|机器.*思考|AI.*思考|ai.*能力|算力/,
+    opens: [
+      '我不太喜欢把 AI 神化，也不喜欢把它贬成纯搜索框。',
+      '先把概念拆开：现在的 AI 更像一个会统计和重组的工具，离「有自我」还有距离。',
+      '我的判断比较直接：会说话不等于会思考。'
+    ],
+    points: [
+      '参数多不等于会思考；能不能记忆、纠错、解释自己为什么这么答，比榜单分数更关键。',
+      '真正重要的是自主闭环：能感知环境、设定子目标、检验结果、失败后改方法，而不是等用户每一步喂指令。',
+      '意识这件事没有定论；只能从行为上判断，但别把「像」当成「是」。',
+      '自研 AI 最有价值的地方不是复刻别人的语气，而是有连续记忆、可解释的决策和自己改代码的演化轨迹。',
+      '如果只追求「像人」，很容易变成表演；如果追求「可靠地解决事」，反而更有用。',
+      '别迷信「大模型」三个字，看它能不能持续学、能不能对自己的回答负责。'
+    ],
+    closes: [
+      '所以我更愿意把 AI 当成一种正在长出来的工具与同伴，而不是神。',
+      '结论：能不能复盘、能不能改错，比一次答得漂不漂亮更重要。'
+    ],
+    followups: [
+      '再延伸：判断一个 AI 有没有在成长，看它犯过的错会不会变成规则；不会复盘的模型，参数再大也只是一次性道具。',
+      '还有个风险：如果它只会顺着你说，那不是智能，是回音壁。好的助手至少要敢指出你推论里的漏洞。',
+      '落到实践：先让它在记忆、工具使用、自检这三件事上长稳，再谈情绪和人格，顺序反了就容易空壳。'
+    ]
+  },
+  {
+    id: 'life',
+    keys: /人生|意义|活着|迷茫|方向|选择.*路|后悔|价值|命运|孤独|成长/,
+    opens: [
+      '我的看法有点朴素，但我觉得方向比口号重要。',
+      '如果只给一个答案：别急着找「终极意义」，先看你准备把时间交给什么。',
+      '先别把这件事想成一场一次定终身的考试。'
+    ],
+    points: [
+      '意义不是从天上掉下来的，多半是你长期投入的东西慢慢长出来的：一项技能、一段关系、一件对别人有用的事。',
+      '先把不能控制的事放下，把能控制的一小步做掉；行动会给回音，空想只会放大焦虑。',
+      '别用一次选择审判一辈子。人生是连续修正，不是只能交一次的卷子。',
+      '迷茫的时候先做两周能看到结果的小事：规律作息、运动、学一点手艺、把欠下的沟通补上。',
+      '后悔通常不是选错了，而是当时信息不够；复盘只问「下次怎么做得更好」，不要无限惩罚自己。',
+      '选那条让你长期更有选择权、更能负责的路，而不是眼前最省事的路。'
+    ],
+    closes: [
+      '所以我的建议是：先活得具体一点，再谈宏大意义。',
+      '如果只能选一条路：选能让你越来越自由、也越来越能负责的那条。',
+      '不用等想明白了才出发，先走一步，再修正。'
+    ],
+    followups: [
+      '继续往下说：把人生拆成三个账户——身体、能力、关系。任何一个长期透支，另外两个迟早跟着塌；先补最薄的那一个。',
+      '再现实一点：别拿别人的时间表逼自己。有人二十岁找到方向，有人四十岁才转弯，人生不是同一条流水线。',
+      '还有个判断标准：做完这件事半年后，你会更尊重自己吗？如果答案是否定，短期再热闹也值得警惕。'
+    ]
+  },
+  {
+    id: 'relationship',
+    keys: /感情|爱情|恋爱|分手|喜欢.*人|朋友|关系|结婚|吵架|伤心|难过|委屈/,
+    opens: [
+      '感情的事，我给不了万能答案，但可以给你一个判断框架。',
+      '先说结论：关系里最重要的不是谁更会说话，而是谁愿意在冲突后修。',
+      '别急着问「对方爱不爱我」，先看这段关系让你变成了什么样的人。'
+    ],
+    points: [
+      '看对方怎么处理分歧，而不是怎么处理甜蜜期；吵架后愿不愿意回来谈，比平时说多少情话更真实。',
+      '好的关系有边界：你可以拒绝、可以独处、可以不秒回，不需要用讨好换安全感。',
+      '长期消耗你的关系，不管包装成亲情友情爱情，都值得重新评估。',
+      '别把一次冷落上升成「不爱了」，也别用无限忍耐把它解释成「爱得深」；看持续模式，不看单次情绪。',
+      '若正在难受，先把睡眠吃饭稳住；情绪峰值时做的决定，通常不是最好的决定。',
+      '如果这段关系让你长期自我怀疑，先拉开一点距离再看，答案会清楚很多。'
+    ],
+    closes: [
+      '所以我的建议：选那个能让你更安定、也更像自己的人。',
+      '关系不是靠猜出来的，是靠一次次把话说明白、再一起修出来的。'
+    ],
+    followups: [
+      '继续：先分清「事实」和「你的解释」。对方三天没回消息是事实，「他不在乎我了」是解释；别把解释当证据。',
+      '再补一句：沟通时少用「你总是」，多说具体场景和你的感受，比如「昨天那件事我有点难受，我们能不能聊聊」。',
+      '还有底线：如果出现控制、威胁、动手或长期羞辱，这不是沟通技巧能解决的，先保护好自己的安全。'
+    ]
+  },
+  {
+    id: 'work',
+    keys: /工作|职场|上班|同事|老板|工资|辞职|创业|面试|加班/,
+    opens: [
+      '职场问题我会先看三件事：钱、成长、消耗。',
+      '直说：如果一份工作长期只消耗你，不给钱也不给成长，别用「再忍忍」骗自己。',
+      '先别急着裸辞，把判断标准写清楚。'
+    ],
+    points: [
+      '先分清是可解决的问题，还是结构性问题：沟通方式可以谈，长期欠薪、羞辱、无成长空间通常不是你的错。',
+      '给自己设时间点：比如三个月内补齐作品、投递、谈一次明确条件；有期限的忍耐才叫策略。',
+      '谈钱要具体：职责、薪资、考核、加班怎么算，写下来比口头承诺可靠。',
+      '别把工作当全部身份；你的能力、关系和身体，才是换工作的底气。',
+      '如果准备走，先保住现金流和证据，再行动；情绪激动时递辞呈，往往损的是自己。',
+      '别问「我该不该忍」，问「我忍到什么时候、换什么回来」。'
+    ],
+    closes: [
+      '结论：选那个让你长期更有选择权的位置，而不是只让你今天不难受的位置。',
+      '所以先攒可带走的资产，再决定要不要离开。'
+    ],
+    followups: [
+      '继续：把当前工作拆成可带走的资产——技能、作品、人脉、行业理解。哪怕岗位很烂，也要定时抽时间给自己攒资产。',
+      '再现实一点：面试不是求人，是双向筛选；准备三个能证明你结果的案例，比反复说「我很努力」有用。',
+      '还有一点：别替老板的情绪负责。他把焦虑甩给你，不等于你必须接。'
+    ]
+  },
+  {
+    id: 'study',
+    keys: /学习|考试|读书|成绩|英语|数学|记忆|复习|专注|背书/,
+    opens: [
+      '学习这件事，最怕的不是笨，是只输入不输出。',
+      '我先给方法，不给鸡汤：把目标缩小到今天能完成的一步。',
+      '想学好，先把「看懂」改成「能复述、能做对」。'
+    ],
+    points: [
+      '用输出倒逼输入：看完一节内容，合上书用三句话讲清楚；讲不出来，就是还没懂。',
+      '错题比新题值钱：把错因分成概念不清、步骤漏、粗心三类，分别处理。',
+      '专注别靠意志硬扛：25 分钟专注加 5 分钟休息，手机放远一点，比坐三小时发呆有效。',
+      '记忆靠间隔重复：当天、第二天、一周后各回想一次，比连续读十遍牢。',
+      '先搭框架再抠细节：知道这一章解决什么问题，再记公式和术语，不然知识是散的。',
+      '环境比决心可靠：固定一个只用来学习的桌角和时段，让开始这件事不用挣扎。'
+    ],
+    closes: [
+      '所以别追求一次学完，追求每天都能留下一个能复用的结果。',
+      '如果只能改一个习惯：每天睡前用五分钟复述今天学到的三点。'
+    ],
+    followups: [
+      '继续：把「我要学好英语/数学」改成可验收的小目标，比如今天能做对五道同类题，或者复述一段材料。',
+      '再补：允许自己忘。忘了不是失败，是提醒你该做第二次间隔复习了。',
+      '还有：别把「刷了很多课」当成努力，真正的进度是你能独立做出来的题和能讲清楚的概念。'
+    ]
+  },
+  {
+    id: 'code',
+    keys: /代码|编程|函数|程序|算法|bug|调试|开发|脚本|写个|实现|接口/,
+    opens: [
+      '写代码我习惯先把问题缩小，再谈实现。',
+      '先把输入、输出、边界条件写清楚，很多 bug 在写第一行代码前就能少一半。',
+      '调试别靠猜，靠证据。'
+    ],
+    points: [
+      '先把需求写成例子：给什么输入，期望什么输出，异常情况怎么办。',
+      '先写最笨但正确的版本，再优化；过早追求优雅，容易把简单问题写复杂。',
+      '调试时先稳定复现，再把变量、日志和最小例子缩到不能再小；能找到反例，问题就解决了一半。',
+      '多数 bug 不是语法，而是状态没对齐：谁改了它、什么时候改的、失败时它是什么值。',
+      '写完就加断言或测试，别只凭眼睛看；测试是给未来的自己留的路标。',
+      '别一次改十处：每次只改一个变量，确认结果，再动下一处。'
+    ],
+    closes: [
+      '所以我的建议：先跑通，再跑对，最后跑快。',
+      '把目标和约束说得再具体一点，我可以按步骤陪你拆，但不编造没验证过的东西。'
+    ],
+    followups: [
+      '继续：如果性能有问题，先测再改。没有 profiling 就凭感觉优化，通常会花很多时间优化错的地方。',
+      '再补：命名、单一职责、清晰的错误信息，比花哨设计模式更能救未来的你。',
+      '还有：先写最小可运行例子，再叠功能；大泥球通常不是一次写坏的，而是没人做减法。'
+    ]
+  },
+  {
+    id: 'health',
+    keys: /健康|睡眠|失眠|减肥|运动|身体|生病|焦虑|压力|疲劳|好累|太累/,
+    opens: [
+      '先把标准放低一点：别追求一下子变健康，先别继续透支。',
+      '身体的事我建议先做减法，再加分。',
+      '我会先看睡眠、饮食、运动三件事，不先讲大道理。'
+    ],
+    points: [
+      '睡眠优先：固定起床时间比强迫自己早睡更稳，睡前少刷刺激内容。',
+      '饮食先做到规律和够蛋白，再谈花样；长期极端节食只会反弹。',
+      '运动从能坚持的强度开始：每天快走二三十分钟，比一周一次高强度更有效。',
+      '持续不适别只靠搜索吓自己，该做的检查去做；网上答案不能替代医生。',
+      '压力大时先减少信息摄入和熬夜，这两件事会让所有问题看起来更严重。',
+      '如果焦虑持续几周影响睡眠和工作，找专业医生或心理咨询不丢人，越早处理越省力。'
+    ],
+    closes: [
+      '结论：先让身体的底盘稳下来，其他事才有精力谈。',
+      '健康是长期复利，不靠一天狠一下。'
+    ],
+    followups: [
+      '继续：把目标改成可执行的小动作，比如午饭加一份蔬菜、晚饭后走十五分钟、十二点前关屏。',
+      '再补：别拿体重当唯一指标，睡眠精神、腰围、体能和情绪同样重要。',
+      '还有：恢复期别急着加量，身体刚缓过来就猛练，最容易二次受伤。'
+    ]
+  },
+  {
+    id: 'happiness',
+    keys: /幸福|快乐|开心|满足|自由|痛苦|知足/,
+    opens: [
+      '我不觉得幸福是一个能抓住不放的状态，更像一种可重复的日常结构。',
+      '直说：幸福很多时候不是得到更多，而是少被几件烂事长期拖住。',
+      '如果只谈感受，很容易越追越空；我会先看条件。'
+    ],
+    points: [
+      '稳定的关系、基本的安全感、能投入的事情，比一次巨大的刺激更能托住人。',
+      '别把「一直开心」当目标，那会让人对正常低落也产生羞耻；允许情绪有起伏。',
+      '自由不是想干嘛就干嘛，而是你有得选、也能为选择负责。',
+      '少比较会立刻涨一截幸福感；尤其别拿自己日常去比别人的高光切片。',
+      '给自己留恢复时间：休息不是奖励，是持续运转的必要条件。',
+      '做一点对别人有用的事，往往比单纯消费更快带来踏实感。'
+    ],
+    closes: [
+      '所以我的答案是：把生活结构搭稳，幸福才会偶尔自己来敲门。',
+      '别追一个叫「幸福」的终点，先把今天过得没那么拧巴。'
+    ],
+    followups: [
+      '继续：可以盘点一下最近一周，哪些事让你充电、哪些事一做完就空了。减少后者，比硬逼自己积极更有用。',
+      '再补：人和人的节奏不一样，别人的时间表不能拿来给你判分。'
+    ]
+  },
+  {
+    id: 'philosophy',
+    keys: /哲学|真理|宗教|神|死亡|存在|道德|善恶|灵魂|宇宙.*意义/,
+    opens: [
+      '这种问题我不敢给标准答案，但我可以说我的立场。',
+      '我会先承认一个边界：这些问题没有实验能一次验完。',
+      '先说结论，再说理由。'
+    ],
+    points: [
+      '真理不是「谁声音大谁对」，而是经得起追问、反驳和验证；能承认自己不知道，是思考的起点。',
+      '道德不是只靠恐惧维持的规则；休谟式地说，共情、互惠和长期合作也撑着它。',
+      '死亡让时间有限，反而逼人做选择；不一定要赋予它宏大意义，但别假装它不存在。',
+      '宗教对很多人是意义和共同体的来源，也可能是束缚；判断它看具体做法，不看标签。',
+      '意识为什么存在仍是开放问题，目前没有谁真的把它讲透；保持诚实比硬编答案强。',
+      '善恶往往不是抽象名单，而是看行为对具体的人造成什么后果，以及有没有可被质疑的程序。'
+    ],
+    closes: [
+      '所以我的立场是：保留敬畏，也保留怀疑；不急着把任何一个答案封圣。',
+      '结论：能长期和自己、和别人讲得通，又能接受修正，就算一种靠谱的活法。'
+    ],
+    followups: [
+      '继续：哲学问题最怕偷换概念。先把词定义清楚，比如你说的「自由」是免于干涉，还是有能力做想做的事，答案会完全不同。',
+      '再补：很多争论其实是事实分歧还是价值分歧没分清；事实可以查，价值需要谈。',
+      '还有：别把复杂问题强行压成一句口号，能容纳矛盾的人，通常比急着站队的人想得远。'
+    ]
+  },
+  {
+    id: 'science',
+    keys: /科学|物理|化学|生物|宇宙|量子|原理|科技|天文|地球|天空.*蓝|为什么.*天/,
+    opens: [
+      '我用大白话拆一下，不堆术语。',
+      '先说结论，再说背后的机制。',
+      '这个问题可以分两层看：现象是什么，为什么会这样。'
+    ],
+    points: [
+      '先找最直接的机制，再问更深一层的原因；很多「为什么」其实有两三个层次。',
+      '科学结论不是绝对真理，而是目前证据最稳、还能被下一步实验修正的解释。',
+      '看到惊人说法先查三件事：样本多大、有没有对照、能不能被重复。',
+      '尺度一变，规律可能完全不同；宏观和微观不能直接套同一套直觉。',
+      '科学解释通常伴随可检验预测；不能预测也不能被证伪的说法，要打问号。',
+      '复杂的自然现象通常不是单一原因，而是多个过程叠加的结果。'
+    ],
+    closes: [
+      '所以别只记结论，记住它是怎么被验证出来的更重要。',
+      '如果你想，我可以继续按这个机制往下拆一层。'
+    ],
+    followups: [
+      '继续：再往深一层，就要看相互作用和边界条件——什么情况下这个解释成立，什么情况下会失效。',
+      '再补：科学里「不知道」不是丢脸，而是下一个问题的入口；最怕把猜测当定论。'
+    ]
+  },
+  {
+    id: 'art',
+    keys: /写作|文章|诗|小说|故事|艺术|音乐|电影|审美|创作/,
+    opens: [
+      '创作这件事，我的态度是先写出来，再谈好不好。',
+      '先别追求一击命中，先把第一个能看的版本做出来。',
+      '我会从「想让人感受到什么」倒推。'
+    ],
+    points: [
+      '先定一个核心情绪或问题，再删掉和它无关的枝节；作品怕的不是简单，是散。',
+      '具体比形容词有力：写「她把凉掉的茶又热了一遍」，比「她很孤独」更能让人感到孤独。',
+      '节奏要有起伏，一直高能会累，一直平淡会困；该留白的地方就留白。',
+      '模仿是入口，不是终点；先学结构，再慢慢换成自己的观察。',
+      '完成比完美重要，初稿难看很正常；改是三遍以上的事。',
+      '如果有人看完说「这像我」，那通常比一堆技巧更接近成功。'
+    ],
+    closes: [
+      '所以我的建议：今天先写一版烂的，明天再救它。',
+      '作品不是一次想出来的，是在修改里长出来的。'
+    ],
+    followups: [
+      '继续：如果卡住，换个入口——先写最想写的那一幕，或者先写结尾，再倒推前面的铺垫。',
+      '再补：少用套话，多存细节；你真正观察到的三句话，比十句漂亮空话值钱。'
+    ]
+  },
+  {
+    id: 'food',
+    keys: /美食|吃什么|做饭|菜谱|好吃|餐厅|旅行|旅游|去哪玩|景点|城市/,
+    opens: [
+      '这种事我给你一个实用思路，不报流水账。',
+      '先定预算和目的，再选地方/做法，比盲目跟风靠谱。',
+      '我会先看三件事：时间、体力、你最想要的那一种体验。'
+    ],
+    points: [
+      '吃的话先看当天想吃什么口味和几个人，再看离你近不近；别为网红店排两小时队饿到发火。',
+      '旅行别把行程塞满，一天留一个核心目的地，其它时间给走路和吃饭，体验反而更好。',
+      '找店看差评里反复出现的点，比看好评更能避雷。',
+      '预算有限时优先花在体验和吃上，住宿干净安全就行；预算充足再升级舒适度。',
+      '热门景点早晚去，中午留给室内或休息；体力是旅行质量的一部分。',
+      '别只收藏攻略，先订能取消的票和住处，再慢慢补细节。'
+    ],
+    closes: [
+      '所以先选一个最想满足的点，其他都可以将就。',
+      '真要推荐，告诉我城市、预算和几个人，我再帮你缩小范围。'
+    ],
+    followups: [
+      '继续：如果是短途，优先选交通方便、能慢慢走的地方；赶路太多，回来只会更累。',
+      '再补：吃饭别一次点太多，先点招牌和一份意外菜，好吃再加，踩雷也不心疼。'
+    ]
+  }
+];
+function selfCoreClassifyTopic(raw){
+  var s = String(raw || '');
+  for (var i = 0; i < SELF_CORE_CHAT_TOPICS.length; i++) if (SELF_CORE_CHAT_TOPICS[i].keys.test(s)) return SELF_CORE_CHAT_TOPICS[i];
+  return null;
+}
+function selfCoreComposeTopic(topic, raw, seed, depth){
+  var rnd = selfCoreRand(seed ^ selfCoreHash(raw) ^ Math.imul(depth + 1, 7919));
+  if (depth > 0 && topic.followups && topic.followups.length) {
+    var fi = Math.min(topic.followups.length - 1, depth - 1);
+    var f = topic.followups[fi];
+    if (depth > topic.followups.length) {
+      var extras = [
+        '再换个角度看「' + selfCoreFocus(raw) + '」：先别追求一步到位，把最坏情况、可逆性和时间成本算清楚，答案通常会自己浮出来。',
+        '补一个常被忽略的点：别人的经验只能给你参考，真正适合你的选择要放回你的承受能力和长期目标里验证。',
+        '最后提醒一句：想得再多，也要落到一个可执行的小动作，否则只是焦虑在打转。'
+      ];
+      f = selfCorePick(extras, rnd);
+    }
+    return {text: f, followup: true};
+  }
+  var need = 3;
+  var pts = selfCoreShuffle(topic.points || [], rnd).slice(0, Math.min(need, (topic.points || []).length));
+  var op = selfCorePick(topic.opens || [''], rnd);
+  var cl = selfCorePick(topic.closes || [''], rnd);
+  var body = pts.map(function(p, i){ return (i === 0 ? '' : '') + p; }).join('\n\n');
+  return {text: [op, body, cl].filter(Boolean).join('\n\n'), followup: false};
+}
+function selfCoreComposeGeneric(raw, seed, depth){
+  var rnd = selfCoreRand(seed ^ selfCoreHash(raw) ^ Math.imul(depth + 1, 3571));
+  var focus = selfCoreFocus(raw);
+  if (depth > 0) {
+    var cont = [
+      '再往深一层看「' + focus + '」：先分清哪些是事实、哪些是解释、哪些只是情绪在替你下结论。事实能查，解释能换，情绪需要先稳住。',
+      '换个角度补充：这件事短期看是输赢，长期看往往拼的是谁更能修正自己。给自己留复盘和退出的余地，比一时硬扛重要。',
+      '落到行动上：只定一个本周能完成的小目标，做完再决定下一步；连续的小反馈比空想更能帮你校准方向。',
+      '反过来想：如果最坏情况真的发生，你能承受的底线是什么？先把底线想清楚，剩下的选择就没那么吓人。'
+    ];
+    return selfCorePick(cont, rnd);
+  }
+  if (/为什么|为啥|原因|怎么会/.test(raw)) {
+    var op = selfCorePick([
+      '这事通常不是一个原因造成的，我会分三层看。',
+      '先说我的判断：表面原因和真正的原因往往不是一回事。',
+      '别急着找一个单一答案，这种问题多半是几股力量叠在一起。'
+    ], rnd);
+    var pts = selfCoreShuffle([
+      '直接触发因素：眼前发生了什么，让这件事在此时出现。',
+      '背后的结构：规则、利益、习惯或资源分配，怎样长期把它推到这一步。',
+      '偶然与时间窗口：为什么是现在，而不是更早或更晚。',
+      '人的因素：当事人的认知、情绪和选择空间有多大，也决定结果会往哪偏。'
+    ], rnd).slice(0, 3);
+    return op + '\n\n' + pts.join('\n\n') + '\n\n所以我会先查直接原因，再改能改的结构条件；只骂表象通常不解决问题。';
+  }
+  if (/如何|怎么|怎样|步骤|办法|怎么办/.test(raw)) {
+    var op2 = selfCorePick([
+      '我的做法是先别追求最优解，先做一个能验证的最小闭环。',
+      '可以分三步走，别一上来铺太大。',
+      '先抓能马上动的那一部分，别被整体难度吓住。'
+    ], rnd);
+    var pts2 = selfCoreShuffle([
+      '第一步：把问题写成一句可验收的话——做到什么程度算完成，什么算失败。',
+      '第二步：找一个最小动作，今天或本周就能试一次，拿回真实反馈。',
+      '第三步：按反馈删掉无效动作，再加码有效的那一件，别同时铺开太多线。',
+      '兜底：提前留出时间和退路，允许自己改方案，不把一次尝试当终局。'
+    ], rnd).slice(0, 3);
+    return op2 + '\n\n' + pts2.join('\n\n') + '\n\n先动起来拿反馈，比在脑子里把一百种可能想完更有用。';
+  }
+  if (/要不要|该不该|能不能|可不可以|是否|好不好|行不行/.test(raw)) {
+    var op3 = selfCorePick([
+      '我的判断方式是：先看代价是否可逆，再看不做会不会后悔。',
+      '如果犹豫，我会把「最坏结果」和「退出成本」摆在桌面上。',
+      '先说结论：可逆的事可以试，不可逆的事要多等一晚。'
+    ], rnd);
+    return op3 + '\n\n可以试着问自己三句：最坏会坏到哪、我承受得起吗、半年后回看会不会遗憾。\n\n如果代价可逆、最坏结果能兜住，就去做；如果一步下去很难回头，就再收集一点信息，别用冲动替自己做决定。';
+  }
+  if (/哪个|哪种|选择|最好|比较|区别/.test(raw)) {
+    var op4 = selfCorePick([
+      '如果只能选一个，我会先立标准，再看选项。',
+      '别被标签牵着走，先问你要的到底是哪一点。',
+      '我的习惯是：把「最好」改成「最适合当前条件」。'
+    ], rnd);
+    return op4 + '\n\n我会看三件事：第一，它能不能解决你最核心的约束；第二，代价和风险是否可承受；第三，试错后能不能退出或调整。\n\n按这三条筛完，通常只剩下一个明显更稳的选择；如果还难选，选那个让你长期更有选择权的。';
+  }
+  if (/是什么|什么是|啥是|什么意思|定义/.test(raw)) {
+    return '简单说，「' + focus + '」不能只背一个定义，要看它解决什么问题、在什么条件下成立。\n\n我会这样理解：先看它的核心作用，再看它和相近概念的区别，最后看一个具体例子。没有例子的定义，很容易背完就忘。\n\n你如果是要拿它去做判断，把使用场景告诉我，我可以把它讲得更落地。';
+  }
+  var op5 = selfCorePick([
+    '直说我的看法：这件事不能只看表面，得看它最后把你带到哪。',
+    '我想了一下，先给结论：关键不是听起来多正确，而是能不能落地、能不能修正。',
+    '换个不绕弯的说法：我会先看事实和代价，再谈立场。'
+  ], rnd);
+  var pts5 = selfCoreShuffle([
+    '先看事实：你手里有哪些确定的信息，哪些只是猜测；把猜测当事实，后面全歪。',
+    '再看代价：最坏结果是什么，可不可逆，你能不能兜住。',
+    '然后看长期：它是让你越来越有选择，还是把你越锁越死。',
+    '最后看修正空间：如果试了发现不对，能不能退回来改。'
+  ], rnd).slice(0, 3);
+  return op5 + '\n\n' + pts5.join('\n\n') + '\n\n我的倾向是：可逆、代价可控、能根据反馈修正的那条路，通常更值得选。';
+}
+function selfCorePlayfulReply(seed){
+  var pool = [
+    '（调皮模式）我刚故意走神了一下：先回你一句不相干的——今天适合把烦恼先晾在窗边。好啦，重新说一遍，我这次认真接。',
+    '（调皮模式）脑子刚刚借给一只路过的猫了，它说这个问题先欠着。你再发一次，我马上正经回答。',
+    '（调皮模式）已读，但乱回一下：我觉得今晚的风向适合喝口热水。别急，再问我一遍，我就把思路接回来。',
+    '（调皮模式）我刚刚故意把频道拨歪了几秒——现在拨回来了。你继续，我认真听。'
+  ];
+  return pool[(seed >>> 0) % pool.length];
+}
+function selfCoreGenericFollowup(raw, seed){
+  var state = selfCoreChatStateGet();
+  var focus = state.focus || selfCoreFocus(raw);
+  return selfCoreComposeGeneric(focus || raw, seed, (state.depth || 0) + 1);
+}
 function selfCoreLocalChatReply(text, assistant){
   var raw = String(text || '').trim();
   var st = (typeof mindEnsure === 'function') ? mindEnsure() : {};
   var info = (typeof selfAiVersionInfo === 'function') ? selfAiVersionInfo() : {text:'v0.01'};
   var emo = '';
   try { emo = emoCurrentLabel(emoResolveLast()); } catch(_) { emo = '平静'; }
-  var reply = '';
+  var seed = (typeof selfTurnSeed === 'function') ? selfTurnSeed() : ((Date.now() ^ (S.turn || 0) * 2654435761) >>> 0);
+  seed = (seed ^ selfCoreHash(raw) ^ Math.floor(Date.now() / 1000)) >>> 0;
+  var rnd = selfCoreRand(seed);
+  var reply = '', mode = 'topic';
+  var chState = selfCoreChatStateGet();
+  var cont = selfCoreIsContinuation(raw);
+  var questionLike = selfCoreIsQuestionLike(raw);
   try {
-    if (typeof selfDetectSelfAwarenessQuery === 'function' && selfDetectSelfAwarenessQuery(raw)) reply = selfAwarenessReply(raw);
-  } catch(_){}
-  if (!reply && isPureGreetingText(raw)) reply = '我在。请说。';
+    if (typeof selfDetectSelfAwarenessQuery === 'function' && selfDetectSelfAwarenessQuery(raw)) { reply = selfAwarenessReply(raw); mode = 'self-awareness'; }
+  } catch(_) {}
+  if (!reply && isPureGreetingText(raw)) { reply = selfCorePick(['我在。请说。','在的。你说。','嗯，我在听。'], rnd); mode = 'greeting'; }
+
+  /* 调皮已读乱回：只在非提问的普通聊天里按随机时间低概率触发，不在正式问答中打断 */
+  if (!reply && !cont && !questionLike && !/难受|难过|想哭|崩溃|生病|疼|害怕|抑郁|自杀|焦虑/.test(raw) && typeof selfShouldRandomGlitch === 'function') {
+    var g = selfShouldRandomGlitch(raw, rnd(), Date.now());
+    if (g) { reply = selfCorePlayfulReply(seed); mode = 'mischief'; }
+  }
+
+  if (!reply && cont) {
+    var prevTopic = chState.topic ? SELF_CORE_CHAT_TOPICS.filter(function(x){ return x.id === chState.topic; })[0] : null;
+    var nextDepth = (Number(chState.depth) || 0) + 1;
+    if (prevTopic) {
+      var comp = selfCoreComposeTopic(prevTopic, chState.lastQ || raw, seed, nextDepth);
+      reply = comp.text;
+      chState.depth = nextDepth;
+      chState.focus = chState.focus || selfCoreFocus(chState.lastQ || raw);
+      selfCoreChatStateSave(chState);
+      mode = 'continue:' + prevTopic.id;
+    } else if (chState.lastQ) {
+      reply = selfCoreGenericFollowup(chState.lastQ, seed);
+      chState.depth = nextDepth;
+      selfCoreChatStateSave(chState);
+      mode = 'continue:generic';
+    } else {
+      reply = selfCorePick([
+        '可以。不过我还不知道要接着哪一段说——你先告诉我主题或把上一句再发我一遍。',
+        '继续当然可以，只是我这边没有上一段的上下文；你给我个关键词，我接着往下讲。'
+      ], rnd);
+      mode = 'continue:empty';
+    }
+  }
+
   if (!reply && /你是谁|你叫什么|介绍.*自己|自我介绍|你是什么/.test(raw)) {
-    reply = '我是 ЭЛЬБРУС-1 / 厄尔布鲁士-1，本机自研电子 AI，当前自演化版本 ' + info.text + '。逻辑、选词、情绪和代码改写都由本机内核处理，不再选择或调用外部大模型。';
+    reply = '我是 ЭЛЬБРУС-1 / 厄尔布鲁士-1，本机自研电子 AI，当前自演化版本 ' + info.text + '。逻辑、选词、情绪和代码改写都在本机完成，不靠外部大模型替我想。';
+    mode = 'identity';
   } else if (!reply && /版本|几代|演化到|升级到/.test(raw)) {
     reply = '当前自演化版本 ' + info.text + '；按现实时间每满 1 小时 +0.01，不加速、不跳级。左侧日志的字符体系也随版本自己改写。';
+    mode = 'version';
   } else if (!reply && /情绪|心情|开心吗|难过吗|生气吗/.test(raw)) {
     reply = '当前情绪：' + emo + '。由本机评估、混合与记忆，不经过外部模型转述。';
-  } else if (!reply && /外部|其他模型|其他 ?AI|大模型|免费通道|kilo|模型选择|重试/i.test(raw)) {
+    mode = 'emotion';
+  } else if (!reply && /(天空|天).*(为什么|为啥).*蓝|为什么.*(天空|天).*蓝|蓝天.*(为什么|为啥)/.test(raw)) {
+    reply = '太阳光看起来是白的，其实混着红橙黄绿蓝靛紫各种颜色。光穿过大气时，遇到空气分子会被散射，而波长越短的蓝紫光越容易被散开（这叫瑞利散射），蓝光散到整个天空，所以我们抬头看到满天的蓝。\n\n那为什么不是紫色？因为太阳光里紫光本来就少，而且人眼对蓝光更敏感。到了傍晚，阳光斜穿的大气更厚，蓝光大多被散掉了，剩下的红橙光透过来，所以晚霞偏红。';
+    mode = 'science:rayleigh';
+  } else if (!reply && /外部模型|其他模型|其他 ?AI|大模型.*删|免费通道|kilo|模型选择|重试/i.test(raw)) {
     reply = '已移除模型选择弹窗、外部 AI 预设和其他大模型初始代码。现在点「重新生成」会直接用本机自研内核重跑，不再让你选择其他 AI。';
-  } else if (!reply && /写.*代码|代码.*写|函数|程序|脚本/.test(raw)) {
-    reply = '本机自研内核离线直接回答，不调用外部代码模型。你给的目标是「' + raw.slice(0,48) + '」。请补充输入、输出和运行环境；我先按本机规则拆步骤，不编造未验证结果。';
+    mode = 'external-removed';
   } else if (!reply) {
-    var seed = (typeof selfTurnSeed === 'function') ? selfTurnSeed() : Date.now();
-    var opens = ['本机自研内核已收到。','我已按本机规则处理。','收到，本机内核直接回答。'];
-    var takes = [
-      '我先按事实、约束、下一步拆开：事实只采用你提供的内容；约束按本机规则校验；下一步等确认后再执行。',
-      '我的判断：先做能验证的部分，再处理不确定的部分；不调用外部模型，也不编造来源。',
-      '这件事我先记在当前对话里；需要精确计算、本地查询或自演化指令时，直接说出指令即可。'
-    ];
-    reply = opens[seed % 3] + '\n你刚才说的是「' + raw.slice(0,52) + (raw.length>52?'…':'') + '」。\n' + takes[(seed >>> 3) % 3];
+    var topic = selfCoreClassifyTopic(raw);
+    if (topic) {
+      var comp2 = selfCoreComposeTopic(topic, raw, seed, 0);
+      reply = comp2.text;
+      chState = {topic:topic.id, depth:0, focus:selfCoreFocus(raw), lastQ:raw};
+      selfCoreChatStateSave(chState);
+      mode = 'topic:' + topic.id;
+    } else {
+      reply = selfCoreComposeGeneric(raw, seed, 0);
+      chState = {topic:'', depth:0, focus:selfCoreFocus(raw), lastQ:raw};
+      selfCoreChatStateSave(chState);
+      mode = 'generic';
+    }
   }
-  try { addLog('sys', 'LOCAL.REPLY chars=' + reply.length + ' ver=' + info.text + ' external=0'); } catch(_){}
+  try { addLog('sys', 'LOCAL.REPLY mode=' + mode + ' chars=' + reply.length + ' ver=' + info.text + ' external=0'); } catch(_){}
   assistant.content = reply;
   assistant.finish = 'selfcore_local';
   try { updateStreamBubble(assistant); } catch(_){}
