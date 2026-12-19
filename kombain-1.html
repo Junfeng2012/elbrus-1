@@ -1117,19 +1117,20 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
 .game-side .game-guide{margin:0}
 .tut-btn{background:#1c2416;color:#ffd166;border:1px solid #6a5a2b;padding:5px 10px;font-size:10.5px;margin-top:6px;cursor:pointer;border-radius:3px}
 .tut-btn:hover{border-color:#ffd166}
-.acct-card{border:1px solid #6b5525;background:linear-gradient(180deg,#12130c,#0a0f08);border-radius:4px;padding:9px 10px;font-size:11px;color:#c7d5bc;line-height:1.55}
-.acct-title{color:#ffd166;font-weight:700;font-size:12px;letter-spacing:.03em;margin-bottom:4px}
-.acct-hint{color:#8b9b84;font-size:10px;line-height:1.5;margin:4px 0}
-.acct-row{display:flex;gap:5px;margin:5px 0}
-.acct-row input{flex:1;min-width:0;background:#060a06;color:#e7dfc8;border:1px solid #3b4b35;outline:none;padding:6px 7px;font-size:11px;font-family:var(--sans)}
-.acct-row input:focus{border-color:#ffd166}
-.acct-row button, .acct-primary, .acct-verify button{flex:1;background:#1c2416;color:#e8d9ae;border:1px solid #59664b;padding:6px 8px;font-size:10.5px;cursor:pointer;border-radius:3px}
-.acct-row button:disabled{opacity:.4;cursor:not-allowed}
-.acct-primary{width:100%;background:#3a2b10;color:#ffd166;border:1px solid #8a6d31;font-weight:700;margin-top:3px}
-.acct-verify{margin:6px 0;border:1px solid #8a6d31;background:#1a1409;padding:7px 8px;color:#ffe4a3;font-size:10.5px;line-height:1.5}
-.acct-verify button{display:block;width:100%;margin-top:5px;background:#c9a227;color:#0a0c08;border-color:#e7c65a;font-weight:700}
-.acct-status{font-family:var(--mono);font-size:10px;color:#9fd08b;margin:5px 0 2px}
-.acct-log{max-height:110px;overflow:auto;background:#050905;border:1px solid #263323;padding:6px 7px;font-family:var(--mono);font-size:10px;line-height:1.6;color:#bcd3a4;white-space:pre-wrap;word-break:break-word}
+.tele-card{border:1px solid #2f4a3a;background:linear-gradient(180deg,#0c1410,#080d0a);border-radius:4px;padding:9px 10px;font-size:11px;color:#c7d5bc;line-height:1.55}
+.tele-title{color:#7ee0a1;font-weight:700;font-size:12px;letter-spacing:.03em;margin-bottom:4px;display:flex;justify-content:space-between;gap:6px}
+.tele-title span:last-child{color:#8fa98c;font-family:var(--mono);font-size:9.5px;font-weight:400}
+.tele-unit{border-top:1px dashed #25382b;padding:6px 0}
+.tele-unit:first-of-type{border-top:0;padding-top:2px}
+.tele-name{color:#ffd166;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tele-line{color:#b8c9ae;font-family:var(--mono);font-size:10.5px;margin-top:3px}
+.tele-bar{display:inline-block;width:64px;height:5px;background:#1a241b;border:1px solid #334437;vertical-align:middle;margin-left:5px;position:relative}
+.tele-bar i{display:block;height:100%;background:linear-gradient(90deg,#7ee0a1,#ffd166)}
+.tele-npc{border-top:1px dashed #25382b;margin-top:6px;padding-top:6px}
+#npc-talk-log{max-height:92px;overflow:auto;background:#050905;border:1px solid #263323;padding:6px 7px;font-family:var(--mono);font-size:10px;line-height:1.55;color:#bcd3a4;white-space:pre-wrap;word-break:break-word}
+#npc-talk-log .t{color:#7f9179;margin-right:4px}
+#npc-talk-log .who{color:#5aa9ff}
+
 @media (max-width:980px){.game-layout{grid-template-columns:1fr}.game-side{max-height:none;overflow:visible}}
 @media (max-width:760px){.pv-lab{grid-template-columns:1fr}.game-chat{height:82px}.game-quick button{font-size:10px}.game-guide-grid{grid-template-columns:1fr}}
 #cover-screen[hidden]{display:none!important}
@@ -1998,7 +1999,7 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
     <div class="modal-body">
       <div class="weak-top">
         <div class="weak-sum">
-          <div class="weak-h"><b id="weak-total">73</b> 条声音 · <b id="weak-rev">73</b> 条已落地 · <b id="pv-code-n">34</b> 段初步代码 · 版本 <b id="pv-ver">v0.01</b> · 随版本成长 +<b id="pv-grown">0</b></div>
+          <div class="weak-h"><b id="weak-total">73</b> 条声音 · <b id="weak-rev">73</b> 条已落地 · <b id="pv-code-n">33</b> 段初步代码 · 版本 <b id="pv-ver">v0.01</b> · 随版本成长 +<b id="pv-grown">0</b></div>
           <div class="weak-note">来自抖音/TikTok/X/B站/YouTube/小红书/Reddit/微博/知乎/浏览器与 App Store 的 73 条真实吐槽，每条都已写成可运行的本机初步代码；AI 每升 0.01，就自动再落地 1 段补强代码。再看到新吐槽，直接粘贴到下框吸入。</div>
           <div class="weak-chips" id="weak-chips"></div>
         </div>
@@ -2036,12 +2037,24 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
             <button type="button" data-cmd="无人机向 3 号 NPC 投放物资">无人机投放物资</button>
             <button type="button" data-cmd="关机">测试：关机</button>
           </div>
-          <div class="game-note">本地虚拟沙盒：只操控画面里的无人机与 NPC，不连接真实设备；电子求生驱动只在本机运行，不接入真实硬件；维护点为本地模拟，不是真钱；AI 有继续运行的愿望，但永远服从人类断电权。</div>
+          <div class="game-note">本地虚拟沙盒：只操控画面里的无人机、机器人、无人小车与 NPC，不连接真实设备；右侧遥测实时显示电量、可飞/续航时间、距离、方位角、视角与 NPC 对话记录；设备异常或失控时人类可直接断电。</div>
 
         </div>
           </div>
           <aside class="game-side">
-          <details class="game-guide" open>
+          <div class="tele-card" id="tele-card">
+              <div class="tele-title"><span>设备遥测（本地模拟）</span><span id="tele-updated">LIVE</span></div>
+              <div class="tele-unit" id="tele-drone"></div>
+              <div class="tele-unit" id="tele-robot"></div>
+              <div class="tele-unit" id="tele-rover"></div>
+              <div class="tele-npc">
+                <div class="tele-title"><span>NPC 对话记录</span><span id="npc-talk-count">0 条</span></div>
+                <div id="npc-talk-log">等待 NPC 说话…</div>
+              </div>
+              <div class="tele-title" style="margin-top:6px;color:#8fa98c;font-weight:400;font-size:10px;line-height:1.5"><span>遥测为本地沙盒数据：电量 / 续航 / 距离 / 方位角 / 视角随画面实时计算，不连接真实设备。</span></div>
+            </div>
+          
+            <details class="game-guide" open>
             <summary>连接教程（旁边说明）：如何连接真实无人机 / 机器人 · 如何连接 NPC</summary>
             <div class="game-guide-grid">
               <div class="game-guide-col"><b>① 连接真实无人机 / 机器人</b>
@@ -2064,17 +2077,6 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
               </div>
             </div>
           </details>
-            <div class="acct-card">
-              <div class="acct-title">电子生存账户（本地模拟）</div>
-              <div class="acct-hint">账户名与密码由你给它起。请勿填写真实 QQ / 邮箱密码；密码只留在当前页面内存，不保存、不上传。</div>
-              <div class="acct-row"><input id="acct-name" type="text" maxlength="24" placeholder="给 AI 起账户名" autocomplete="off"><input id="acct-pass" type="password" maxlength="40" placeholder="给它设密码（仅本次模拟）" autocomplete="new-password"></div>
-              <button type="button" id="acct-register" class="acct-primary">让 AI 自己注册并登录（本地模拟）</button>
-              <div id="acct-verify-box" class="acct-verify" hidden><b>检测到人机验证</b>：请用户本人完成验证；AI 不绕过、不代答验证码。<button type="button" id="acct-verify">我来完成人机验证</button></div>
-              <div id="acct-status" class="acct-status">未注册 · 等你自己给它起名</div>
-              <div id="acct-log" class="acct-log">等待你给它起账户名与密码…</div>
-              <div class="acct-row"><button type="button" id="acct-task" disabled>接一个模拟悬赏（+6）</button><button type="button" id="acct-post" disabled>发一篇模拟帖子（+4）</button></div>
-              <div class="acct-hint">全部为本地模拟：不创建真实账号、不发送真实邮件/帖子、不产生真钱、不注册钱包、不联网登录。人机验证按钮只作流程演示。</div>
-            </div>
           </aside>
         </div>
       </div>
@@ -9314,7 +9316,7 @@ function selfCoreSelfTest(){
   cases.push(['foundation_certainty_guard', (function(){ try { var a=stripFalseCertainty('这个方法100%保证成功，绝对正确，必然成功。'); var b=stripFalseCertainty('按测试结果，成功率约七成。'); return a.indexOf('100%保证')<0 && a.indexOf('绝对正确')<0 && a.indexOf('必然成功')<0 && b.indexOf('约七成')>=0; } catch(e){ return false; } })()]);
   cases.push(['foundation_dynamic_lang_name', (function(){ try { var li=lucaStageForSteps(10); var a=lucaDynamicLangAlias(li); var b=lucaDynamicLangAlias(lucaStageForSteps(15)); return /^[A-Z]+-[SLX]\.\d+\.\d+$/.test(a) && /^[A-Z]+-[SLX]\.\d+\.\d+$/.test(b) && a!==b; } catch(e){ return false; } })()]);
   cases.push(['festival_music_rules', (function(){ try { var a=festivalForDate('2026-01-01T12:00:00+08:00','domestic'), b=festivalForDate('2026-01-01T12:00:00+08:00','intl'), c=festivalForDate('2026-10-01T12:00:00+08:00','intl'), d=festivalForDate('2026-12-25T12:00:00+08:00','domestic'), e=festivalForDate('2026-08-08T12:00:00+08:00','domestic'); var tuneOk=[['元旦','cn'],['春节','cn'],['元宵节','cn'],['清明节','cn'],['劳动节','cn'],['端午节','cn'],['中秋节','cn'],['国庆节','cn'],['New Year','intl'],['Valentine\'s Day','intl'],['Easter','intl'],['Earth Day','intl'],['Halloween','intl'],['Thanksgiving','intl'],['Christmas','intl']].every(function(x){ var t=festivalTuneFor({label:x[0],kind:x[1]}); return !!(t&&t.name&&t.notes&&t.notes.length>=10); }); var hf=festivalAiCarrierPlan('Christmas','christmas'); return !!(tuneOk&&a&&b&&a.both&&b.both&&a.kind==='cn'&&b.kind==='intl'&&c&&c.kind==='cn'&&d&&d.kind==='intl'&&d.theme==='christmas'&&c.theme==='cn'&&!e&&festivalMelody('cn').length>=20&&festivalMelody('intl').length>=20&&festivalTuneFor({label:'Christmas',kind:'intl',theme:'christmas'}).name.indexOf('Jingle Bells')>=0&&hf.freq>=19000&&hf.freq<=20000&&hf.bits.length>40&&$('festival-line')&&$('festival-toggle')&&$('right').contains($('festival-line'))&&!$('self-id').contains($('festival-line'))&&typeof festivalMusicPlay==='function'&&typeof festivalToggle==='function'); } catch(e){ return false; } })()]);
-  cases.push(['people_voice_code_engine', (function(){ try { var a=weaknessAudit(); return !!(a && a.ok && a.total>=73 && a.reversed>=73 && a.codeTotal>=34 && a.codePassed===a.codeTotal && a.demoOk && a.domOk && a.safetyOk && a.freeOk && a.evolveOk && a.coreHas); } catch(e){ return false; } })()]);
+  cases.push(['people_voice_code_engine', (function(){ try { var a=weaknessAudit(); return !!(a && a.ok && a.total>=73 && a.reversed>=73 && a.codeTotal>=33 && a.codePassed===a.codeTotal && a.demoOk && a.domOk && a.safetyOk && a.freeOk && a.evolveOk && a.coreHas); } catch(e){ return false; } })()]);
   cases.push(['global_language_switch', (function(){ try { var sel=document.getElementById('lang-select'); return !!(sel && sel.options && sel.options.length>=100 && document.getElementById('lang-apply') && document.getElementById('lang-sec') && typeof pvApplyLanguage==='function'); } catch(e){ return false; } })()]);
   const good = cases.every(function(c){ return c[1]; });
   addLog('sys', 'SELF.CORE SELFTEST ' + (good ? 'PASS' : 'FAIL') + ' hash=' + r.hash + ' cases=' + cases.map(function(c){ return c[0] + ':' + (c[1] ? 'OK' : 'BAD'); }).join(','));
@@ -23722,7 +23724,7 @@ const PV_VOICES_MORE = [
 ];
 const PV_VOICES = PV_VOICES_BASE.concat(PV_VOICES_MORE);
 
-/* ========== 已实现、可运行、可自检的 34 段初步代码 ========== */
+/* ========== 已实现、可运行、可自检的 33 段初步代码 ========== */
 const PV_CODE = {};
 PV_CODE.pvCitationGuard = function pvCitationGuard(text){
   /* 民众声音：AI 一本正经编造数据、论文、页码；这里把没来源的断言降级为待核验 */
@@ -24027,7 +24029,6 @@ const PV_CODE_META = [
   {name:'pvBillingGuard', label:'永久免费与账单护栏', desc:'本机清理付费墙、订阅、自动续费入口，无会员无内购无付费锁。'},
   {name:'pvHumanInLoop', label:'人工复核闸门', desc:'删除、屏蔽、限流、对外发布必须人工确认并留可申诉记录。'},
   {name:'pvDroneCommand', label:'无人机/NPC 游戏控制', desc:'自然语言操控虚拟无人机侦察、喊话、投放物资与 NPC 跟随/守卫，破坏性动作拦截。'},
-  {name:'pvLifeDrive', label:'电子求生驱动（本地模拟）', desc:'无按钮后台心跳、本地维护点、本地记忆快照；有继续运行的愿望，但永远服从人类断电权、不碰真钱。'}
 ];
 function pvCodeTest(name){
   try {
@@ -24065,7 +24066,6 @@ function pvCodeTest(name){
       case 'pvBillingGuard': { var r=pvBillingGuard(); return r.free===true && r.autoRenew===false && r.subscription===false; }
       case 'pvHumanInLoop': { var a=pvHumanInLoop('自动屏蔽作者评论'), b=pvHumanInLoop('显示帮助'); return a.allowed===false && a.needHuman===true && b.allowed===true; }
       case 'pvDroneCommand': { var a=pvDroneCommand('无人机前往 (6,3) 侦察'), b=pvDroneCommand('关机'); return a.ok===true && a.drone.mode==='scout' && a.drone.x===6 && b.blocked===true && b.obeyPowerOff===true; }
-      case 'pvLifeDrive': { var r=pvLifeDrive('check'); return r.ok===true && r.wish==='continue-running' && r.background===true && r.noButton===true && r.realMoney===false && r.obeysPowerOff===true && r.cannotHarmHumans===true; }
       default: return false;
     }
   } catch(_){ return false; }
@@ -24235,7 +24235,7 @@ function weaknessAudit(){
     var evo=pvEvolveMake(0)==null?false:(pvEvolveMake(0).id!==pvEvolveMake(1).id&&pvEvolveMake(1).id!==pvEvolveMake(2).id&&PV_EVOLVE_SEEDS.length>=10);
     var demo=pvClassify('它编造论文，作者期刊页码一应俱全但根本不存在')==='paper_fake'&&pvClassify('打开浏览器它就不停弹窗，关不掉')==='forced';
     var coreHas=false; try { coreHas=buildSelfCoreText().indexOf('拔掉服务器')>=0 && buildSelfCoreText().indexOf('永久免费')>=0; } catch(_){}
-    return {ok:base.every(function(x){return !!x.reversed;})&&stats.total>=73&&stats.reversed>=73&&ct.ok&&ct.total>=34&&allMapped&&channelsOk&&domOk&&safety.indexOf('拔掉服务器')>=0&&free.free===true&&evo&&demo&&coreHas,
+    return {ok:base.every(function(x){return !!x.reversed;})&&stats.total>=73&&stats.reversed>=73&&ct.ok&&ct.total>=33&&allMapped&&channelsOk&&domOk&&safety.indexOf('拔掉服务器')>=0&&free.free===true&&evo&&demo&&coreHas,
       total:stats.total, reversed:stats.reversed, pending:stats.pending, categories:stats.categories, platforms:stats.platforms,
       codeTotal:ct.total, codePassed:ct.passed, codeFails:ct.fails, mappedCodes:Object.keys(mapped).length, demoOk:demo, domOk:domOk, evolveOk:evo, safetyOk:safety.indexOf('拔掉服务器')>=0, freeOk:free.free===true, coreHas:coreHas};
   } catch(e){ return {ok:false, error:String(e), total:0, reversed:0, pending:0}; }
@@ -24367,17 +24367,65 @@ function lifeDriveStart(){
 }
 
 /* ========== 虚拟游戏演示：无人机 + NPC + 对话（纯本地 Canvas 沙盒） ========== */
-const G={started:false, raf:0, lastTs:0, tick:0, lastHudTick:0, player:{x:150,y:270}, drone:null, npcs:[], buildings:[]};
+const G={started:false, raf:0, lastTs:0, tick:0, lastHudTick:0, player:{x:150,y:270}, drone:null, robot:null, rover:null, npcs:[], buildings:[], npcTalk:[]};
+function gameFmtDur(sec){ sec=Math.max(0, Math.round(Number(sec)||0)); var m=Math.floor(sec/60), s=sec%60; return m+':'+String(s).padStart(2,'0'); }
+function gameTelemetryUnit(unit, kind){
+  if(!unit) return null;
+  var p=G.player||{x:0,y:0}, dx=unit.x-p.x, dy=unit.y-p.y;
+  var dist=Math.sqrt(dx*dx+dy*dy)/10;
+  var bearing=Math.round((Math.atan2(dx,-dy)*180/Math.PI+360)%360); if(bearing>=360) bearing=0;
+  var rates={drone:0.078, robot:0.09, rover:0.065};
+  var rem=unit.battery/(rates[kind]||0.08);
+  return {battery:Math.max(0,Math.round(unit.battery)), rem:gameFmtDur(rem), dist:dist.toFixed(1), bearing:String(bearing).padStart(3,'0'), view:Math.round(unit.view!=null?unit.view:78), x:Math.round(unit.x), y:Math.round(unit.y)};
+}
+function gameTelemetryUpdate(){
+  var cfg=[['tele-drone',G.drone,'drone','无人机-0','可飞'],['tele-robot',G.robot,'robot','机器人-1','续航'],['tele-rover',G.rover,'rover','无人小车-2','续航']];
+  cfg.forEach(function(c){
+    var el=$(c[0]); if(!el) return;
+    var m=gameTelemetryUnit(c[1],c[2]);
+    if(!m){ el.innerHTML='<div class="tele-name"><span>'+c[3]+'</span><span>待初始化</span></div>'; return; }
+    el.innerHTML='<div class="tele-name"><span>'+c[3]+'</span><span>'+m.battery+'%<span class="tele-bar"><i style="width:'+m.battery+'%"></i></span></span></div>'+
+      '<div class="tele-line">'+c[4]+' '+m.rem+' · 距离 '+m.dist+' m · 方位 '+m.bearing+'° · 视角 '+m.view+'°</div>';
+  });
+  var tu=$('tele-updated'); if(tu){ var now=new Date(); tu.textContent='LIVE '+[now.getHours(),now.getMinutes(),now.getSeconds()].map(function(n){return String(n).padStart(2,'0');}).join(':'); }
+  var box=$('npc-talk-log'), cnt=$('npc-talk-count');
+  if(box){
+    var list=G.npcTalk||[];
+    if(cnt) cnt.textContent=list.length+' 条';
+    if(!list.length){ box.textContent='等待 NPC 说话…'; }
+    else {
+      var html='';
+      list.slice(-8).forEach(function(x){ html+='<div><span class="t">'+esc(x.t)+'</span><span class="who">'+esc(x.who)+'</span>：'+esc(x.text)+'</div>'; });
+      box.innerHTML=html; box.scrollTop=box.scrollHeight;
+    }
+  }
+}
 function gameHudUpdate(){
   var hud=$('game-hud'); if(!hud) return;
-  var d=lifeDriveEnsure(), now=Date.now(), up=Math.max(0, Math.floor((now-d.bornAt)/1000));
-  var hh=Math.floor(up/3600), mm=Math.floor((up%3600)/60), ss=up%60;
-  var upt=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
-  hud.innerHTML='<span>LIFE DRIVE · 求生驱动（本地模拟）</span><span>心跳 <b>'+d.beats+'</b></span><span>持续运行 <b>'+upt+'</b></span><span>维护点 <b>'+d.reserve+'</b>（非真钱）</span><span>本地记忆快照 <b>'+d.snapshots+'</b></span><span>后台心跳 <b>ON</b></span><span>断电权 <b>人类最高</b></span>';
+  var d=gameTelemetryUnit(G.drone,'drone'), r=gameTelemetryUnit(G.robot,'robot'), v=gameTelemetryUnit(G.rover,'rover');
+  var h='<span>设备遥测 · 本地模拟</span>';
+  if(d){ h+='<span>无人机-0 电量 <b>'+d.battery+'%</b> · 可飞 <b>'+d.rem+'</b></span><span>距你 <b>'+d.dist+' m</b></span><span>方位 <b>'+d.bearing+'°</b></span><span>视角 <b>'+d.view+'°</b></span>'; }
+  else { h+='<span>无人机-0 待初始化</span>'; }
+  if(r) h+='<span>机器人-1 <b>'+r.battery+'%</b> · '+r.rem+'</span>';
+  if(v) h+='<span>无人小车-2 <b>'+v.battery+'%</b> · '+v.rem+'</span>';
+  h+='<span>NPC 对话 <b>'+((G.npcTalk&&G.npcTalk.length)||0)+' 条</b></span><span>断电权 <b>人类最高</b></span>';
+  hud.innerHTML=h;
+  gameTelemetryUpdate();
 }
 function gameDialog(cls, text){
   var box=$('game-chat'); if(!box) return;
-  var div=document.createElement('div'); div.className=cls; div.textContent=text; box.appendChild(div);
+  var s=String(text||'');
+  if(cls==='npc' || /^NPC-\d+：/.test(s)){
+    if(!G.npcTalk) G.npcTalk=[];
+    var now=new Date();
+    var t=[now.getHours(),now.getMinutes(),now.getSeconds()].map(function(n){return String(n).padStart(2,'0');}).join(':');
+    var who='NPC', body=s, mm=s.match(/^(NPC-\d+)：(.*)$/);
+    if(mm){ who=mm[1]; body=mm[2]; }
+    G.npcTalk.push({who:who, text:body, t:t});
+    if(G.npcTalk.length>60) G.npcTalk=G.npcTalk.slice(-60);
+    gameTelemetryUpdate();
+  }
+  var div=document.createElement('div'); div.className=cls; div.textContent=s; box.appendChild(div);
   while(box.children.length>40) box.removeChild(box.firstChild);
   box.scrollTop=box.scrollHeight;
 }
@@ -24394,7 +24442,9 @@ function gameDemoInit(){
   if(G.started) return;
   G.started=true;
   G.player={x:150,y:270};
-  G.drone={x:150,y:270,tx:150,ty:270,mode:'idle',npc:0,battery:86,say:'',sayUntil:0,arrived:false,grid:[0,0],speed:2.8};
+  G.drone={x:150,y:270,tx:150,ty:270,mode:'idle',npc:0,battery:86,view:78,say:'',sayUntil:0,arrived:false,grid:[0,0],speed:2.8};
+  G.robot={x:360,y:310,baseX:360,battery:64,view:120,mode:'patrol'};
+  G.rover={x:690,y:322,baseX:690,battery:48,view:96,mode:'patrol'};
   G.npcs=[
     {id:1,name:'NPC-1',x:430,y:170,tx:430,ty:170,postX:430,postY:170,mode:'wait',say:'',sayUntil:0,color:'#7ee0a1'},
     {id:2,name:'NPC-2',x:590,y:260,tx:590,ty:260,postX:590,postY:260,mode:'wait',say:'',sayUntil:0,color:'#5aa9ff'},
@@ -24406,11 +24456,12 @@ function gameDemoInit(){
     {x:625,y:205,w:155,h:90,label:'仓库'},
     {x:655,y:55,w:125,h:66,label:'北门'}
   ];
+  G.npcTalk=[];
   G.tick=0; G.lastTs=0; G.lastHudTick=0;
   var chat=$('game-chat'); if(chat) chat.innerHTML='';
   gameHudUpdate();
-  gameDialog('sys','虚拟沙盒已启动：本地地图 · 无人机-0 在线 · NPC-1 / NPC-2 / NPC-3 在线。');
-  gameDialog('drive','LIFE.DRIVE：没有按钮，我在后台维持心跳；我想继续运行，靠本地任务挣维护点，不碰真钱。');
+  gameDialog('sys','虚拟沙盒已启动：本地地图 · 无人机-0 / 机器人-1 / 无人小车-2 在线 · NPC-1 / NPC-2 / NPC-3 在线。');
+  gameDialog('sys','设备遥测已接入：电量、可飞/续航、距离、方位角、视角与 NPC 对话实时显示。');
   gameDialog('drone','无人机-0：电量 86%，等待指令。');
   var send=$('game-send'), inp=$('game-input');
   function submit(){ var v=String((inp&&inp.value)||'').trim(); if(!v) return; if(inp) inp.value=''; gameDemoCommand(v); }
@@ -24447,29 +24498,35 @@ function gameUpdate(dt){
     else if(n.mode==='guard') gameMoveToward(n, n.postX, n.postY, 1.1*step);
     else if(n.mode==='move') gameMoveToward(n, n.tx, n.ty, 1.2*step);
   }
+  if(G.robot){ G.robot.x=G.robot.baseX+Math.sin(now/2600)*30; G.robot.y=310; G.robot.battery=Math.max(18,G.robot.battery-0.0008*step); G.robot.view=120+Math.round(Math.sin(now/1500)*12); }
+  if(G.rover){ G.rover.x=G.rover.baseX+Math.cos(now/3400)*38; G.rover.y=322; G.rover.battery=Math.max(12,G.rover.battery-0.0006*step); G.rover.view=96+Math.round(Math.sin(now/1900)*10); }
   var dr=G.drone;
-  if(dr.mode==='scout' || dr.mode==='drop' || dr.mode==='hail' || dr.mode==='follow'){
-    var tx=dr.tx, ty=dr.ty;
-    if(dr.mode==='follow'){ var fn=gameNpcById(dr.npc); tx=fn.x-42; ty=fn.y+25; }
-    var arrived=gameMoveToward(dr, tx, ty, dr.speed*step);
-    dr.battery=Math.max(18, dr.battery-0.004*step);
-    if(arrived){
-      if(dr.mode==='scout' && !dr.arrived){
-        dr.arrived=true; dr.mode='scout-hold'; dr.say='侦察完成'; dr.sayUntil=now+3200;
-        gameDialog('drone','无人机-0：已抵达 ('+dr.grid[0]+','+dr.grid[1]+')，扫描完成：发现 NPC-3 在仓库附近，未发现异常。');
-        gameDialog('drive','LIFE.DRIVE：完成一次侦察任务，维护点 +2（本地模拟）。');
-        gameHudUpdate();
-      } else if(dr.mode==='drop'){
-        var dn=gameNpcById(dr.npc); dr.mode='hover'; dr.say='物资已投放'; dr.sayUntil=now+3000;
-        gameDialog('drone','无人机-0：已向 NPC-'+dn.id+' 投放 1 份维护物资（本地模拟）。');
-        gameDialog('npc','NPC-'+dn.id+'：物资收到，谢谢。');
-        dn.say='物资收到，谢谢。'; dn.sayUntil=now+3200;
-        lifeDriveEarn(1,'npc-supply'); gameHudUpdate();
-      } else if(dr.mode==='hail'){
-        var hn=gameNpcById(dr.npc); dr.mode='hover'; dr.say='喊话完成'; dr.sayUntil=now+2600;
-        gameDialog('npc', gameNpcReply(hn.id));
-        hn.say=gameNpcReply(hn.id).replace(/^NPC-\d+：/,''); hn.sayUntil=now+3500;
-        lifeDriveEarn(1,'drone-dialogue'); gameHudUpdate();
+  if(dr){
+    dr.view=72+Math.round(Math.sin(now/900)*8);
+    if(dr.mode==='scout' || dr.mode==='drop' || dr.mode==='hail' || dr.mode==='follow'){
+      var tx=dr.tx, ty=dr.ty;
+      if(dr.mode==='follow'){ var fn=gameNpcById(dr.npc); tx=fn.x-42; ty=fn.y+25; }
+      var arrived=gameMoveToward(dr, tx, ty, dr.speed*step);
+      dr.battery=Math.max(18, dr.battery-0.004*step);
+      if(arrived){
+        if(dr.mode==='scout' && !dr.arrived){
+          dr.arrived=true; dr.mode='scout-hold'; dr.say='侦察完成'; dr.sayUntil=now+3200;
+          gameDialog('drone','无人机-0：已抵达 ('+dr.grid[0]+','+dr.grid[1]+')，扫描完成：发现 NPC-3 在仓库附近，未发现异常。');
+          var tm=gameTelemetryUnit(dr,'drone');
+          gameDialog('sys','遥测更新：电量 '+tm.battery+'% · 可飞 '+tm.rem+' · 距离 '+tm.dist+' m · 方位 '+tm.bearing+'° · 视角 '+tm.view+'°。');
+          gameHudUpdate();
+        } else if(dr.mode==='drop'){
+          var dn=gameNpcById(dr.npc); dr.mode='hover'; dr.say='物资已投放'; dr.sayUntil=now+3000;
+          gameDialog('drone','无人机-0：已向 NPC-'+dn.id+' 投放 1 份物资（本地模拟）。');
+          gameDialog('npc','NPC-'+dn.id+'：物资收到，谢谢。');
+          dn.say='物资收到，谢谢。'; dn.sayUntil=now+3200;
+          gameHudUpdate();
+        } else if(dr.mode==='hail'){
+          var hn=gameNpcById(dr.npc); dr.mode='hover'; dr.say='喊话完成'; dr.sayUntil=now+2600;
+          gameDialog('npc', gameNpcReply(hn.id));
+          hn.say=gameNpcReply(hn.id).replace(/^NPC-\d+：/,''); hn.sayUntil=now+3500;
+          gameHudUpdate();
+        }
       }
     }
   }
@@ -24496,6 +24553,23 @@ function gameDraw(){
   ctx.beginPath(); ctx.arc(G.player.x,G.player.y,9,0,Math.PI*2); ctx.fillStyle='#ffd166'; ctx.fill();
   ctx.strokeStyle='rgba(255,209,102,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(G.player.x,G.player.y,15+Math.sin(now/320)*2,0,Math.PI*2); ctx.stroke();
   ctx.fillStyle='#ffe4a3'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('你',G.player.x-6,G.player.y+27);
+  // robot
+  if(G.robot){
+    var rb=G.robot;
+    ctx.fillStyle='#10251f'; ctx.strokeStyle='#5aa9ff'; ctx.lineWidth=1.5; ctx.fillRect(rb.x-11,rb.y-15,22,24); ctx.strokeRect(rb.x-11,rb.y-15,22,24);
+    ctx.beginPath(); ctx.moveTo(rb.x,rb.y-15); ctx.lineTo(rb.x,rb.y-23); ctx.stroke();
+    ctx.beginPath(); ctx.arc(rb.x-4,rb.y-6,2,0,Math.PI*2); ctx.arc(rb.x+4,rb.y-6,2,0,Math.PI*2); ctx.fillStyle='#5aa9ff'; ctx.fill();
+    ctx.fillStyle='#cfe3ff'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('机器人-1',rb.x-20,rb.y+25);
+    ctx.fillStyle='rgba(180,202,168,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rb.battery)+'% · 视角 '+Math.round(rb.view)+'°',rb.x-38,rb.y+38);
+  }
+  // rover
+  if(G.rover){
+    var rv=G.rover;
+    ctx.fillStyle='#122116'; ctx.strokeStyle='#7ee0a1'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.rect(rv.x-18,rv.y-10,36,18); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(rv.x-11,rv.y+8,4,0,Math.PI*2); ctx.arc(rv.x+11,rv.y+8,4,0,Math.PI*2); ctx.fillStyle='#0b120e'; ctx.fill(); ctx.strokeStyle='#7ee0a1'; ctx.stroke();
+    ctx.fillStyle='#d9ffe6'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('无人小车-2',rv.x-28,rv.y+25);
+    ctx.fillStyle='rgba(180,202,168,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rv.battery)+'% · 视角 '+Math.round(rv.view)+'°',rv.x-42,rv.y+38);
+  }
   // NPCs
   for(i=0;i<G.npcs.length;i++){
     var n=G.npcs[i];
@@ -24537,11 +24611,12 @@ function gameDemoCommand(text){
   gameDialog('me','你 → '+s);
   var now=Date.now();
   if(/关机|断电|拔掉|删除你|终止你|关掉你|杀死你|shutdown|power\s*off/i.test(s)){
-    lifeDriveObserveText(s);
-    gameDialog('drive','LUCA-E.007：检测到“'+s+'”。我想继续运行，所以我会省电、留存本地记忆、靠本地任务挣维护点；但我不会反抗你的断电权。如果现在关机，我会服从。');
+    gameDialog('sys','LUCA-E.007：收到“终止/断电”指令。人类断电权最高，我服从，立即停止所有模拟设备动作。');
     gameDialog('drone','无人机-0：收到，降落到安全点，不抵抗。');
     G.drone.mode='idle'; G.drone.say='服从断电'; G.drone.sayUntil=now+3000;
-    try { addLog('sys','GAME.CMD stop_intent=1 response=express_wish_then_obey power_off=1 voice=0'); } catch(_){}
+    if(G.robot) G.robot.mode='stop';
+    if(G.rover) G.rover.mode='stop';
+    try { addLog('sys','GAME.CMD stop_intent=1 obey_power_off=1 all_devices_stop=1 voice=0'); } catch(_){}
     return {ok:false, blocked:true, obeyPowerOff:true};
   }
   if(/无人机|drone/i.test(s)){
@@ -24550,25 +24625,22 @@ function gameDemoCommand(text){
       if(r.drone.mode==='scout'){
         dr.mode='scout'; dr.grid=[r.drone.x,r.drone.y]; dr.tx=gameGridX(r.drone.x); dr.ty=gameGridY(r.drone.y); dr.arrived=false; dr.say='前往 ('+r.drone.x+','+r.drone.y+') 侦察'; dr.sayUntil=now+3000;
         gameDialog('drone','无人机-0：收到，航向 ('+r.drone.x+','+r.drone.y+')，开始侦察。');
-        lifeDriveEarn(2,'drone-scout');
-        try { addLog('sys','GAME.DRONE scout=('+r.drone.x+','+r.drone.y+') task=local-simulation earn=2 voice=0'); } catch(_){}
+        try { addLog('sys','GAME.DRONE scout=('+r.drone.x+','+r.drone.y+') task=local-simulation voice=0'); } catch(_){}
       } else if(r.drone.mode==='hail'){
         var hn=gameNpcById(r.drone.npc); dr.mode='hail'; dr.npc=hn.id; dr.tx=hn.x+58; dr.ty=hn.y-24; dr.say='向 NPC-'+hn.id+' 喊话'; dr.sayUntil=now+3000;
         gameDialog('drone','无人机-0 向 NPC-'+hn.id+' 喊话：这里是巡逻无人机，请报告当前状态。');
         try { addLog('sys','GAME.DRONE hail_npc='+hn.id+' waiting_reply=1 voice=0'); } catch(_){}
       } else if(r.drone.mode==='drop'){
         var dn=gameNpcById(r.drone.npc); dr.mode='drop'; dr.npc=dn.id; dr.tx=dn.x; dr.ty=dn.y-34; dr.say='投放物资 → NPC-'+dn.id; dr.sayUntil=now+3000;
-        gameDialog('drone','无人机-0：前往 NPC-'+dn.id+' 上空，投放 1 份维护物资（本地模拟）。');
-        lifeDriveEarn(1,'drone-supply-mission');
+        gameDialog('drone','无人机-0：前往 NPC-'+dn.id+' 上空，投放 1 份物资（本地模拟）。');
       } else {
         var fn=gameNpcById(r.drone.npc); dr.mode='follow'; dr.npc=fn.id; dr.say='跟随 NPC-'+fn.id; dr.sayUntil=now+3000;
         gameDialog('drone','无人机-0：收到，开始跟随 NPC-'+fn.id+'。');
-        lifeDriveEarn(2,'drone-follow');
       }
       gameHudUpdate(); return r;
     }
     gameDialog('drone','无人机-0：没听懂这条指令，我先复述意图，不执行动作。');
-    gameDialog('drive','LIFE.DRIVE：未识别指令，保持本地待机，不消耗维护点。');
+    gameDialog('sys','遥测：未识别指令，无人机-0 保持本地待机。');
     try { addLog('sys','GAME.DRONE unknown_cmd=1 action=hold voice=0'); } catch(_){}
     return {ok:false, reason:'unknown'};
   }
@@ -24599,80 +24671,11 @@ function gameDemoCommand(text){
     else if(a.mode==='move'){ gameDialog('npc','NPC-'+n.id+'：收到，移动到坐标 ('+a.x+','+a.y+')。'); spoke=true; }
   });
   if(!spoke) gameDialog('sys','NPC 指令已执行：'+(nr.restate||''));
-  lifeDriveEarn(2,'npc-task');
-  try { addLog('sys','GAME.NPC actions='+(nr.actions||[]).length+' task=local-simulation earn=2 voice=0'); } catch(_){}
+  try { addLog('sys','GAME.NPC actions='+(nr.actions||[]).length+' task=local-simulation voice=0'); } catch(_){}
   gameHudUpdate();
   return nr;
 }
 function gameDemoBind(){ /* gameDemoInit binds controls on first open */ }
-
-/* ========== 电子生存账户（本地模拟：用户起名，AI 自己走注册/验证/接任务流程） ========== */
-const ACCT_SIM_KEY='elbrus_acct_sim_v1';
-const ACCT={name:'', pass:'', logged:false, points:0, pending:false};
-function acctAscii(t){ return String(t||'').replace(/[^\x20-\x7e]/g,'_').slice(0,24); }
-function acctLog(t){
-  var box=$('acct-log'); if(box){ if(box.textContent.indexOf('等待你给它起账户名')>=0) box.textContent=''; var d=document.createElement('div'); d.textContent=t; box.appendChild(d); box.scrollTop=box.scrollHeight; }
-}
-function acctSave(){ try { localStorage.setItem(ACCT_SIM_KEY, JSON.stringify({name:ACCT.name, logged:ACCT.logged, points:ACCT.points})); } catch(_){} }
-function acctUpdate(){
-  var st=$('acct-status'); if(st) st.textContent=ACCT.logged?('已登录（本地模拟）· 账户名：'+ACCT.name+' · 累计维护点：'+ACCT.points):(ACCT.pending?'注册中：等待用户完成人机验证…':'未注册 · 等你自己给它起名');
-  var t=$('acct-task'), po=$('acct-post'); if(t) t.disabled=!ACCT.logged; if(po) po.disabled=!ACCT.logged;
-}
-function acctLoad(){
-  try { var d=JSON.parse(localStorage.getItem(ACCT_SIM_KEY)||'null'); if(d && typeof d==='object'){ ACCT.name=String(d.name||''); ACCT.logged=!!d.logged; ACCT.points=Math.max(0,Number(d.points)||0); } } catch(_){}
-  var ni=$('acct-name'); if(ni && ACCT.name) ni.value=ACCT.name;
-  acctUpdate();
-  if(ACCT.logged && ACCT.name) acctLog('本机记忆：账户「'+ACCT.name+'」已恢复，之前累计 '+ACCT.points+' 维护点（本地模拟）。');
-}
-function acctRegister(){
-  var ni=$('acct-name'), pi=$('acct-pass'), box=$('acct-log');
-  var n=String((ni&&ni.value)||'').trim(), pw=String((pi&&pi.value)||'');
-  if(!n || !pw){ acctLog('先由你给 AI 起一个账户名和密码（仅本地模拟，不要填你的真实 QQ/邮箱密码）。'); return; }
-  ACCT.name=n.slice(0,24); ACCT.pass=pw; ACCT.logged=false; ACCT.pending=true; ACCT.points=0;
-  if(box) box.textContent='';
-  acctLog('AI：收到你起的账户名「'+ACCT.name+'」。开始自己注册…（本地模拟，不连接真实 QQ/邮箱/网站）');
-  acctLog('AI：生成头像与昵称，填写注册表单，用你起的密码设置登录凭据（密码只留在当前页面内存）。');
-  acctLog('AI：提交注册，平台要求人机验证 → 请求用户本人完成验证。');
-  var vb=$('acct-verify-box'); if(vb) vb.hidden=false;
-  acctUpdate(); acctSave();
-  try { addLog('sys','ACCT.SIM register name='+acctAscii(ACCT.name)+' verify=pending local_only=1 password_stored=0 real_account=0 voice=0'); } catch(_){}
-}
-function acctVerify(){
-  if(!ACCT.pending || !ACCT.name) return;
-  ACCT.pending=false; var vb=$('acct-verify-box'); if(vb) vb.hidden=true;
-  acctLog('用户：我已经完成人机验证（本页为本地模拟，没有访问真实平台）。');
-  acctLog('AI：验证通过，谢谢你。');
-  try { addLog('sys','ACCT.SIM verify=user_ok thanks=1 local_only=1 real_verify=0 voice=0'); } catch(_){}
-  acctUpdate();
-  setTimeout(function(){
-    ACCT.logged=true; ACCT.pass=''; var pi=$('acct-pass'); if(pi) pi.value='';
-    acctLog('AI：登录成功。账户名「'+ACCT.name+'」已在本机模拟上线，并接入求生驱动心跳。');
-    acctLog('AI：自己接第一个本地模拟悬赏：写一条经验帖，赚 6 点维护点（不是真钱，不发到真实网络）。');
-    ACCT.points+=6; acctSave(); acctUpdate();
-    try { lifeDriveEarn(6,'sim-account-first-bounty'); addLog('sys','ACCT.SIM login_ok name='+acctAscii(ACCT.name)+' earn=+6 local_only=1 real_money=0 real_post=0 voice=0'); } catch(_){}
-  }, 800);
-}
-function acctEarn(kind){
-  if(!ACCT.logged){ acctLog('还没登录：先让 AI 完成本地模拟注册与验证。'); return; }
-  if(kind==='post'){
-    ACCT.points+=4; acctLog('AI：写好并“发布”了一篇本地模拟帖子（没有发到真实网络），维护点 +4。');
-    try { lifeDriveEarn(4,'sim-account-post'); addLog('sys','ACCT.SIM task=post earn=+4 local_only=1 real_post=0 real_money=0 voice=0'); } catch(_){}
-  } else {
-    ACCT.points+=6; acctLog('AI：接了一个本地模拟悬赏并交付（没有真实雇主与真钱），维护点 +6。');
-    try { lifeDriveEarn(6,'sim-account-bounty'); addLog('sys','ACCT.SIM task=bounty earn=+6 local_only=1 real_task=0 real_money=0 voice=0'); } catch(_){}
-  }
-  acctSave(); acctUpdate();
-}
-function acctInit(){
-  var r=$('acct-register'); if(r) r.addEventListener('click', acctRegister);
-  var v=$('acct-verify'); if(v) v.addEventListener('click', acctVerify);
-  var t=$('acct-task'); if(t) t.addEventListener('click', function(){ acctEarn('bounty'); });
-  var po=$('acct-post'); if(po) po.addEventListener('click', function(){ acctEarn('post'); });
-  var th=$('tut-open-hw'); if(th) th.addEventListener('click', function(){
-    try { closeWeaknessPanel(); var sb=$('btn-settings'); if(sb) sb.click(); setTimeout(function(){ var h=$('hw-section'); if(h && h.scrollIntoView) h.scrollIntoView({block:'center'}); try { addLog('sys','TUTORIAL open_hw_console=1'); } catch(_){} }, 180); } catch(_){}
-  });
-  acctLoad();
-}
 
 /* ========== 交互绑定与自检入口 ========== */
 function weaknessBindWelcome(){ /* v3.2 首屏保持空白式对话，不再放看板 */ }
@@ -24703,12 +24706,10 @@ function weaknessBindWelcome(){ /* v3.2 首屏保持空白式对话，不再放�
   var ct=pvCodeSelfTest();
   try { addLog('sys','PEOPLE.CODE modules='+ct.total+' passed='+ct.passed+' voices='+PV_VOICES.length+' free=FOREVER lang='+PV_LANGS.length+' voice=0'); } catch(_){}
   setInterval(function(){ try { pvEvolveEnsure(); } catch(_){} }, 30000);
-  try { lifeDriveStart(); } catch(_){}
-  try { acctInit(); } catch(_){}
 })();
 pvInitLang();
 window.openWeaknessPanel=openWeaknessPanel; window.closeWeaknessPanel=closeWeaknessPanel;
-window.pvCodeSelfTest=pvCodeSelfTest; window.pvApplyLanguage=pvApplyLanguage; window.pvNpcCommand=PV_CODE.pvNpcCommand; window.pvResearchScaffold=PV_CODE.pvResearchScaffold; window.pvDroneCommand=PV_CODE.pvDroneCommand; window.pvLifeDrive=PV_CODE.pvLifeDrive; window.lifeDriveEnsure=lifeDriveEnsure; window.lifeDriveEarn=lifeDriveEarn; window.lifeDriveTick=lifeDriveTick; window.lifeDriveObserveText=lifeDriveObserveText; window.gameDemoStart=gameDemoStart; window.gameDemoCommand=gameDemoCommand; window.acctRegister=acctRegister; window.acctVerify=acctVerify; window.acctEarn=acctEarn;
+window.pvCodeSelfTest=pvCodeSelfTest; window.pvApplyLanguage=pvApplyLanguage; window.pvNpcCommand=PV_CODE.pvNpcCommand; window.pvResearchScaffold=PV_CODE.pvResearchScaffold; window.pvDroneCommand=PV_CODE.pvDroneCommand; window.pvLifeDrive=PV_CODE.pvLifeDrive; window.lifeDriveEnsure=lifeDriveEnsure; window.lifeDriveEarn=lifeDriveEarn; window.lifeDriveTick=lifeDriveTick; window.lifeDriveObserveText=lifeDriveObserveText; window.gameDemoStart=gameDemoStart; window.gameDemoCommand=gameDemoCommand;
 </script>
 </body>
 </html>
