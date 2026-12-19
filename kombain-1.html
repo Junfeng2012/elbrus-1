@@ -74,6 +74,7 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0
 .panel-head .state.dim{color:var(--faint)}
 
 /* 计算车间日志 */
+.dzero{position:relative;display:inline-block}.dzero::after{content:"";position:absolute;left:50%;top:52%;width:.27em;height:.27em;min-width:2px;min-height:2px;transform:translate(-50%,-50%);background:currentColor;border-radius:50%;pointer-events:none}
 #log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 10px 30px;font-family:var(--mono);font-size:12px;line-height:1.55;user-select:text;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 .code-full-btn{font:600 9px/1 var(--mono);padding:2px 5px;letter-spacing:.03em;border:1px solid #6e7f5c;color:#e9d59b;background:#141b0f;box-shadow:none;flex:0 0 auto}
 .code-full-btn:hover{background:#26311c;border-color:#ffd27a;color:#fff3d0}
@@ -3829,15 +3830,21 @@ function leftLogProfile(steps){
   return prof;
 }
 function leftLogPrimitive(raw){
+  var up = String(raw == null ? '' : raw).toUpperCase();
+  /* v5.1: 最初计算机的原始字符表就是完整 A-Z 与 0-9；0 由内嵌点零字体显示成中间带圆点 */
+  if (up.indexOf('MAINFRAME') >= 0 || up.indexOf('NEW THREAD') >= 0) return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789';
   var h = leftLogHash(raw);
-  var forms = ['ABCD 12345', 'A B C D 1 2 3 4 5', 'ABCD12345', 'AB CD 123 45', 'A1 B2 C3 D4 5', 'ABCD 12345 AB 45', 'DCBA 54321 D4 C3 B2 A1', 'A1B2 C3D4 5'];
-  var out = forms[h % forms.length];
-  var extra = '', n = 2 + ((h >>> 5) % 3);
-  for (var i = 0; i < n; i++) {
-    var bit = (h >>> (4 + i * 3)) & 1;
-    extra += bit ? 'ABCD'.charAt((h >>> (i * 2 + 1)) & 3) : String(1 + ((h >>> (i * 3 + 2)) % 5));
-  }
-  return out + ' ' + extra;
+  var rnd = leftLogRand((h ^ 0x9E3779B9) >>> 0);
+  var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', DG = '0123456789';
+  function seq(src, n){ var o = ''; for (var i = 0; i < n; i++) o += src.charAt(Math.floor(rnd() * src.length)); return o; }
+  var out = '';
+  var mode = h % 4;
+  if (mode === 0) out = AZ.slice(0, 8 + Math.floor(rnd() * 19)) + ' ' + DG;
+  else if (mode === 1) out = seq(AZ, 3 + Math.floor(rnd() * 3)) + ' ' + seq(DG, 4);
+  else if (mode === 2) out = seq(AZ, 4) + seq(DG, 2) + ' ' + seq(AZ, 4) + seq(DG, 2);
+  else out = seq(AZ + DG, 12 + Math.floor(rnd() * 5));
+  var tail = seq(AZ, 2) + '0' + String(Math.floor(rnd() * 10));
+  return (out + ' ' + tail).replace(/\s+/g, ' ').trim().slice(0, 52);
 }
 function leftLogToken(prof, word, idx, salt){
   var h = leftLogHash(String(word || '') + '#' + idx + '@' + prof.steps + '$' + (salt || ''));
@@ -3887,6 +3894,9 @@ function leftLogEvolveLine(raw, cls, stepsOpt){
     try { return leftLogPrimitive(raw); } catch(__) { return String(raw || '').replace(/[^\x20-\x7e]/g, '').slice(0, 80); }
   }
 }
+function escDotZeroHtml(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/0/g,'<span class="dzero">0</span>');
+}
 function addLog(cls, text){
   // 计算车间只允许英文代码/ASCII：中日韩字符与全角标点一律剔除，保证左栏不出现中文
   const clean = String(text).replace(/[\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef]+/g, '');
@@ -3928,7 +3938,7 @@ function pumpLog(){
     const step = q > 6 ? 5 : (q > 2 ? 3 : 1);
     const delay = q > 6 ? 4 : (q > 2 ? 8 : 14);
     i = Math.min(item.text.length, i + step);
-    tx.textContent = item.text.slice(0, i);
+    tx.innerHTML = escDotZeroHtml(item.text.slice(0, i));
     if (!logUserScroll) logEl.scrollTop = logEl.scrollHeight;
     if (i >= item.text.length) {
       logCurLine = null; logTypingTimer = 0; pumpLog();
@@ -3968,7 +3978,7 @@ function loadLogHistoryIntoDom(){
     div.className = 'ln l-' + String(item.cls || 'code');
     const t = /^\d{2}:\d{2}:\d{2}$/.test(String(item.t || '')) ? item.t : '';
     div.innerHTML = '<span class="ts">[' + t + ']</span> <span class="gt">&gt;</span> <span class="tx"></span>';
-    div.querySelector('.tx').textContent = String(item.text);
+    div.querySelector('.tx').innerHTML = escDotZeroHtml(String(item.text));
     applyEmoLogColor(div, item.colorHex ? ('hex=' + item.colorHex) : String(item.text));
     logEl.insertBefore(div, cursorEl);
   });
@@ -9730,20 +9740,22 @@ function selfCoreSelfTest(){
     var e = leftLogEvolveLine(sample, 'sys', 16);
     var f = leftLogEvolveLine(sample, 'sys', 26);
     var g = leftLogEvolveLine(sample, 'sys', 46);
-    var prim = /^[A-D1-5 ]+$/.test(a) && a.indexOf('ABCD') >= 0 && a.indexOf('123') >= 0 && a.length >= 12;
+    var az = leftLogEvolveLine('MAINFRAME v0.01', 'banner', 0);
+    var prim = /^[A-Z0-9 ]+$/.test(a) && /^[A-Z0-9 ]+$/.test(az) && az === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789' && a.indexOf('0') >= 0 && a.length >= 10;
+    var allPrim = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok'].every(function(x){ var y = leftLogEvolveLine(x,'sys',0); return /^[A-Z0-9 ]+$/.test(y) && y.indexOf('0') >= 0; });
     var uniq = [a,b,c,d,e,f,g].filter(function(x,i,arr){ return arr.indexOf(x)===i; }).length === 7;
     var ascii = [b,c,d,e,f,g].every(function(x){ return x.length > 4 && /^[\x20-\x7e]+$/.test(x); });
     var tierOk = d.indexOf(' ') >= 0 && /[()\[\]{}<>]/.test(e) && f.indexOf('::') >= 0 && g.length >= 12;
     var vary = leftLogEvolveLine('CALL kernel', 'code', 0) !== leftLogEvolveLine('DONE out=5', 'out', 0);
     var noUndef = [0,1,2,3,4,5,6,7,8,9,16,26,46,100].every(function(st){ var arr = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok','A','A B C']; return arr.every(function(x){ return leftLogEvolveLine(x,'sys',st).indexOf('undefined') < 0; }); });
-    return prim && uniq && ascii && tierOk && vary && noUndef;
+    return prim && allPrim && uniq && ascii && tierOk && vary && noUndef;
   } catch(e){ return false; } })()]);
   cases.push(['mono_font_dotted_zero', (function(){ try {
     var ff = getComputedStyle(document.documentElement).getPropertyValue('--mono') || '';
     var loaded = false; try { document.fonts.load('12px "JetBrains Mono"'); loaded = document.fonts.check('12px "JetBrains Mono"'); } catch(_){}
     var el = document.getElementById('top-ver') || document.body;
     var fam = getComputedStyle(el).fontFamily || '';
-    return ff.indexOf('JetBrains Mono') >= 0 && fam.indexOf('JetBrains Mono') >= 0 && document.querySelector('style').textContent.indexOf('font-family:"JetBrains Mono"') >= 0;
+    return ff.indexOf('JetBrains Mono') >= 0 && fam.indexOf('JetBrains Mono') >= 0 && document.querySelector('style').textContent.indexOf('font-family:"JetBrains Mono"') >= 0 && document.querySelector('style').textContent.indexOf('.dzero::after') >= 0 && escDotZeroHtml('0123').indexOf('dzero') >= 0 && document.querySelectorAll('#log .dzero').length > 0;
   } catch(e){ return false; } })()]);
   cases.push(['version_axis_growth', (function(){ try {
     var oldName = ''; try { oldName = (S.settings && S.settings.aiName) || ''; } catch(_){}
@@ -15763,7 +15775,7 @@ function termProgressSet(id, source, resource, pct, mode, done){
   const res = String(resource || 'RESOURCE').toUpperCase();
   const langSteps = leftLogStepsNow();
   const evoLine = leftLogEvolveLine(src + ' ' + res + ' ' + verb + ' ' + v.toFixed(1) + '%', 'out', langSteps);
-  el.innerHTML = '<span class="ts">[' + ts + ']</span> <span class="gt">&gt;</span> <span class="cd-name">' + esc(evoLine) + '</span>';
+  el.innerHTML = '<span class="ts">[' + ts + ']</span> <span class="gt">&gt;</span> <span class="cd-name">' + escDotZeroHtml(evoLine) + '</span>';
   el.classList.toggle('done', !!done);
   try { logEl.scrollTop = logEl.scrollHeight; } catch(_){}
 }
