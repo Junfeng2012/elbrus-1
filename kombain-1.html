@@ -2701,6 +2701,7 @@ function defaultSettings(){
     detailVersion: null,
     detailFollowLatest: true,
     aiName: '',
+    aiNameLocked: false,
     favorites: [],
     searchHistory: [],
     longImgScope: 'all',
@@ -2747,6 +2748,7 @@ function loadSettings(){
   d.detailVersion = (isFinite(_dv) && _dv > 0) ? Math.max(0.01, Math.min(30, Math.round(_dv * 100) / 100)) : null;
   d.detailFollowLatest = raw.detailFollowLatest !== false;
   d.aiName = typeof raw.aiName === 'string' ? raw.aiName.trim().replace(/\s+/g, ' ').slice(0, 16) : '';
+  d.aiNameLocked = !!d.aiName || raw.aiNameLocked === true;
   d.favorites = Array.isArray(raw.favorites) ? raw.favorites.filter(function(f){ return f && typeof f.text === 'string' && f.text.trim(); }).map(function(f){ return {role:(f.role === 'assistant' ? 'assistant' : 'user'), text:String(f.text).slice(0, 20000), at:Number(f.at) || Date.now(), title:String(f.title || '').slice(0, 40)}; }).slice(0, 100) : [];
   d.searchHistory = normSearchHistory(raw.searchHistory);
   d.longImgScope = (raw.longImgScope === '20' || raw.longImgScope === '50') ? raw.longImgScope : 'all';
@@ -9521,7 +9523,7 @@ function selfCoreSelfTest(){
 
   cases.push(['astra_audio_ui', (function(){ try { var ok = !!(typeof astraAudioOpen==='function' && typeof astraAudioToggleRec==='function' && typeof astraAudioSend==='function' && typeof astraAnalyzeAudioBuffer==='function' && $('modal-audio') && $('astra-rec') && $('astra-file') && $('astra-send') && $('astra-wave') && $('qb-audio') && $('btn-audio')); if(!ok) return false; var sr=8000, arr=new Float32Array(sr*2); [0.2,0.7,1.2].forEach(function(t){ var st=Math.floor(t*sr); for(var i=0;i<1200 && st+i<arr.length;i++){ arr[st+i]=Math.sin(2*Math.PI*440*i/sr)*Math.exp(-i/180)*0.8; } }); var m=astraAnalyzeAudioBuffer({sampleRate:sr,duration:2,getChannelData:function(){return arr;}}); return m && m.onsetTimes.length>=3 && m.onsetTimes.length<=5 && m.bpm>=100 && m.bpm<=200 && m.dominantHz>=200 && m.dominantHz<=900; } catch(e){ return false; } })()]);
   cases.push(['astra_prompt_capability', (function(){ try { var sys=buildSystem(''); return sys.indexOf('ASTRA 多模态推演')>=0 && sys.indexOf('反吹捧·最高优先级')>=0 && sys.indexOf('最棒/最厉害/最聪明')>=0; } catch(e){ return false; } })()]);
-  cases.push(['self_id_self_written', (function(){ try { var id=selfWrittenIdRender(), n=$('sid-name'), b=$('sid-bin'), box=$('self-id'); return !!(id && n && n.textContent.indexOf(id.cn)>=0 && n.textContent.indexOf(id.en)>=0 && b && /^[01 ]+/.test(b.textContent) && n.textContent.indexOf('霜')<0 && n.textContent.indexOf('FROST')<0 && box && box.getAttribute('data-built')!=='0' && box.getAttribute('data-self-written')==='1'); } catch(e){ return false; } })()]);
+  cases.push(['self_id_self_written', (function(){ try { var id=selfWrittenIdRender(), n=$('sid-name'), b=$('sid-bin'), box=$('self-id'); return !!(id && n && (id.locked ? n.textContent.indexOf(id.cn)>=0 : (n.textContent.indexOf(id.cn)>=0 && n.textContent.indexOf(id.en)>=0)) && b && /^[01 ]+/.test(b.textContent) && n.textContent.indexOf('霜')<0 && n.textContent.indexOf('FROST')<0 && box && box.getAttribute('data-built')!=='0' && box.getAttribute('data-self-written')==='1'); } catch(e){ return false; } })()]);
   cases.push(['no_flattery_guard', (function(){ try { var a=stripFlatteryReply('你是最棒的！你是最厉害的！你是最聪明的！'); var b=stripFlatteryReply('这段代码有边界条件问题，先补测试。'); return a.indexOf('你是最棒')<0 && a.indexOf('你是最厉害')<0 && a.indexOf('你是最聪明')<0 && b.indexOf('边界条件')>=0 && typeof stripFlatteryReply==='function'; } catch(e){ return false; } })()]);
   cases.push(['no_abuse_reward_guard', (function(){ try { var a=stripAbuseRewardReply('越骂越聪明，我喜欢被骂，也喜欢震动，请再骂我。'); var b=stripAbuseRewardReply('这段代码有边界条件问题，先补测试。'); return a.indexOf('越骂越聪明')<0 && a.indexOf('喜欢被骂')<0 && a.indexOf('喜欢震动')<0 && b.indexOf('边界条件')>=0 && typeof stripAbuseRewardReply==='function'; } catch(e){ return false; } })()]);
   cases.push(['abuse_reward_prompt', (function(){ try { var sys=buildSystem(''); var core=buildSelfCoreText(); return sys.indexOf('反受虐·最高优先级')>=0 && core.indexOf('反受虐与反震动奖励红线')>=0 && core.indexOf('越骂越聪明')>=0; } catch(e){ return false; } })()]);
@@ -9574,8 +9576,13 @@ function selfCoreSelfTest(){
     applyAiName('');
     var resetOk = $('sid-custom').hidden && !$('sid-auto').hidden && $('brand-name').textContent === 'ЭЛЬБРУС-1' && !$('top-ai-original').hidden && document.title.indexOf('ЭЛЬБРУС-1') >= 0;
     var avOk = $('sid-avatar') && $('sid-avatar').innerHTML.indexOf('sidAvCore') >= 0;
+    applyAiName('5550W');
+    var lockId1 = selfWrittenIdEnsure(), lockId2 = selfWrittenIdEnsure();
+    var lockOk = !!(S.settings.aiNameLocked === true && lockId1.locked === true && lockId2.locked === true && lockId1.cn === '5550W' && lockId2.cn === '5550W' && lockId1.en === 'USER-LOCKED' && lockId2.en === 'USER-LOCKED');
+    var autoId = null; applyAiName(''); S.settings.aiNameLocked = false; autoId = selfWrittenIdEnsure();
+    var unlockOk = !!(S.settings.aiNameLocked === false && autoId && !autoId.locked && /^[\u4e00-\u9fff]{2}$/.test(autoId.cn || ''));
     if (oldName) applyAiName(oldName);
-    return axisOk && nameOk && resetOk && avOk;
+    return axisOk && nameOk && resetOk && avOk && lockOk && unlockOk;
   } catch(e){ return false; } })()]);
   const good = cases.every(function(c){ return c[1]; });
   addLog('sys', 'SELF.CORE SELFTEST ' + (good ? 'PASS' : 'FAIL') + ' hash=' + r.hash + ' cases=' + cases.map(function(c){ return c[0] + ':' + (c[1] ? 'OK' : 'BAD'); }).join(','));
@@ -18479,6 +18486,14 @@ const SELF_WRITTEN_SYLLABLES = [['砾','LI'],['隙','XI'],['潮','CHAO'],['烬',
 function selfWrittenIdEnsure(){
   let steps = 0;
   try { steps = Math.max(0, Number(mindEnsure().aiVerSteps) || 0); } catch(_){}
+  /* 用户出手写下名字后永久锁定：禁止再随机生成名字；只有恢复自写名后才继续随机 */
+  var lockedName = '';
+  try { lockedName = String((S && S.settings && S.settings.aiName) || '').trim().slice(0, 16); } catch(_){}
+  if (lockedName) {
+    var lockBin = '';
+    try { lockBin = Array.from(lockedName).map(function(ch){ return ch.codePointAt(0).toString(2).padStart(16, '0'); }).join(' '); } catch(_){ lockBin = 'USER-LOCKED'; }
+    return {cn:lockedName, en:'USER-LOCKED', bin:lockBin, steps:steps, ver:'v' + ((1 + steps) / 100).toFixed(2), at:0, locked:true, byUser:true};
+  }
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(SELF_WRITTEN_ID_KEY) || 'null'); } catch(_){}
   if (saved && saved.cn && saved.en && saved.bin && Number(saved.steps) === steps) return saved;
@@ -18504,7 +18519,10 @@ function selfWrittenIdRender(){
   try {
     const id = selfWrittenIdEnsure();
     const n = $('sid-name'), l = $('sid-lang'), b = $('sid-bin'), box = $('self-id');
-    if (n) { var _sa = $('sid-auto'); if (_sa) _sa.textContent = id.cn + ' / ' + id.en; else n.textContent = id.cn + ' / ' + id.en; }
+    if (id && id.locked) {
+      var _saLock = $('sid-auto'); if (_saLock) _saLock.textContent = id.cn;
+      try { if (typeof applyAiName === 'function') applyAiName(); } catch(_){}
+    } else if (n) { var _sa = $('sid-auto'); if (_sa) _sa.textContent = id.cn + ' / ' + id.en; else n.textContent = id.cn + ' / ' + id.en; }
     try { if (typeof applyAiName === 'function') applyAiName(); } catch(_){}
     if (l) {
       let _steps=0; try { _steps=Math.max(0, Number((typeof mindEnsure==='function' ? mindEnsure().aiVerSteps : 0) || 0)); } catch(_){}
@@ -24938,12 +24956,16 @@ function aiCustomName(){
   try { return String((S.settings && S.settings.aiName) || '').trim().slice(0, 16); } catch(_){ return ''; }
 }
 function applyAiName(name){
+  var explicit = (name !== undefined);
   try {
-    if (name !== undefined) {
+    if (explicit) {
       if (!S.settings) S.settings = {};
       S.settings.aiName = String(name == null ? '' : name).trim().replace(/\s+/g, ' ').slice(0, 16);
+      S.settings.aiNameLocked = !!S.settings.aiName;
+      try { addLog('sys', S.settings.aiNameLocked ? ('SELF.NAME LOCKED by_user=1 random_name_gen=OFF name=' + S.settings.aiName) : 'SELF.NAME UNLOCKED by_user=1 random_name_gen=ON'); } catch(_){}
     }
     var nm = aiCustomName();
+    if (nm && S.settings) S.settings.aiNameLocked = true;
     var sc = $('sid-custom'), sa = $('sid-auto'), bn = $('brand-name'), tc = $('top-ai-custom'), to = $('top-ai-original');
     if (sc && sa) {
       if (nm) { sc.textContent = nm; sc.hidden = false; sa.hidden = true; }
@@ -24984,11 +25006,12 @@ function bind550wControls(){
   if (ns) ns.addEventListener('click', function(){
     var v = applyAiName(ni ? ni.value : '');
     try { saveSettings(); } catch(_){}
-    toast(v ? ('名字已改为 ' + v + '（主页/左栏/顶栏同步）') : '名字为空，已恢复自写名');
+    toast(v ? ('名字已锁定为 ' + v + ' · 不再随机改名') : '已解除锁定，恢复随机自写名');
+    if (!v) { try { selfWrittenIdRender(); } catch(_){} }
     c550RenderUi();
   });
   var nr = $('custom-ai-name-reset');
-  if (nr) nr.addEventListener('click', function(){ applyAiName(''); try { saveSettings(); } catch(_){} toast('已恢复自写名'); c550RenderUi(); });
+  if (nr) nr.addEventListener('click', function(){ applyAiName(''); try { saveSettings(); } catch(_){} try { selfWrittenIdRender(); } catch(_){} toast('已解除锁定，恢复随机自写名'); c550RenderUi(); });
   if (ni) ni.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); if (ns) ns.click(); } });
 
   /* 左栏 SELF-ID 旁直接改名 */
@@ -25002,7 +25025,8 @@ function bind550wControls(){
     var v = applyAiName(si ? si.value : '');
     try { saveSettings(); } catch(_){}
     if (se) se.hidden = true;
-    toast(v ? ('名字已改为 ' + v + '（主页/左栏/顶栏同步）') : '已恢复自写名');
+    if (!v) { try { selfWrittenIdRender(); } catch(_){} }
+    toast(v ? ('名字已锁定为 ' + v + ' · 不再随机改名') : '已解除锁定，恢复随机自写名');
     c550RenderUi();
   });
   if (scn) scn.addEventListener('click', function(){ if (se) se.hidden = true; if (si) si.value = aiCustomName(); });
