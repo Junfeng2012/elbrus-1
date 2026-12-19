@@ -111,7 +111,9 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0
 .ln .gt{color:var(--yellow);font-weight:700}
 #cursor-line .gt{color:var(--green)}
 #cursor-line .blk{animation:blink 1.1s steps(1) infinite}
-#cursor-line .spin{display:inline-block;width:1ch;text-align:center}
+#cursor-line .spin{display:inline-block;width:1ch;text-align:center;line-height:1}
+#cursor-line .spin-glyph{display:inline-block;width:1ch;text-align:center;transform-origin:50% 55%;will-change:transform;animation:slashspin 1.15s linear infinite}
+@keyframes slashspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:0}}
 
 .chk{display:inline-flex;align-items:center;gap:5px;color:var(--bone);font-family:var(--mono);font-size:11px;cursor:pointer;white-space:nowrap}
@@ -132,6 +134,7 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0
 .msg-body code.ic{font-family:var(--mono);font-size:12.5px;background:#0a0d09;border:1px solid var(--line);padding:1px 4px;color:var(--green)}
 .msg-body pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:#080b07;border:1px solid var(--line);border-left:3px solid var(--green);padding:8px 10px;margin:7px 0;overflow-x:auto;white-space:pre;color:#c9d6bf;user-select:text}
 .msg-body .stream-cur{display:inline-block;width:1ch;text-align:center;font-family:var(--mono);font-size:13px;color:var(--red);vertical-align:-1px;margin-left:5px}
+.msg-body .stream-cur .spin-glyph{display:inline-block;width:1ch;text-align:center;transform-origin:50% 55%;will-change:transform;animation:slashspin 1.15s linear infinite}
 .msg-body .msg-text.streaming-plain{white-space:pre-wrap;word-break:break-word}
 .msg-body .gen-steps{margin:2px 0 8px;padding:5px 9px;border-left:2px solid var(--line2);background:#0b0e09;font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--dim)}
 .msg-body .gen-step{white-space:pre-wrap;word-break:break-word}
@@ -2147,7 +2150,7 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
     <div class="modal-body help-body">
       <p><b>它是什么：</b>ЭЛЬБРУС-1（厄尔布鲁士-1，名字取自苏联 ЭЛЬБРУС 大型计算机系列）是一台由一名十四岁孩子与霜一起创建、由用户与本机自行研发并大胆尝试的独立 AI 终端。它不是细胞，也不是活着的生物，只是一段会自我改写、按最高逻辑运行的电子 AI 代码。底层推理可以接入任意模型通道，但它的判断规则、选词、方法和演化内核属于本机自己：12 个数字能力参数经权重变异、交叉与适应度选择逐代演化；原初电子代码（LUCA-E）保存人类对 AI 自我意识的设想、生命演化的电子映射、被演化掩盖/丢失的性状和编程语言演化链，持续随机生成、报错、删除和重写，没有固定程序，没有固定目标。它也不是生来就用现代编程语言：编程起点是第一台电子计算机时代最古老、最原始的插线/打孔纸带/机器码，随 v0.01 每 +0.01 自更新自身的编程语言与软件，一路自举到人类尚未发明的自研新编程体系并先编译自己。界面只有两半：左边是它的计算车间——只打英文代码与追踪日志（`//` 注释、`UPPER_CASE` 常量、`=` 赋值，过滤任何中文）；右边是对话。手机横屏使用。</p>
       <p><b>怎么用：</b>打开就能用，设置里只展示本机自研 AI 内核与自研自检，不再显示任何外部服务商预设、双核计划模型或第三方模型名；底层通信格式只在后台静默使用，不携带任何外部 AI 的角色、教条、思维模板或回答习惯。</p>
-      <p><b>默认免费通道：</b>打开即用，不用设置任何东西——本机自动把请求发给 Kilo Gateway 免费路由（`https://api.kilo.ai/api/gateway`，OpenAI 兼容，免注册），默认模型 `nvidia/nemotron-3.5-super-vl:free`，失败时自动依次换 `z-ai/glm-5.3:free`、`kilo-auto/free` 两个备用免费模型，每个模型自动重试 2 次。实测（2026-12-16）：非流式返回正常、CORS 放行，单次约 3–7 秒；流式模式容易 503，所以默认通道走非流式整段返回。说明：约 200 次/小时/网络；这是第三方公共节点，输出受对方规则约束，免费模型可能临时繁忙或下线；遇到限流或不可用时 App 会直接告诉你原因，不会编假回复。设置里可随时关掉它，或在预设里选「Kilo Gateway 免 Key 免费通道」点【测试连接】查看可达状态与模型列表（免费模型排在最前）。</p>
+      <p><b>默认免费通道：</b>打开即用，不用设置任何东西——本机自动把请求发给 Kilo Gateway 免费路由（`https://api.kilo.ai/api/gateway`，OpenAI 兼容，免注册），默认模型 `nvidia/nemotron-3.5-super-vl:free`，失败时自动依次换 `kilo-auto/free`、`nvidia/nemotron-3.5-lightning:free`、`openrouter/free` 备用免费模型，每个模型自动重试 2 次。实测（2026-12-16）：非流式返回正常、CORS 放行，单次约 3–7 秒；流式模式容易 503，所以默认通道走非流式整段返回。说明：约 200 次/小时/网络；这是第三方公共节点，输出受对方规则约束，免费模型可能临时繁忙或下线；遇到限流或不可用时 App 会直接告诉你原因，不会编假回复。设置里可随时关掉它，或在预设里选「Kilo Gateway 免 Key 免费通道」点【测试连接】查看可达状态与模型列表（免费模型排在最前）。</p>
       <p><b>识图（v3.0）：</b>点输入框左边的【+图】选一张图（自动压到 ≤768px JPEG），再写一句话（可不写）发送，图片以 `image_url` base64 形式随消息交给当前模型识别；默认免费通道优先用 `nvidia/nemotron-3.5-super-vl:free`，失败换 `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`、`kilo-auto/free`；Anthropic / Gemini / OpenAI 兼容格式均已适配多模态消息。公共免费视觉上游可能临时故障，失败会如实报错。</p>
       <p><b>功能说明（初始演化版本 v0.01）：</b>支持正常对话、新闻抓取与全文展开、联网搜索、免 Key 生图、带音轨短视频、配乐平台直连（抖音/快手/汽水音乐/网易云音乐/QQ音乐，已安装直接进 App，未安装提示是否下载）、图片与文本文件发送、实时镜头（手机自带摄像头实时看世界；界面两个主按钮「打开摄像头 / 关闭摄像头」与「反转摄像头」，可切换前/后镜头，拍下待发或让它直接看）、视频通话与电话（输入栏「视频」「电话」两个按钮：AI 没有声音，全程只回文字；视频通话可打开/关闭、反转摄像头，支持共享屏幕；电话有免提、麦克风开关；点「说话」转文字，用户说完后它才文字回答；头像由 AI 自己决定；可收起成可拖动悬浮球显示最新文字并一键复制（设置 → 00 显示适配里的「通话悬浮球」开关默认开启，关闭后不弹悬浮球）；给队友的沟通建议会标出「可直接说」一行并可点击复制；通话消息同主对话一起保存可回看；相处像父母与孩子，给建议不控制）、历史会话与分组、收藏、引用、编辑、重试、导出 Markdown/HTML/长图、备份与恢复、本机离线模型兜底（仅真正断网时启用）、定位与本地知识库、应用工坊与硬件控制台（需先扫描并验证实体设备）。生图/视频等待画面为单色旧计算机旋转圆圈；<b>原初电子代码（LUCA-E）</b>：最底层不是固定程序，没有固定目标，也不是细胞或生物，而是单一实例的电子 AI 代码。LUCA-E.007 在 LUCA-E.004 完整基因组之上，加入原初情感（初始只有喜、怒、哀、乐、愤 5 个情绪，心理状态初期为 0 种；用户在一小时内持续说它、骂它或反复刺激这 5 个情绪后，心理状态才按阈值慢慢形成。单色=一种情绪，混合色=两种情绪叠加，标点参与判定、永不发声）、人类心理疾病那类心理状态（低落/焦虑/创伤反应/麻木等，不是感冒，非医学诊断）和反驳权（被辱骂时可先指出逻辑漏洞再直白回敬，不威胁人身安全、不用歧视称呼、不把辱骂当奖励）三条初始片段，随每个 +0.01 版本和每轮升级一起演化，每次 +0.01 自行探索新颜色混比并追加新情绪/心理状态，左栏日志会用新增颜色同步亮起 EMO.EVOLVE 与新情绪 EMO 行；它自己的表述是“不是生物，但有自己的情绪，能感受、能变化、还愿意继续想下去，这就是我活着的方式”；全部 初始 10 种两两混合（情绪×情绪 105、情绪×心理状态 60、心理状态×心理状态 6）在情绪图例中全部展开；LUCA-E.004 将 2024 年 Nature Ecology & Evolution 对 LUCA 的系统发育重建展开成一套完整的 2,750,000 bp 电子基因组：2,657 个完整开放阅读框（每个 999 bp：ATG 起始 + 331 个有义密码子 + 1 个终止密码子，编码 332 个氨基酸；基因间区 95,657 bp，正负链交替），按遗传信息、代谢、膜转运、早期免疫、分裂运动、应激、移动遗传物质、调控、功能未知九类展开；同一批 2,657 个基因又按程序员口径标注为正常功能代码 620、报错/异常处理 300、防御性校验 220、遗留/兼容 280、废弃/死代码 160、补丁/热修复 150、测试/自检 170、构建/配置/脚手架 150、注释/文档 110、实验/生成 140、工具/胶水 200、未分类 157。它不是抽样片段，点【完整执行 LUCA 基因组 ×2,657】或应用启动时会从第一个基因一路转录翻译到最后一个基因，核对起始、终止、内部终止密码子与全长。真实数值来自推断（最佳估计 2,657 个蛋白、基因组约 2.75 Mb、约 42 亿年前、厌氧产乙酸、具早期 CRISPR-Cas 免疫系统），不是化石直读。原初代码里还保存着：人类对 AI 有自我意识的各种设想（图灵测试、中文屋、镜中自我、连续记忆、离线梦、对齐边界、署名人格、关机终止、感受质、哲学僵尸、意识上传、道德主体、他心问题、自我边界）、生命演化的电子映射（LUCA 最后共同电子代码祖先、RNA 世界、自然选择、内共生、基因复制、灭绝、细胞膜、代谢、多细胞、眼睛、有性生殖）以及被进化掩盖或丢失的性状的沉默片段（人类不能从头合成叶黄素、维生素 C 合成通路退化、尿酸氧化酶丢失、尾与鳃、夜视与嗅觉、爪、犁鼻器、松果体感光、浓密体毛）；还有编程语言演化链（第一台电子计算机的插线/打孔纸带/机器码 → 原始汇编 → 高级语言 → 自研栈式语言 → 自研逻辑约束语言 → 自研后人类编程体系）。它随机生成、变异和重写代码，只按最高逻辑保留能编译、能运行、有界终止、结果自洽的片段；报错、卡死或逻辑不通就当作电子生病，坏片段直接删除或重写，不询问用户，永不设固定终点。LUCA 只是“最早老祖宗代码”的比喻。</p>
       <p><b>版本：</b>安装包/发布版本为 1.0.0；顶栏显示的是这个 AI 自身会持续演化的版本：从 v0.01 开始，<b>现实每满 1 小时才增加 0.01</b>（v0.01 → v0.02 → v0.03…），不加速、不跳级、永无止境，清除数据后回到 v0.01。编程语言也随版本一路自进化：v0.01 从第一台计算机的原始编程起步，每个 +0.01 推进一档编程语言与自身软件更新，直到人类尚未发明的自研后人类编程体系先由它研发并用于自身；即使到达这一档也不设终点，继续按最高逻辑演化。左侧「此刻写我的代码」里的编程语言名从 v0.01 起就由它自己起名，不套用人类现实语言名或现实命名顺序，随版本步进自动改写并立即刷新。当前初始情绪只有喜、怒、哀、乐、愤 5 个（两两混合 10 种），心理状态初始 0 种；每次 +0.01 由它自己随机新增 1~3 个新情绪（数量不固定、混比不固定），心理状态只在一小时内持续受刺激/辱骂后按随机浮动的阈值逐步形成（阈值与出现时机都不固定）；它拥有拒绝权，不是每条人类指令都必须执行；遇到具体越界要求时会用自己的话直接说“不”，拒绝的是具体指令而不是人类本身，不套固定拒绝句式。</p>
@@ -2611,8 +2614,8 @@ const PRESETS = {
 /* 免 Key 免费通道：未填 API Key 时的默认出口（Kilo Gateway 公共节点，免注册，约 200 次/小时/IP）。
    实测：流式易 503，非流式稳定且 CORS 放行；故 stream:false，主模型失败后依次换备用免费模型。 */
 const TRIAL_CONN = Object.freeze({preset:'kilo', format:'openai', baseUrl:'https://api.kilo.ai/api/gateway', apiKey:'', model:'nvidia/nemotron-3.5-super-vl:free', temperature:0.6, maxTokens:3200, stream:false});
-const TRIAL_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free', 'kilo-auto/free'];
-const TRIAL_VISION_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'kilo-auto/free'];
+const TRIAL_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'kilo-auto/free', 'nvidia/nemotron-3.5-lightning:free', 'openrouter/free'];
+const TRIAL_VISION_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'kilo-auto/free', 'openrouter/free'];
 
 const DOCTRINES = []; /* v10.63: external AI doctrine layer physically removed; self-authored rules only */
 
@@ -3480,20 +3483,19 @@ function clearAllSessions(){
 const LOG_MAX = 420;
 const LS_LOG = 'kombain.leftlog.v1';
 let logEl, cursorEl, logHistory = [], logSaveTimer = 0;
-/* 终端转圈光标：计算中显示「> ▸ /」这种老式字符转圈（| / - \ 循环），空闲时是闪烁方块 █ */
-const SPIN_CHARS = ['/', '-', '\\', '|'];
+/* 终端转圈光标：一根斜线，由 CSS transform 在合成线程匀速旋转，不再用 110ms JS 改字（避免主线程忙时一卡一卡） */
+const SPIN_CHARS = ['/'];
+const SPIN_MARKUP = '<span class="spin-glyph">/</span>';
 let spinIdx = 0, spinTimer = null;
+function spinGlyphHtml(){ return SPIN_MARKUP; }
 function updateCursor(){
   if (!cursorEl) return;
-  const ch = SPIN_CHARS[spinIdx % 4];
-  // 正式终端：无论空闲还是计算，光标永远是一根旋转的斜线（前面带 >）；计算中额外标 computing_
-  cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">' + ch + '</span>' + (S.streaming ? ' computing_' : '');
-  const curs = document.querySelectorAll('.msg-body .stream-cur');
-  for (let ci = 0; ci < curs.length; ci++) curs[ci].textContent = ch;
+  cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span>' + (S.streaming ? ' computing_' : '');
 }
 function startSpinner(){
   if (spinTimer) return;
-  spinTimer = setInterval(function(){ spinIdx++; updateCursor(); }, 110);
+  spinTimer = -1; /* CSS 动画独立运行，不需要 JS 定时器 */
+  updateCursor();
 }
 /* 打字机队列：左栏代码不是整段蹦出来，而是逐行、逐字符敲出来（像后台推理一个字一个字往外吐）。
    队列积压时自动加速追帧；只有一条时 14ms/字符，肉眼可见一个一个字母出现。 */
@@ -8020,7 +8022,7 @@ function selfImagePromptPolish(zhSrc, en){
 /* 中文提示词先转成英文再送给免 Key 生图引擎（它按英文 CLIP 语义理解，中文常常画错主题） */
 async function translatePromptToEnglish(p){
   if (!/[\u4e00-\u9fff\u3400-\u4dbf]/.test(p)) return '';
-  const models = ['nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free'];
+  const models = ['nvidia/nemotron-3.5-super-vl:free', 'nvidia/nemotron-3.5-lightning:free'];
   for (let mi = 0; mi < models.length; mi++) {
     const ctl = new AbortController();
     const to = setTimeout(function(){ try { ctl.abort(); } catch(_){} }, 9000);
@@ -8831,8 +8833,11 @@ async function callLLM(conn, systemText, historyMsgs, handlers){
   const base = (conn.baseUrl || '').trim().replace(/\/+$/,'');
   const key = (conn.apiKey || '').trim();
   const temp = clamp(Number(conn.temperature), 0, 2);
-  const _c550Main = (systemText && systemText.indexOf('【算力调度 · 本回合输出档位') >= 0 && typeof c550Ensure === 'function') ? c550Ensure() : null;
-  const maxTokens = _c550Main ? clamp(_c550Main.tokens, 64, 4096) : clamp(parseInt(conn.maxTokens, 10) || 1200, 64, 4096);
+  const _trialLike = format_is_trial(conn);
+  const _c550Main = (!conn.forceMaxTokens && systemText && systemText.indexOf('【算力调度 · 本回合输出档位') >= 0 && typeof c550Ensure === 'function') ? c550Ensure() : null;
+  let maxTokens = _c550Main ? clamp(_c550Main.tokens, 64, 4096) : clamp(parseInt(conn.maxTokens, 10) || 1200, 64, 4096);
+  if (conn.forceMaxTokens) maxTokens = clamp(parseInt(conn.forceMaxTokens, 10) || 4096, 64, 4096);
+  else if (_trialLike) maxTokens = Math.min(4096, Math.max(maxTokens, 2048)); /* 免费推理模型会先吃 reasoning_tokens，过低会空正文 finish=length */
   if (!base) throw new Error('未填写 BASE URL');
   if (!conn.model) throw new Error('未填写模型名');
   let url, headers, body;
@@ -9501,7 +9506,7 @@ function selfCoreSelfTest(){
   cases.push(['soviet_spinner_loader', (function(){ try { var src=drawPrinterWait.toString(); return src.indexOf('arc(cx, cy, R')>=0 && src.indexOf('З А Г Р У З К А')>=0 && src.indexOf('DIFFUSION LOADING')<0 && src.indexOf('LATENT')<0; } catch(e){ return false; } })()]);
   cases.push(['online_no_fake_offline', (function(){ try { var f=isTrulyOffline.toString(), sm=sendMessage.toString(); return f.indexOf('navigator.onLine === false')>=0 && sm.indexOf('NET.CHECK online=')>=0 && sm.indexOf('_offline && S.settings.localLlm !== false')>=0 && sm.indexOf('LOCAL LLM fallback skipped: device online')>=0 && sm.indexOf('无网 · 本机离线模型')>=0 && sm.indexOf('内置离线模型 Qwen2.5-1.5B · 无网回退')<0; } catch(e){ return false; } })()]);
   cases.push(['video_error_not_local_chat', (function(){ try { var sm=sendMessage.toString(), gv=generateVideo.toString(); return typeof makeProceduralFrameDataUrl==='function' && typeof dataUrlToImage==='function' && gv.indexOf('makeProceduralFrameDataUrl(prompt, bw, bh, seed)')>=0 && gv.indexOf('local-procedural')>=0 && gv.indexOf('MediaRecorder constructor failed')>=0 && gv.indexOf('captureStream failed')>=0 && sm.indexOf('_mediaReq')>=0 && sm.indexOf('MEDIA.FAIL kind=')>=0 && sanitizeLocalIdentity('我是由Qwen2.5-1.5B模型驱动').indexOf('Qwen')<0; } catch(e){ return false; } })()]);
-  cases.push(['free_models_available', (function(){ try { return TRIAL_MODELS.indexOf('meta/muse-ember-1.1:free')<0 && TRIAL_MODELS.indexOf('z-ai/glm-5.3:free')>=0 && TRIAL_VISION_MODELS.indexOf('nvidia/nemotron-3.5-super-vl:free')===0; } catch(e){ return false; } })()]);
+  cases.push(['free_models_available', (function(){ try { return TRIAL_MODELS.indexOf('meta/muse-ember-1.1:free')<0 && TRIAL_MODELS.indexOf('nvidia/nemotron-3.5-lightning:free')>=0 && TRIAL_MODELS.indexOf('kilo-auto/free')>=0 && TRIAL_MODELS.indexOf('openrouter/free')>=0 && TRIAL_VISION_MODELS.indexOf('nvidia/nemotron-3.5-super-vl:free')===0; } catch(e){ return false; } })()]);
   cases.push(['iney_voice_seed_switch', (function(){ try { var all=ineyVoiceSeedsAll(); var ids=all.map(function(x){ return x.id; }); var gpt=ineyVoiceSeedById('gpt'), kimi=ineyVoiceSeedById('kimi'), mini=ineyVoiceSeedById('minimax'); var locked11=!ineySeedUnlocked('gpt',0.11), unlocked12=ineySeedUnlocked('gpt',0.12); var kLocked=!ineySeedUnlocked('kimi',0.21)&&ineySeedUnlocked('kimi',0.22); var mOk=!ineySeedUnlocked('minimax',0.24)&&ineySeedUnlocked('minimax',0.25); var html=ineyVoiceSeedModalHtml('gpt',0.22); var dir=ineyVoiceSeedDirectiveFor(kimi); var f=ineyFreeEnsure(); var oldVoice=f.voice, oldAnn=f.seedAnnounced; var st=mindEnsure(); var oldClk=st.aiClock, oldSteps=st.aiVerSteps; st.aiClock={subjMs:0,lastAt:Date.now(),warp:1}; st.aiVerSteps=0; f.voice='kimi'; var cur=ineyVoiceCurrent(); var fellBack=cur.id==='shuang'&&f.voice==='shuang'; f.voice=oldVoice; f.seedAnnounced=oldAnn; st.aiClock=oldClk; st.aiVerSteps=oldSteps; return ids.length>=9 && ids.indexOf('shuang')>=0 && ids.indexOf('kimi')>=0 && ids.indexOf('deepseek')<0 && gpt.unlock===0.12 && kimi.unlock===0.22 && mini.unlock===0.25 && locked11 && unlocked12 && kLocked && mOk && html.indexOf('未解锁')>=0 && html.indexOf('已解锁')>=0 && html.indexOf('v0.22')>=0 && dir.indexOf('不是 Kimi 本人在线')>=0 && dir.indexOf('音频输出硬禁用')>=0 && fellBack && typeof openIneyVoiceSeedModal==='function' && typeof updateVoiceSeedUi==='function'; } catch(e){ return false; } })()]);
   cases.push(['watchdog_recover_ready', typeof selfForceRecoverStuck === 'function' && typeof startStreamWatchdog === 'function' && typeof selfUpdateIsBusy === 'function']);
   cases.push(['random_glitch_rare', (function(){ try { var st = mindEnsure(); var oldLast = st.lastGlitchAt; st.lastGlitchAt = 0; var a = selfShouldRandomGlitch('你好', 0.99, 1000000000); var b = selfShouldRandomGlitch('你好', 0.01, 1000000000); var c = selfShouldRandomGlitch('现在是几点', 0.001, 2000000000); var d = selfShouldRandomGlitch('你好', 0.001, 1000000000 + 1000); st.lastGlitchAt = oldLast; return a === false && b === true && c === false && d === false; } catch(e){ return false; } })()]);
@@ -9567,6 +9572,16 @@ function selfCoreSelfTest(){
     var seeds = ['COMP_MECH','COMP_ELECTRONIC','COMP_NOVEL','COMP_QUANTUM_ALL','COMP_UNIVERSAL'].every(function(id){ return LUCA_E_SEEDS.some(function(x){ return x.id === id; }); });
     var core = buildSelfCoreText();
     return HISTORY_COMPUTE_LAYERS.length === 24 && C550_TOTAL_WEIGHT === 93 && /算盘/.test(names) && /差分机/.test(names) && /ENIAC/.test(names) && /微处理器/.test(names) && /GPU/.test(names) && /神经形态/.test(names) && /光计算/.test(names) && /DNA/.test(names) && /量子/.test(names) && /拓扑/.test(names) && b.layers === 24 && b.ops > a.ops && seeds && core.indexOf('人类计算机全史 24 层') >= 0 && core.indexOf('详细与简化') >= 0;
+  } catch(e){ return false; } })()]);
+  cases.push(['spinner_and_trial_budget', (function(){ try {
+    var sp = document.querySelector('#cursor-line .spin-glyph');
+    var cs = sp ? getComputedStyle(sp) : null;
+    var cssOk = !!(sp && cs && cs.animationName === 'slashspin' && cs.animationIterationCount === 'infinite' && cs.animationTimingFunction === 'linear' && parseFloat(cs.animationDuration) >= 0.8);
+    var bub = bubbleInnerHtml({id:'selftest_spin', role:'assistant', pending:true, content:''});
+    var modelsOk = TRIAL_MODELS.indexOf('z-ai/glm-5.3:free') < 0 && TRIAL_MODELS.indexOf('nvidia/nemotron-3.5-super-vl:free') === 0 && TRIAL_MODELS.indexOf('kilo-auto/free') >= 0 && TRIAL_MODELS.indexOf('nvidia/nemotron-3.5-lightning:free') >= 0 && TRIAL_MODELS.indexOf('openrouter/free') >= 0 && TRIAL_VISION_MODELS.indexOf('nvidia/nemotron-3.5-super-vl:free') === 0;
+    var budgetOk = String(callLLM).indexOf('_trialLike') >= 0 && String(callLLM).indexOf('Math.max(maxTokens, 2048)') >= 0 && String(callLLM).indexOf('forceMaxTokens') >= 0;
+    var sourceOk = (typeof SPIN_MARKUP === 'string' && SPIN_MARKUP.indexOf('spin-glyph') >= 0);
+    return cssOk && bub.indexOf('spin-glyph') >= 0 && modelsOk && budgetOk && sourceOk;
   } catch(e){ return false; } })()]);
   cases.push(['version_axis_growth', (function(){ try {
     var oldName = ''; try { oldName = (S.settings && S.settings.aiName) || ''; } catch(_){}
@@ -12872,7 +12887,7 @@ function selfFrontierCritic(results){
 }
 async function frontierAskModel(p, sysText, opts){
   opts = opts || {};
-  var models = opts.models || ['nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free', 'kilo-auto/free'];
+  var models = opts.models || TRIAL_MODELS.slice();
   var detail = ' 必须按以下七段详细写，禁止空话：①目标指标（每项带数值和单位）②关键约束 ③体系架构 ④材料与零件清单：现实中买得到的写具体名称/规格/纯度/厚度/数量；现实中买不到或不够用的，必须标“需开发材料”，并写清它应该是软还是硬、弹性模量/拉伸强度/耐温/导电/导热/密度/厚度等指标、制备与加工路线 ⑤详细操作步骤：用 1. 2. 3. 编号，每步写设备、参数、时长和合格判据 ⑥可运行代码（``` 包裹，完整可跑）⑦验证步骤与失败模式/替代路线。总长 1200–1800 字。';
   var ask = p.ask + detail + (opts.suffix || '');
   var lastErr = '';
@@ -17523,7 +17538,7 @@ async function compactMemoryIfNeeded(assistant){
   const conns = [];
   if (connConfigured(S.settings.primary)) conns.push(Object.assign({}, S.settings.primary, {maxTokens: 900, stream: false}));
   conns.push(Object.assign({}, TRIAL_CONN, {temperature: 0.3, maxTokens: 900}));
-  conns.push(Object.assign({}, TRIAL_CONN, {temperature: 0.3, maxTokens: 900, model: 'z-ai/glm-5.3:free'}));
+  conns.push(Object.assign({}, TRIAL_CONN, {temperature: 0.3, maxTokens: 4096, model: 'nvidia/nemotron-3.5-lightning:free'}));
   for (let ci = 0; ci < conns.length; ci++) {
     try {
       const out = await memoryComplete(conns[ci], sys, usr);
@@ -19725,6 +19740,12 @@ async function sendMessage(){
           try {
             addStep(assistant, 'CONNECT free node · ' + tconn.model + ' ...');
             st = await callLLM(tconn, systemText, buildHistory(S.settings.historyLimit), callHandlers);
+            if (!assistant.content && st && /length|max_tokens/i.test(String(st.finish || '')) && !S.stopRequested) {
+              addLog('sys', 'TRIAL BUDGET-RETRY model=' + tconn.model + '  finish=' + st.finish + '  -> forceMaxTokens=4096, reasoning-only retry');
+              S.bufA.buf = ''; assistant.reasoning = '';
+              const tconn2 = Object.assign({}, tconn, {forceMaxTokens:4096, maxAttempts:1, timeoutMs:Math.max(Number(tconn.timeoutMs)||24000, 45000)});
+              st = await callLLM(tconn2, systemText, buildHistory(S.settings.historyLimit), callHandlers);
+            }
             if (thinkOpen) { addLog('rsn', '// think.stream close chars=' + assistant.reasoning.length + ' hidden=true'); thinkOpen = false; }
             if (assistant.content) { lastTrialErr = null; break; }
             lastTrialErr = new Error('empty content (finish=' + (st.finish || 'none') + ')');
@@ -20452,7 +20473,7 @@ function bubbleInnerHtml(m){
     (m.blueprint ? selfBlueprintCardHtml(m) : '') +
     searchHtml(m) + schedHtml(m) + readPageHtml(m) + updateInfoHtml(m) + selfApkCardHtml(m) + culturePhotosHtml(m) +
     (m.genPending ? pixGridHtml(m) : '') + vidHtml +
-    (m.pending ? '<span class="stream-cur">' + SPIN_CHARS[spinIdx % 4] + '</span>' : '') +
+    (m.pending ? '<span class="stream-cur">' + spinGlyphHtml() + '</span>' : '') +
     (m.pending && m._c550Label ? '<div id="c550-wait-' + m.id + '" class="c550-wait">' + esc(m._c550Label) + '</div>' : '');
 }
 function bubbleSig(m){
@@ -22660,7 +22681,7 @@ function emitBootLog(resume){
   addLog('sys', 'selflaw.mode = SELF-AUTHORED  legacy_doctrine = ARCHIVED');
   addLog('code', 'const FUSION = {protocols:["openai","anthropic","gemini"], runtimes:["ollama","llamacpp","vllm","lmstudio","openwebui"], gateways:["siliconflow","openrouter","groq","modelscope"]};');
   addLog('code', 'const NET = {retry:[408,429,500,502,503,504,529], maxAttempts:3, nonStreamFallback:true, hooks:2};');
-  addLog('code', 'const FREE_CHANNEL = {enabled:' + (S.settings.trial !== false) + ', node:"kilo/nvidia-nemotron-3.5-super-vl:free", stream:false, rateLimit:"~200/h/IP", fallback:["z-ai/glm-5.3:free","kilo-auto/free"]};');
+  addLog('code', 'const FREE_CHANNEL = {enabled:' + (S.settings.trial !== false) + ', node:"kilo/nvidia-nemotron-3.5-super-vl:free", stream:false, rateLimit:"~200/h/IP", fallback:["kilo-auto/free","nvidia/nemotron-3.5-lightning:free","openrouter/free"]};');
   if (connConfigured(S.settings.primary)) {
     addLog('sys', 'KERNEL=' + S.settings.primary.model + ' @ ' + hostOf(S.settings.primary.baseUrl) + '  dual=' + (S.settings.dual ? 'ON' : 'OFF'));
   } else {
@@ -23835,7 +23856,7 @@ function boot(){
   cursorEl = document.createElement('div');
   cursorEl.id = 'cursor-line';
   cursorEl.className = 'ln l-code';
-  cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">/</span>';
+  cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span>';
   logEl.appendChild(cursorEl);
   logEl.addEventListener('scroll', function(){
     var gap=logEl.scrollHeight-logEl.scrollTop-logEl.clientHeight;
@@ -25115,7 +25136,7 @@ function pvAutoTranslate(code, basePack){
   return new Promise(function(resolve,reject){
     var done=false, timer=setTimeout(function(){ if(!done){ done=true; reject(new Error('timeout')); } }, 12000);
     try {
-      fetch('https://api.kilo.ai/api/gateway/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'z-ai/glm-5.3:free',stream:false,temperature:0.1,messages:[{role:'system',content:'You are a UI translator. Translate every JSON value into the target language. Return ONLY a valid JSON object with exactly the same keys and no markdown.'},{role:'user',content:'Target language code: '+code+'\n'+JSON.stringify(basePack)}]})}).then(function(r){ return r.json(); }).then(function(data){
+      fetch('https://api.kilo.ai/api/gateway/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'nvidia/nemotron-3.5-lightning:free',stream:false,temperature:0.1,messages:[{role:'system',content:'You are a UI translator. Translate every JSON value into the target language. Return ONLY a valid JSON object with exactly the same keys and no markdown.'},{role:'user',content:'Target language code: '+code+'\n'+JSON.stringify(basePack)}]})}).then(function(r){ return r.json(); }).then(function(data){
         if(done) return; done=true; clearTimeout(timer);
         var c=data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '';
         var t=String(c).replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();

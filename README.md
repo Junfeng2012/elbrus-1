@@ -49,6 +49,13 @@
 - 交互：封面打开后，点击「进入终端 / ВОЙТИ」或按 Enter / 空格 / Esc 关闭并回到输入框；启动时不显示、不拦截输入，不打断自检与本地记录。
 - 安卓 versionCode 2706（versionName 1.0.0）覆盖更新：移除启动封面遮挡，打开即聊。
 
+## 1.0.0 人民引擎 v4.7：修复免费通道空正文 finish=length 与旋转斜线卡顿（2026-12-19）
+
+- **修复免 Key 通道卡住/报错**：`empty content (finish=length)` 的根因是免费推理模型先把输出预算花在隐藏 reasoning 上，旧版本按算力档只给少量 `max_tokens`（例如 325/1134）时正文为空；现在所有 Kilo 免费通道请求最低给 **2048 tokens**，若仍遇到 `finish=length` 空正文会自动对同一模型以 **4096 tokens** 重试一次，再切换备用模型。失效的 `z-ai/glm-5.3:free`（实测 404）已替换为实测可用的 `kilo-auto/free`、`nvidia/nemotron-3.5-lightning:free`、`openrouter/free`。
+- **修复旋转斜线一卡一卡**：左栏 `> /` 光标与等待气泡里的旋转斜线改为纯 CSS `slashspin` 线性旋转（1.15 秒/圈，`will-change: transform` 在合成线程运行），删掉原来 110ms 一次的 JS `setInterval` 改字与 DOM 刷新；主线程忙时也能匀速旋转，不再卡顿。
+- **自检 117 项**：新增 `spinner_and_trial_budget` 断言 CSS 动画、等待气泡标记、可用备用模型列表与 `max_tokens` 保底/重试逻辑；`selfCoreSelfTest()` 117/117 通过。
+- **实测**：真实 Kilo 免费通道发送消息返回「通道正常」；模拟首次空正文 `finish=length` 时自动以 4096 tokens 重试并成功显示回答。
+
 ## 1.0.0 人民引擎 v4.6：顶栏齿轮恢复为缓慢旋转的 ⚙ 黄点齿轮（2026-12-19）
 
 - **齿轮图标回归原版**：顶栏左上角改回原本的 `⚙` 字符齿轮（外圈齿轮、中心黄点、金色微光），保留 `gearspin` 匀速旋转动画，周期 **26 秒/圈**（`animation: gearspin 26s linear infinite`），非常缓慢；不再使用雪山/晶核 SVG。
