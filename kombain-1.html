@@ -317,7 +317,7 @@ button.mini{box-shadow:none;background:linear-gradient(180deg,#1c2316,#11160e)}
 .l-code{border-left-color:#2f4730}
 .l-sys{border-left-color:#5c5120}
 .l-err{border-left-color:var(--red)}
-#cursor-line{padding-left:8px;text-shadow:0 0 8px rgba(143,176,138,.45)}
+#cursor-line{padding-left:6px;text-shadow:0 0 8px rgba(143,176,138,.45)}
 #right{
   background-color:#10140d;
   background-image:
@@ -3459,9 +3459,13 @@ const SPIN_CHARS = ['/', '-', '\\', '|'];
 const SPIN_MARKUP = '<span class="spin-glyph"><i>/</i><i>-</i><i>\\</i><i>|</i></span>';
 let spinIdx = 0, spinTimer = null;
 function spinGlyphHtml(){ return SPIN_MARKUP; }
+function cursorTimeNow(){
+  var d = new Date();
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
 function updateCursor(){
   if (!cursorEl) return;
-  cursorEl.innerHTML = '<span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span>' + (S.streaming ? ' computing_' : '');
+  cursorEl.innerHTML = '<span class="ts" id="cur-ts">[' + cursorTimeNow() + ']</span> <span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span>' + (S.streaming ? ' computing_' : '');
 }
 function startSpinner(){
   if (spinTimer) return;
@@ -23893,6 +23897,7 @@ function clockTick(){
   const el = $('lclock'); if (!el) return;
   const d = new Date();
   const hms = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  const ct = $('cur-ts'); if (ct) ct.textContent = '[' + hms + ']';
   const narrow = window.innerWidth <= 960;
   el.textContent = narrow ? hms : (pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + hms);
 }
