@@ -263,7 +263,8 @@ html,body{background:#070905}
   background:repeating-linear-gradient(-45deg, var(--yellow) 0 6px, #0d110a 6px 12px);
   box-shadow:-1px 0 0 #050704, 1px 0 0 #050704, 0 0 6px rgba(0,0,0,.6);}
 main{padding-top:0}
-.brand .gear{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 5px rgba(201,162,39,.3))}
+.brand .gear{display:inline-block;animation:gearspin 26s linear infinite;text-shadow:0 0 8px rgba(201,162,39,.35)}
+@keyframes gearspin{to{transform:rotate(360deg)}}
 .brand{font-family:var(--mono);letter-spacing:.08em;text-shadow:0 1px 0 #000, 0 0 1px rgba(214,209,180,.3);font-size:16px}
 .brand .sub{color:#a0aa8e;letter-spacing:.22em;font-size:10.5px;border-left:1px solid #4c5940;padding-left:7px}
 .status{display:flex;align-items:center;gap:6px;min-width:0}
@@ -1463,7 +1464,7 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
 
 <div id="app">
   <header id="top">
-    <div class="brand"><span class="gear" aria-hidden="true"><svg viewBox="0 0 36 36" width="18" height="18" role="img" aria-label="厄尔布鲁士双峰徽记"><path d="M2 29 L12 11 L17 19 L22 7 L34 29 Z" fill="none" stroke="#ffd166" stroke-width="2" stroke-linejoin="round"/><path d="M9 21 L12 15 L14.5 19 M19.5 15 L22 11 L25 17" fill="none" stroke="#e8e3cf" stroke-width="1.4" stroke-linejoin="round"/><circle cx="22" cy="19" r="2" fill="#7ee0a1"/></svg></span><span id="brand-name">ЭЛЬБРУС-1</span><span class="sub">/ 大型机 · ЭВМ ЗАВОД №1</span></div>
+    <div class="brand"><span class="gear" aria-hidden="true">⚙</span><span id="brand-name">ЭЛЬБРУС-1</span><span class="sub">/ 大型机 · ЭВМ ЗАВОД №1</span></div>
     <div class="status"><span class="plate"><b>ТЯЖПРОМ</b> · ЦЕХ-01</span><span class="plate">ФОРМА <b>2-Б</b></span><span class="plate">ГОСТ <b>2.105</b></span><span class="top-link" id="top-link" title="AI 演化版本 v0.01（现实每满 1 小时自动 +0.01，不加速、不跳级，永无止境）· 点击打开设置"><i class="ch-dot"></i><span id="top-ver">v0.01</span><span id="top-ai-name" title="本机内核署名 · ИНЕЙ（点击「霜」拆信）"><span id="top-ai-custom" hidden></span><span id="top-ai-original">ИНЕЙ · <span id="top-ai-frost" role="button" tabindex="0" title="点击「霜」拆信">霜</span></span></span><i class="tl-arrow">▾</i></span></div>
     <div class="acts">
       <button id="btn-reader" title="致敬 · 放大字 / 复制去问豆包等 AI">致敬</button>
@@ -9571,7 +9572,7 @@ function selfCoreSelfTest(){
     var oldName = ''; try { oldName = (S.settings && S.settings.aiName) || ''; } catch(_){}
     var axisOk = versionAxisMaxForSteps(0) === 0.01 && versionAxisMaxForSteps(4) === 0.05 && versionAxisMaxForSteps(23) === 0.24 && versionAxisMaxForSteps(46) === 0.47 && c550VersionToSec(0.01) === 0.1 && c550VersionToSec(0.05) === 2.7 && c550VersionToSec(0.24) === 15 && c550VersionToSec(0.47) === 30 && c550SecToVersion(0.1) === 0.01 && c550SecToVersion(15) === 0.24;
     applyAiName('5550W');
-    var nameOk = $('sid-custom') && !$('sid-custom').hidden && $('sid-custom').textContent === '5550W' && $('sid-auto').hidden && $('brand-name').textContent === 'ЭЛЬБРУС-1' && $('top-ai-custom') && !$('top-ai-custom').hidden && $('top-ai-custom').textContent === '5550W' && $('top-ai-original').hidden && $('sid-name-input') && $('sid-name-edit') && $('sid-name-editor') && $('custom-ai-name') && $('c550-version-select') && !$('c550-range') && document.title === 'ЭЛЬБРУС-1 · 厄尔布鲁士-1' && document.querySelector('.brand .gear svg').innerHTML.indexOf('M2 29 L12 11') >= 0;
+    var nameOk = $('sid-custom') && !$('sid-custom').hidden && $('sid-custom').textContent === '5550W' && $('sid-auto').hidden && $('brand-name').textContent === 'ЭЛЬБРУС-1' && $('top-ai-custom') && !$('top-ai-custom').hidden && $('top-ai-custom').textContent === '5550W' && $('top-ai-original').hidden && $('sid-name-input') && $('sid-name-edit') && $('sid-name-editor') && $('custom-ai-name') && $('c550-version-select') && !$('c550-range') && document.title === 'ЭЛЬБРУС-1 · 厄尔布鲁士-1' && document.querySelector('.brand .gear').textContent === '⚙' && getComputedStyle(document.querySelector('.brand .gear')).animationName === 'gearspin' && getComputedStyle(document.querySelector('.brand .gear')).animationDuration === '26s' && getComputedStyle(document.querySelector('.brand .gear')).animationIterationCount === 'infinite';
     applyAiName('');
     var resetOk = $('sid-custom').hidden && !$('sid-auto').hidden && $('brand-name').textContent === 'ЭЛЬБРУС-1' && !$('top-ai-original').hidden && document.title.indexOf('ЭЛЬБРУС-1') >= 0;
     var avOk = $('sid-avatar') && $('sid-avatar').innerHTML.indexOf('sidAvCore') >= 0;
