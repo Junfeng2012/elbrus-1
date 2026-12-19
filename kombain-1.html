@@ -1480,6 +1480,11 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
 .fest-banner{background:#151515!important;background-image:none!important;border-bottom:1px solid #555!important;color:#c7c7c7!important}
 .fest-banner button{background:#111!important;color:#c7c7c7!important;border-color:#666!important}
 #cover-screen .cv-frame,#cover-screen .cv-corners,#cover-screen .cv-scan{opacity:.35!important}
+
+/* v5.11: 弹窗跟随 UI 缩放真实收缩；禁止弹窗内容横向漂移留白 */
+.overlay .modal-box{max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);overflow:hidden}
+.modal-body{overflow-x:hidden!important;max-width:100%!important;min-width:0!important;touch-action:pan-y;overscroll-behavior:contain}
+.modal-body>*{min-width:0;max-width:100%}
 </style>
 </style>
 </head>
@@ -3934,11 +3939,26 @@ function leftLogToken(prof, word, idx, salt){
   t += prof.digits[(h >>> (idx * 3 + 7)) % prof.digits.length];
   return t;
 }
+const LEFT_LOG_FMT = 2;
+function leftLogCharCode(prof, idx){
+  var A=(prof.alpha&&prof.alpha.length)||1, D=(prof.digits&&prof.digits.length)||1;
+  var n=Math.max(0, idx|0);
+  return prof.alpha[n % A] + prof.digits[Math.floor(n / A) % D];
+}
+function leftLogAlphabetCodes(prof, raw, cls){
+  /* 每个字母 A-Z 与数字 0-9 都有独立代码，全部跟在左栏提示符 > 后面逐字显示；映射在同一版本内固定 */
+  var letters=[], digits=[];
+  for (var i=0;i<26;i++) letters.push(leftLogCharCode(prof,i));
+  for (var i=26;i<36;i++) digits.push(leftLogCharCode(prof,i));
+  var tail=leftLogToken(prof, raw || '', 9, cls || 'code');
+  return letters.join(' ') + '  ' + digits.join(' ') + '  ' + tail;
+}
 function leftLogEvolveLine(raw, cls, stepsOpt){
   try {
     var steps = (stepsOpt !== undefined && stepsOpt !== null) ? Math.max(0, Math.floor(Number(stepsOpt) || 0)) : leftLogStepsNow();
     var prof = leftLogProfile(steps);
     if (prof.tier === 0) return leftLogPrimitive(raw);
+    return leftLogAlphabetCodes(prof, raw, cls);
     var words = String(raw == null ? '' : raw).replace(/[^A-Za-z0-9_]+/g, ' ').trim().split(/\s+/).filter(Boolean);
     if (!words.length) words = [String(cls || 'log')];
     var atoms = [], n = Math.min(7, Math.max(5, words.length));
@@ -3989,7 +4009,7 @@ function addLog(cls, text){
     if (raw.trim()) {
       const hexM = raw.match(/hex=(#[0-9a-fA-F]{6})/);
       const evolved = leftLogEvolveLine(raw, cls, langSteps);
-      const item = {cls:cls, text:evolved, t:t, langV:langSteps, colorHex:hexM ? hexM[1] : ''};
+      const item = {cls:cls, text:evolved, t:t, langV:langSteps, langFmt:LEFT_LOG_FMT, colorHex:hexM ? hexM[1] : ''};
       logQueue.push(item);
       logHistory.push(Object.assign({}, item));
     }
@@ -4044,11 +4064,11 @@ function loadLogHistoryIntoDom(){
   if (!arr.length) return 0;
   var curSteps = leftLogStepsNow(), migrated = false;
   arr.forEach(function(item){
-    if (item.langV === undefined || item.langV === null) {
+    if (item.langV === undefined || item.langV === null || item.langFmt !== LEFT_LOG_FMT) {
       var hexM = String(item.text || '').match(/hex=(#[0-9a-fA-F]{6})/);
       if (hexM && !item.colorHex) item.colorHex = hexM[1];
       item.text = leftLogEvolveLine(item.text, item.cls || 'code', curSteps);
-      item.langV = curSteps; migrated = true;
+      item.langV = curSteps; item.langFmt = LEFT_LOG_FMT; migrated = true;
     }
   });
   logHistory = arr.slice();
@@ -9870,10 +9890,10 @@ function selfCoreSelfTest(){
     var allPrim = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok'].every(function(x){ var y = leftLogEvolveLine(x,'sys',0); return /^[A-Z0-9 ]+$/.test(y) && y.indexOf('0') >= 0; });
     var uniq = [a,b,c,d,e,f,g].filter(function(x,i,arr){ return arr.indexOf(x)===i; }).length === 7;
     var ascii = [b,c,d,e,f,g].every(function(x){ return x.length > 4 && /^[\x20-\x7e]+$/.test(x); });
-    var tierOk = d.indexOf(' ') >= 0 && /[()\[\]{}<>]/.test(e) && f.indexOf('::') >= 0 && g.length >= 12;
+    var fullCodes = [1,4,9,16,26,46].every(function(st){ var codes=[]; for(var i=0;i<36;i++) codes.push(leftLogCharCode(leftLogProfile(st),i)); var line=leftLogEvolveLine('READY wait input','sys',st); var parts=line.split('  '); return new Set(codes).size===36 && codes.every(function(c){ return /^[A-Z0-9]{2}$/.test(c); }) && parts[0].trim().split(' ').length===26 && parts[1].trim().split(' ').length===10; });
     var vary = leftLogEvolveLine('CALL kernel', 'code', 0) !== leftLogEvolveLine('DONE out=5', 'out', 0);
     var noUndef = [0,1,2,3,4,5,6,7,8,9,16,26,46,100].every(function(st){ var arr = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok','A','A B C']; return arr.every(function(x){ return leftLogEvolveLine(x,'sys',st).indexOf('undefined') < 0; }); });
-    return prim && allPrim && uniq && ascii && tierOk && vary && noUndef;
+    return prim && allPrim && uniq && ascii && fullCodes && vary && noUndef;
   } catch(e){ return false; } })()]);
   cases.push(['mono_font_dotted_zero', (function(){ try {
     var ff = getComputedStyle(document.documentElement).getPropertyValue('--mono') || '';
