@@ -113,7 +113,7 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(300px,43%) minmax(0
 .ln .gt{color:var(--yellow);font-weight:700}
 #cursor-line .gt{color:var(--green)}
 #cursor-line .blk{animation:blink 1.1s steps(1) infinite}
-#cursor-line .spin{display:inline-block;width:1ch;text-align:center;line-height:1}
+#cursor-line .spin{display:none!important}
 #cursor-line .spin-glyph{position:relative;display:inline-block;width:1ch;height:1em;line-height:1;vertical-align:-0.14em}
 .spin-glyph>i{position:absolute;left:0;top:0;width:1ch;text-align:center;font-style:normal;opacity:0;will-change:opacity;animation:spinchar .44s steps(1,end) infinite}
 .spin-glyph>i:nth-child(2){animation-delay:.11s}
@@ -1482,7 +1482,7 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
 #cover-screen .cv-frame,#cover-screen .cv-corners,#cover-screen .cv-scan{opacity:.35!important}
 
 /* v5.12: 活跃日志行：旋转斜线在提示符后，代码逐字出现在斜线后面；写完变普通行，下一行继续 */
-#log .ln .log-live-spin{display:inline-block;width:1ch;text-align:center;line-height:1;margin-right:.45ch;vertical-align:-.08em}
+#log .ln .log-live-spin{display:inline-block;width:1ch;text-align:center;line-height:1;margin-right:.72ch;vertical-align:-.08em}
 #log .ln .log-live-spin .spin-glyph{position:relative;display:inline-block;width:1ch;height:1em;line-height:1;vertical-align:-.14em}
 
 
@@ -3548,7 +3548,7 @@ function clearAllSessions(){
 
 /* ---------- 04 计算车间日志 ---------- */
 const LOG_MAX = 420;
-const LS_LOG = 'kombain.leftlog.v1';
+const LS_LOG = 'kombain.leftlog.v2';
 let logEl, cursorEl, logHistory = [], logSaveTimer = 0;
 /* 老式计算机字符转圈：/ - \\ | 四帧硬切（每帧 110ms），由 CSS 在合成线程按固定节拍切换，不用 JS 定时改字，避免主线程忙时一卡一卡 */
 const SPIN_CHARS = ['/', '-', '\\', '|'];
@@ -3561,7 +3561,7 @@ function cursorTimeNow(){
 }
 function updateCursor(){
   if (!cursorEl) return;
-  cursorEl.innerHTML = '<span class="ts" id="cur-ts">[' + cursorTimeNow() + ']</span> <span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span>' + (S.streaming ? ' computing_' : '');
+  cursorEl.innerHTML = '<span class="ts" id="cur-ts">[' + cursorTimeNow() + ']</span> <span class="gt">&gt;</span> <span class="spin">' + SPIN_MARKUP + '</span> <span class="blk">_</span>' + (S.streaming ? ' computing_' : '');
 }
 function startSpinner(){
   if (spinTimer) return;
@@ -3922,7 +3922,7 @@ function leftLogToken(prof, word, idx, salt){
   t += prof.digits[(h >>> (idx * 3 + 7)) % prof.digits.length];
   return t;
 }
-const LEFT_LOG_FMT = 3;
+const LEFT_LOG_FMT = 4;
 function leftLogCharCode(prof, idx){
   var A=(prof.alpha&&prof.alpha.length)||1, D=(prof.digits&&prof.digits.length)||1;
   var n=Math.max(0, idx|0);
@@ -3953,45 +3953,37 @@ function leftLogEncodeText(prof, raw, cls){
   var out=outWords.join(sep).replace(/\s+/g,' ').trim();
   return out || leftLogToken(prof, raw, 9, cls || 'code');
 }
+function leftLogCodeLine(raw, cls){
+  var s = String(raw == null ? '' : raw);
+  s = s.replace(/ЭЛЬБРУС-1/gi, 'ELBRUS-1')
+       .replace(/[·•]/g, ' // ')
+       .replace(/[→》]/g, '->')
+       .replace(/[「」“”]/g, '"')
+       .replace(/[–—]/g, '-')
+       .replace(/[─━═]+/g, '-');
+  // 去掉中文/全角内容，保留 ASCII 可读运行代码
+  s = s.replace(/[\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef]+/g, ' ');
+  s = s.replace(/[^\x20-\x7E]+/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  if (!s) s = (cls || 'trace') + '.step()';
+  s = s.replace(/^\/\*\s*[- ]*\s*/, '/* ').replace(/\s*[- ]*\s*\*\/$/, ' */');
+  s = s.replace(/\s+/g, ' ').trim();
+  if (s.length > 118) s = s.slice(0, 118);
+  var hasCodeShape = /[=(){}[\];]/.test(s) || /^\s*(\/\/|\/\*)/.test(s) || /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+/.test(s);
+  if (!hasCodeShape) {
+    var safe = s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    s = (cls === 'err' ? 'trace.err("' : 'trace.log("') + safe + '");';
+  } else if (cls !== 'banner' && !/[;{}]$/.test(s) && !/\/\*[\s\S]*\*\/$/.test(s)) {
+    s += ';';
+  }
+  return s;
+}
 function leftLogEvolveLine(raw, cls, stepsOpt){
   try {
-    var steps = (stepsOpt !== undefined && stepsOpt !== null) ? Math.max(0, Math.floor(Number(stepsOpt) || 0)) : leftLogStepsNow();
-    var prof = leftLogProfile(steps);
-    return leftLogEncodeText(prof, raw, cls);
-    var words = String(raw == null ? '' : raw).replace(/[^A-Za-z0-9_]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (!words.length) words = [String(cls || 'log')];
-    var atoms = [], n = Math.min(7, Math.max(5, words.length));
-    for (var i = 0; i < n; i++) atoms.push(leftLogToken(prof, words[i % words.length], i, cls || ''));
-    var w = prof.words, sep = prof.sep, out = '';
-    if (prof.tier === 1) {
-      var groups = [];
-      for (var i = 0; i < atoms.length; i += 2) groups.push(atoms[i] + (atoms[i + 1] || ''));
-      out = groups.join(sep);
-      if (out.length < 14) out += sep + leftLogToken(prof, raw, 9, cls);
-    } else if (prof.tier === 2) {
-      out = w[0].toUpperCase() + ' ' + atoms[0] + ' ' + prof.op1 + ' ' + atoms[1] + sep + w[1].toUpperCase() + ' ' + atoms[2] + ' ' + prof.op2 + ' ' + (atoms[3] || atoms[0]);
-    } else if (prof.tier === 3) {
-      var lines = [];
-      for (var i = 0; i < Math.min(3, atoms.length); i++) {
-        var kw = w[(i + prof.steps) % w.length].toUpperCase();
-        var nxt = atoms[(i + 1) % atoms.length];
-        lines.push(kw + ' ' + atoms[i] + ' ' + (i % 2 ? '#' : '') + nxt);
-      }
-      out = lines.join(' ; ');
-    } else if (prof.tier === 4) {
-      var fn = w[prof.steps % w.length];
-      var args = atoms.slice(0, 2).join(', ');
-      var body = w[(prof.steps + 2) % w.length] + ' ' + atoms[2] + ' ' + prof.op1 + ' ' + atoms[0] + ' ' + prof.op2 + ' ' + atoms[1];
-      out = fn + prof.open + args + prof.close + ' ' + prof.open + body + ' ; ' + w[(prof.steps + 4) % w.length] + ' ' + atoms[0] + prof.close;
-    } else {
-      var op = prof.op1 + prof.op2;
-      out = w[0] + '::' + prof.open + '[' + atoms[0] + ']' + prof.close + ' ' + op + ' ' + w[1] + '(' + atoms[1] + sep + atoms[2] + ') ' + op + ' {' + w[2] + ' ' + atoms[3] + ' ' + prof.op1 + ' ' + (atoms[4] || atoms[0]) + '}';
-    }
-    out = out.replace(/\s+/g, ' ').trim();
-    if (out.length > 104) out = out.slice(0, 104);
-    return out || leftLogPrimitive(raw);
+    var line = leftLogCodeLine(raw, cls);
+    // 版本号只作为语言代号的附注，不改变可读运行代码本身
+    return line;
   } catch(_) {
-    try { return leftLogPrimitive(raw); } catch(__) { return String(raw || '').replace(/[^\x20-\x7e]/g, '').slice(0, 80); }
+    try { return String(raw || '').replace(/[^\x20-\x7E]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 118) || 'trace.step();'; } catch(__) { return 'trace.step();'; }
   }
 }
 function escDotZeroHtml(s){
@@ -4021,6 +4013,7 @@ function addLog(cls, text){
 function pumpLog(){
   if (logCurLine || logTypingTimer) return;
   if (!logQueue.length) return;
+  if (logQueue.length > 6) logQueue.splice(0, logQueue.length - 6);
   const item = logQueue.shift();
   const div = document.createElement('div');
   div.className = 'ln l-' + item.cls;
@@ -4038,8 +4031,8 @@ function pumpLog(){
   if (!logUserScroll) logEl.scrollTop = logEl.scrollHeight;
   const tick = function(){
     const q = logQueue.length;
-    const step = q > 6 ? 5 : (q > 2 ? 3 : 1);
-    const delay = q > 6 ? 4 : (q > 2 ? 8 : 14);
+    const step = 1;
+    const delay = q > 4 ? 9 : (q > 1 ? 13 : 20);
     i = Math.min(item.text.length, i + step);
     tx.innerHTML = escDotZeroHtml(item.text.slice(0, i));
     if (!logUserScroll) logEl.scrollTop = logEl.scrollHeight;
@@ -9884,18 +9877,15 @@ function selfCoreSelfTest(){
   cases.push(['left_log_language_evolution', (function(){ try {
     var sample = 'READY waiting for input';
     var a = leftLogEvolveLine(sample, 'sys', 0);
-    var b = leftLogEvolveLine(sample, 'sys', 1);
-    var c = leftLogEvolveLine(sample, 'sys', 4);
-    var d = leftLogEvolveLine(sample, 'sys', 9);
-    var e = leftLogEvolveLine(sample, 'sys', 16);
-    var f = leftLogEvolveLine(sample, 'sys', 26);
-    var g = leftLogEvolveLine(sample, 'sys', 46);
-    var uniq = [a,b,c,d,e,f,g].filter(function(x,i,arr){ return arr.indexOf(x)===i; }).length === 7;
-    var ascii = [a,b,c,d,e,f,g].every(function(x){ return x.length > 8 && /^[\x20-\x7e]+$/.test(x); });
-    var live = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok'].every(function(x){ var y=leftLogEvolveLine(x,'sys',3); return y===leftLogEvolveLine(x,'sys',3) && y!==leftLogEvolveLine('OTHER DIFFERENT LINE','sys',3) && y.indexOf('undefined')<0 && y.split(/\s+/).length>=3; });
-    var codes = [0,1,4,9,16,26,46].every(function(st){ var prof=leftLogProfile(st); var arr=[]; for(var i=0;i<36;i++) arr.push(leftLogCharCode(prof,i)); return new Set(arr).size===36; });
-    var noUndef = [0,1,2,3,4,5,6,7,8,9,16,26,46,100].every(function(st){ var arr = ['READY wait input','CALL kernel local','SELF.CORE check hash=6b796afd','DONE turn=1 out=5tok','A','A B C']; return arr.every(function(x){ return leftLogEvolveLine(x,'sys',st).indexOf('undefined') < 0; }); });
-    return uniq && ascii && live && codes && noUndef;
+    var b = leftLogEvolveLine(sample, 'sys', 3);
+    var c = leftLogEvolveLine('CALL kernel local', 'sys', 3);
+    var d = leftLogEvolveLine('SELF.CORE check hash=6b796afd', 'sys', 3);
+    var ascii = [a,b,c,d].every(function(x){ return x.length > 6 && /^[\x20-\x7e]+$/.test(x) && x.indexOf('undefined') < 0; });
+    var live = a === b && b === leftLogEvolveLine(sample, 'sys', 3) && a !== c && a.indexOf('READY waiting for input') >= 0 && c.indexOf('CALL kernel local') >= 0 && d.indexOf('SELF.CORE check hash=6b796afd') >= 0;
+    var plan = leftLogEvolveLine('PLAN.TURN(turn=1) {', 'plan', 3);
+    var banner = leftLogEvolveLine('/* ── SESSION OPEN ───── */', 'banner', 3);
+    var readable = plan.indexOf('PLAN.TURN(turn=1)') >= 0 && banner === '/* SESSION OPEN */';
+    return ascii && live && readable;
   } catch(e){ return false; } })()]);
   cases.push(['mono_font_dotted_zero', (function(){ try {
     var ff = getComputedStyle(document.documentElement).getPropertyValue('--mono') || '';
