@@ -630,6 +630,8 @@ button.mini{box-shadow:none;background:linear-gradient(180deg,#1c2316,#11160e)}
 #btn-bottom:hover{border-color:#ffcf7a;color:#fff0c8}
 .qb-chip.qb-voice.listening{border-color:#b98a35 !important;color:#ffcf7a !important;background:#221b0e !important;animation:vblink 1s steps(1) infinite}
 /* ---------- v10.22 实用增强：历史会话 / 消息操作 / 长对话渲染优化 ---------- */
+.panel-head .ph-tools{display:flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}
+.panel-head .ph-tools + #rt-state{margin-left:5px}
 .panel-head .ph-btn{font-family:var(--mono);font-size:9.5px;line-height:1;padding:3px 7px;border:1px solid #46523b;background:linear-gradient(180deg,#1b2216,#11160e);color:#c9b27a;letter-spacing:.08em;cursor:pointer;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(214,209,180,.08),1px 1px 0 #000}
 .panel-head .ph-btn:hover{border-color:var(--bone);color:#fff3c4}
 .msg-acts{display:flex;justify-content:flex-end;gap:5px;margin-top:5px}
@@ -1495,8 +1497,7 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
 
     <!-- ================= 右：对话 ================= -->
     <section id="right">
-      <div class="panel-head"><span>ДИАЛОГ / 对话 · СЕКТОР Б</span><button type="button" id="btn-find" class="ph-btn" title="在当前对话中查找文字">查找</button><button type="button" id="btn-history" class="ph-btn" title="历史会话：切换 / 删除 / 新建">历史</button>
-      <button type="button" id="btn-favs" class="ph-btn" title="消息收藏夹">收藏</button><span id="rt-state" class="state dim">READY</span></div>
+      <div class="panel-head"><span>ДИАЛОГ / 对话 · СЕКТОР Б</span><span class="ph-tools"><button type="button" id="btn-find" class="ph-btn" title="在当前对话中查找文字">查找</button><button type="button" id="btn-history" class="ph-btn" title="历史会话：切换 / 删除 / 新建">历史</button><button type="button" id="btn-favs" class="ph-btn" title="消息收藏夹">收藏</button></span><span id="rt-state" class="state dim">READY</span></div>
       <div class="fest-banner" id="festival-line" hidden><span id="festival-label"></span><button type="button" id="festival-toggle" title="播放或停止今日节日音乐">▶ 播放节日音乐</button></div>
       <div id="nixie" title="ИН-14 实时仪表：本地时间 · 农历 · 节气 · 月相 · 天气">
         <div class="nx-group nx-date" id="nx-date" aria-label="年月日"></div>
