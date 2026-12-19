@@ -19203,6 +19203,7 @@ async function sendMessage(){
     addLog('sys', 'APP CREATE requested name="' + String(_appPre.name || '').replace(/[^\x20-\x7E]/g, '?') + '"');
   }
   S.stopRequested = false;
+  S.abortReason = '';
   S.turn += 1;
   const turnNo = S.turn;
   try { ineySecretOnTurn(); } catch(_){}
@@ -19432,9 +19433,10 @@ async function sendMessage(){
           const planMsgs = buildHistory(S.settings.historyLimit);
           let planOut = '';
           await callLLM(planConn, buildPlanSystem(), planMsgs, {
-            onReasoning: function(ch){ /* reasoning hidden: left panel stays pure English code */ },
+            onReasoning: function(ch){ selfTouchStreamActivity(); /* reasoning hidden: left panel stays pure English code */ },
             onContent: function(ch){
               planOut += ch;
+              selfTouchStreamActivity();
               streamBufferToLog(S.bufB, ch, 'plan', 'pl| ');
             }
           });
@@ -19457,6 +19459,7 @@ async function sendMessage(){
         onReasoning: function(ch){
           assistant.reasoning += ch;
           rxBytes += ch.length;
+          selfTouchStreamActivity();
           if (!thinkOpen) { thinkOpen = true; S.thinkTickAt = performance.now(); addLog('rsn', '// think.stream open  (hidden: left panel = EN code only)'); }
           const nowp = performance.now();
           if (nowp - (S.thinkTickAt || 0) >= 450) {
@@ -19468,6 +19471,7 @@ async function sendMessage(){
           if (!assistant._firstChar && ch) { assistant._firstChar = true; addStep(assistant, 'FIRST CHAR OK · stream reveal on'); }
           assistant.content += ch;
           rxBytes += ch.length;
+          selfTouchStreamActivity();
           updateStreamBubble(assistant);
           if (rxBytes > 0 && Math.random() < 0.08) addLog('code', 'RX stream  bytes≈' + rxBytes + '  out≈' + estTokens(assistant.content) + 'tok');
         }
@@ -19549,8 +19553,15 @@ async function sendMessage(){
     if (S.stopRequested) throw abortError();
   } catch(e) {
     if (e && e.name === 'KombainAbort') {
-      assistant.content = (assistant.content || '') + '\n\n— 已手动停止 ИНТЕРРАПТ —';
-      addLog('err', 'STOP by user  partial_out≈' + estTokens(assistant.content) + 'tok');
+      if (S.abortReason === 'watchdog') {
+        if (!assistant.content) assistant.content = '〔响应超时 · 已自动解卡〕内核长时间没有返回新内容，已解除等待，请点「重试」。';
+        else assistant.content = (assistant.content || '') + '\n\n— 响应超时 · 已自动解卡（已保留写出的内容，可点「重试」继续）—';
+        assistant.finish = 'watchdog_timeout';
+        addLog('err', 'STOP by watchdog (auto-recover, not manual) partial_out≈' + estTokens(assistant.content) + 'tok');
+      } else {
+        assistant.content = (assistant.content || '') + '\n\n— 已手动停止 ИНТЕРРАПТ —';
+        addLog('err', 'STOP by user  partial_out≈' + estTokens(assistant.content) + 'tok');
+      }
     } else {
       const em = (e && e.message) || String(e);
       addLog('err', 'ERR ' + em);
@@ -19626,6 +19637,7 @@ async function sendMessage(){
       }
     }
   } finally {
+    S.abortReason = '';
     assistant.pending = false;
     assistant.genPending = false;
     assistant.ms = Math.round(performance.now() - t0);
@@ -19675,6 +19687,7 @@ function hash4(s){
 function stopRun(){
   if (!S.streaming) return;
   S.stopRequested = true;
+  S.abortReason = 'user';
   if (S.abort && typeof S.abort.abort === 'function') { try { S.abort.abort(); } catch(_){} }
   addLog('err', 'STOP requested…');
 }
@@ -19777,7 +19790,7 @@ function liveNoteHtml(m){
 }
 function selfTouchStreamActivity(){ try { window.__streamLastActivity = Date.now(); } catch(_){} }
 function selfForceRecoverStuck(reason){
-  try { S.stopRequested = true; } catch(_){}
+  try { S.stopRequested = true; S.abortReason = 'watchdog'; } catch(_){}
   try { if (S.abort && typeof S.abort.abort === 'function') S.abort.abort(); } catch(_){}
   const finish = function(){
     try {
@@ -19814,7 +19827,7 @@ function startStreamWatchdog(){
       const last = Math.max(Number(window.__streamLastActivity) || 0, Number(window.__streamStartedAt) || 0);
       const lm = S.liveMsg || (S.messages || []).slice().reverse().find(function(m){ return m && m.role === 'assistant' && (m.pending || m.genPending); });
       const generating = !!(lm && lm.genPending);
-      const limit = generating ? 300000 : ((lm && lm._longWait) ? 180000 : 45000);
+      const limit = generating ? 300000 : ((lm && lm._longWait) ? 240000 : 120000);
       if (last && now - last > limit) {
         const secs = Math.round((now - last) / 1000);
         try { addLog('err', 'WATCHDOG STUCK idle_s=' + secs + ' gen=' + (generating ? '1' : '0') + ' recover=1'); } catch(_){}
@@ -20715,7 +20728,7 @@ function evoResetOnNewChat(){
 
 function newChat(){
   if (S.streaming) { toast('正在回答，先按停止'); return; }
-  if (!S.messages.length) { evoResetOnNewChat(); S.sessionId = newSessionId(); try { saveChat(); } catch(_){} resetLeftLogForNewThread(); emitBootLog(false); addLog('banner', '/* ── NEW THREAD · LOG REGENERATED ── */'); addLog('sys', 'NEWCHAT fresh_thread=1 left.trace=REGENERATED old_queue=0 old_lines=0'); addLog('sys', 'EVO.NEWCHAT RESET fresh_thread=1 old_upgrades_removed=1'); toast('已开启新对话：左侧日志已重新生成'); return; }
+  if (!S.messages.length) { evoResetOnNewChat(); S.sessionId = newSessionId(); try { saveChat(); } catch(_){} addLog('banner', '/* ── NEW THREAD · NEW TRACE APPENDED (OLD LOG KEPT) ── */'); emitBootLog(false); addLog('sys', 'NEWCHAT fresh_thread=1 left.trace=OLD_KEPT+NEW_APPENDED old_lines=' + logHistory.length); addLog('sys', 'EVO.NEWCHAT RESET fresh_thread=1 old_upgrades_removed=1'); toast('已开启新对话：旧日志保留，新日志已追加'); return; }
   const archived = archiveCurrentSession();
   resetCurrentThread();
   evoResetOnNewChat();
@@ -20724,10 +20737,9 @@ function newChat(){
   saveChat();
   renderChat();
   updateStatus();
-  resetLeftLogForNewThread();
+  addLog('banner', '/* ── NEW THREAD · NEW TRACE APPENDED (OLD LOG KEPT) ── */');
   emitBootLog(false);
-  addLog('banner', '/* ── NEW THREAD · LOG REGENERATED ── */');
-  addLog('sys', 'state reset: messages=0 turn=0  left.trace=REGENERATED  old_queue=0  archived=' + (archived ? 1 : 0) + '  sessions=' + S.sessions.length + '  evolution=RESET_TO_INITIAL');
+  addLog('sys', 'state reset: messages=0 turn=0  left.trace=OLD_KEPT+NEW_APPENDED  old_lines=' + logHistory.length + '  archived=' + (archived ? 1 : 0) + '  sessions=' + S.sessions.length + '  evolution=RESET_TO_INITIAL');
   addLog('sys', 'EVO.NEWCHAT RESET old_upgrades_removed=1 -> gen=0 params=12 code_bank=0 era=1 instances=1');
   setRightState('READY', 'dim');
   setLeftState('IDLE', 'dim');
@@ -23600,10 +23612,15 @@ function boot(){
   hydrateMedia();
 
   lastEnterResetAt = Date.now();
-  /* 每次进入都重新生成左侧日志，不再回放上一次的旧日志；右侧聊天与永久记忆仍保留 */
-  resetLeftLogForNewThread();
-  emitBootLog(false);
-  addLog('sys', 'LEFT.LOG fresh_boot regenerated=1 old_lines=0 chat.kept=' + S.messages.length);
+  /* 保留旧日志：先恢复上次日志，再追加本次进入/重新生成的新行；旧日志不删 */
+  const restoredLog = loadLogHistoryIntoDom();
+  if (restoredLog > 0) {
+    addLog('sys', 'SESSION RESTORED: left trace kept lines=' + restoredLog + ' chat.kept=' + S.messages.length);
+    addLog('out', 'READY. waiting for input_');
+    addLog('sys', 'LEFT.LOG preserved old_lines=' + restoredLog + ' new_trace=appended');
+  } else {
+    emitBootLog(false);
+  }
   try { selfCoreBoot(); } catch(_){}
   try {
     window.__elbrusRuntimeErrors = window.__elbrusRuntimeErrors || [];
