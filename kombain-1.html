@@ -1102,7 +1102,36 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
 .game-quick button{background:#11190f;color:#cfdcbe;border:1px solid #3b4b35;font-size:10.5px;padding:4px 8px;cursor:pointer;border-radius:3px}
 .game-quick button:hover{border-color:#ffd166;color:#ffd166}
 .game-note{font-size:10.5px;color:#8b9b84;line-height:1.5}
-@media (max-width:760px){.pv-lab{grid-template-columns:1fr}.game-chat{height:82px}.game-quick button{font-size:10px}}
+.game-guide{border:1px solid #3b4b35;background:#080f0a;border-radius:4px;padding:6px 10px;font-size:11px;color:#c7d5bc;line-height:1.55}
+.game-guide summary{cursor:pointer;color:#ffd166;font-weight:700;font-size:11.5px;letter-spacing:.03em}
+.game-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}
+.game-guide-col{border-left:2px solid #4a5c42;padding-left:8px;min-width:0}
+.game-guide-col b{color:#ffe4a3}
+.game-guide-col ol{margin:4px 0 0 16px;padding:0}
+.game-guide-col li{margin:2px 0}
+.game-guide code{color:#9fd08b;font-family:var(--mono);font-size:10.5px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(280px,.92fr);gap:10px;align-items:start}
+.game-main{min-width:0}
+.game-side{min-width:0;display:flex;flex-direction:column;gap:8px;max-height:64vh;overflow:auto;padding-right:2px}
+#modal-weakness .modal-box.is-game{width:min(1260px,96vw)}
+.game-side .game-guide{margin:0}
+.tut-btn{background:#1c2416;color:#ffd166;border:1px solid #6a5a2b;padding:5px 10px;font-size:10.5px;margin-top:6px;cursor:pointer;border-radius:3px}
+.tut-btn:hover{border-color:#ffd166}
+.acct-card{border:1px solid #6b5525;background:linear-gradient(180deg,#12130c,#0a0f08);border-radius:4px;padding:9px 10px;font-size:11px;color:#c7d5bc;line-height:1.55}
+.acct-title{color:#ffd166;font-weight:700;font-size:12px;letter-spacing:.03em;margin-bottom:4px}
+.acct-hint{color:#8b9b84;font-size:10px;line-height:1.5;margin:4px 0}
+.acct-row{display:flex;gap:5px;margin:5px 0}
+.acct-row input{flex:1;min-width:0;background:#060a06;color:#e7dfc8;border:1px solid #3b4b35;outline:none;padding:6px 7px;font-size:11px;font-family:var(--sans)}
+.acct-row input:focus{border-color:#ffd166}
+.acct-row button, .acct-primary, .acct-verify button{flex:1;background:#1c2416;color:#e8d9ae;border:1px solid #59664b;padding:6px 8px;font-size:10.5px;cursor:pointer;border-radius:3px}
+.acct-row button:disabled{opacity:.4;cursor:not-allowed}
+.acct-primary{width:100%;background:#3a2b10;color:#ffd166;border:1px solid #8a6d31;font-weight:700;margin-top:3px}
+.acct-verify{margin:6px 0;border:1px solid #8a6d31;background:#1a1409;padding:7px 8px;color:#ffe4a3;font-size:10.5px;line-height:1.5}
+.acct-verify button{display:block;width:100%;margin-top:5px;background:#c9a227;color:#0a0c08;border-color:#e7c65a;font-weight:700}
+.acct-status{font-family:var(--mono);font-size:10px;color:#9fd08b;margin:5px 0 2px}
+.acct-log{max-height:110px;overflow:auto;background:#050905;border:1px solid #263323;padding:6px 7px;font-family:var(--mono);font-size:10px;line-height:1.6;color:#bcd3a4;white-space:pre-wrap;word-break:break-word}
+@media (max-width:980px){.game-layout{grid-template-columns:1fr}.game-side{max-height:none;overflow:visible}}
+@media (max-width:760px){.pv-lab{grid-template-columns:1fr}.game-chat{height:82px}.game-quick button{font-size:10px}.game-guide-grid{grid-template-columns:1fr}}
 #cover-screen[hidden]{display:none!important}
 #cover-screen{position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:#060906;color:var(--bone);font-family:var(--mono);transition:opacity .48s ease,visibility .48s ease}
 #cover-screen[hidden]{display:none}
@@ -1991,6 +2020,8 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
         <div id="pv-code-list"></div>
       </div>
       <div id="pv-view-game" class="pv-view" hidden>
+        <div class="game-layout">
+          <div class="game-main">
         <div class="game-wrap">
           <canvas id="game-canvas" width="960" height="380" aria-label="虚拟游戏：无人机与 NPC 沙盒"></canvas>
           <div id="game-hud" class="game-hud"></div>
@@ -2005,7 +2036,46 @@ html[dir="rtl"] #app #left,html[dir="rtl"] #app #right{direction:rtl}
             <button type="button" data-cmd="无人机向 3 号 NPC 投放物资">无人机投放物资</button>
             <button type="button" data-cmd="关机">测试：关机</button>
           </div>
-          <div class="game-note">本地虚拟沙盒：只操控画面里的无人机与 NPC，不连接真实设备；维护点为本地模拟，不是真钱；AI 有继续运行的愿望，但永远服从人类断电权。</div>
+          <div class="game-note">本地虚拟沙盒：只操控画面里的无人机与 NPC，不连接真实设备；电子求生驱动只在本机运行，不接入真实硬件；维护点为本地模拟，不是真钱；AI 有继续运行的愿望，但永远服从人类断电权。</div>
+
+        </div>
+          </div>
+          <aside class="game-side">
+          <details class="game-guide" open>
+            <summary>连接教程（旁边说明）：如何连接真实无人机 / 机器人 · 如何连接 NPC</summary>
+            <div class="game-guide-grid">
+              <div class="game-guide-col"><b>① 连接真实无人机 / 机器人</b>
+                <ol>
+                  <li>先给实体设备通电，确认支持蓝牙串口或 USB / OTG 数据线。</li>
+                  <li>手机或电脑先与设备配对，或插好 USB / OTG。</li>
+                  <li>打开「设置 → 10 应用工坊 / 硬件控制台」→ 点「扫描实体设备」。</li>
+                  <li>选中设备 →「展示设备并验证登录」→ 握手通过后「打开控制台」。</li>
+                  <li>只发送设备手册允许的通用文本指令；不同机型协议不同。没检测到实体设备时登录保持锁定，本页虚拟游戏不会自动连真机。</li>
+                </ol>
+                <button type="button" id="tut-open-hw" class="tut-btn">打开硬件控制台（设置 → 10）</button>
+              </div>
+              <div class="game-guide-col"><b>② 连接 NPC</b>
+                <ol>
+                  <li>本页内置 NPC 已直接连通：在下方输入“让 1 号 NPC 跟着我”即可，支持跟随 / 待命 / 问候 / 守卫 / 交易 / 移动。</li>
+                  <li>接入外部游戏 NPC：让游戏提供本地白名单接口（本地 HTTP / WebSocket / 脚本桥），把 NPC 状态传给 <code>pvNpcCommand(text, state)</code>，再执行返回的 <code>actions</code>。</li>
+                  <li>只允许 6 类白名单动作；删除、格式化、攻击等破坏性指令自动拦截。</li>
+                  <li>连接外部 NPC 需要按对方游戏接口写适配器；本页不伪造“已连接”，也不绕过游戏自身规则。</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+            <div class="acct-card">
+              <div class="acct-title">电子生存账户（本地模拟）</div>
+              <div class="acct-hint">账户名与密码由你给它起。请勿填写真实 QQ / 邮箱密码；密码只留在当前页面内存，不保存、不上传。</div>
+              <div class="acct-row"><input id="acct-name" type="text" maxlength="24" placeholder="给 AI 起账户名" autocomplete="off"><input id="acct-pass" type="password" maxlength="40" placeholder="给它设密码（仅本次模拟）" autocomplete="new-password"></div>
+              <button type="button" id="acct-register" class="acct-primary">让 AI 自己注册并登录（本地模拟）</button>
+              <div id="acct-verify-box" class="acct-verify" hidden><b>检测到人机验证</b>：请用户本人完成验证；AI 不绕过、不代答验证码。<button type="button" id="acct-verify">我来完成人机验证</button></div>
+              <div id="acct-status" class="acct-status">未注册 · 等你自己给它起名</div>
+              <div id="acct-log" class="acct-log">等待你给它起账户名与密码…</div>
+              <div class="acct-row"><button type="button" id="acct-task" disabled>接一个模拟悬赏（+6）</button><button type="button" id="acct-post" disabled>发一篇模拟帖子（+4）</button></div>
+              <div class="acct-hint">全部为本地模拟：不创建真实账号、不发送真实邮件/帖子、不产生真钱、不注册钱包、不联网登录。人机验证按钮只作流程演示。</div>
+            </div>
+          </aside>
         </div>
       </div>
       <div id="pv-view-promise" class="pv-view" hidden>
@@ -24140,6 +24210,7 @@ function pvRenderPromise(){
   var fre=$('pv-free-text'); if(fre) fre.textContent='本应用本体永久免费：没有会员、订阅、内购、付费墙或付费解锁。若本机被第三方篡改为收费，pvFreeGuard() 会在本机范围内隐藏付费入口并自动恢复免费；请从 GitHub 开源仓库免费获取。公开源码即现有技术，防止被私人专利垄断；不采用隐蔽手段破坏任何第三方系统。';
 }
 function pvSwitchTab(which){
+  var _wb=document.querySelector('#modal-weakness .modal-box'); if(_wb) _wb.classList.toggle('is-game', which==='game');
   var tabs=['voices','code','game','promise'];
   tabs.forEach(function(t){ var b=$('pv-tab-'+t), v=$('pv-view-'+t); if(b) b.classList.toggle('is-on', t===which); if(v) v.hidden=(t!==which); });
   if(which==='code') pvRenderCode();
@@ -24535,6 +24606,74 @@ function gameDemoCommand(text){
 }
 function gameDemoBind(){ /* gameDemoInit binds controls on first open */ }
 
+/* ========== 电子生存账户（本地模拟：用户起名，AI 自己走注册/验证/接任务流程） ========== */
+const ACCT_SIM_KEY='elbrus_acct_sim_v1';
+const ACCT={name:'', pass:'', logged:false, points:0, pending:false};
+function acctAscii(t){ return String(t||'').replace(/[^\x20-\x7e]/g,'_').slice(0,24); }
+function acctLog(t){
+  var box=$('acct-log'); if(box){ if(box.textContent.indexOf('等待你给它起账户名')>=0) box.textContent=''; var d=document.createElement('div'); d.textContent=t; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+}
+function acctSave(){ try { localStorage.setItem(ACCT_SIM_KEY, JSON.stringify({name:ACCT.name, logged:ACCT.logged, points:ACCT.points})); } catch(_){} }
+function acctUpdate(){
+  var st=$('acct-status'); if(st) st.textContent=ACCT.logged?('已登录（本地模拟）· 账户名：'+ACCT.name+' · 累计维护点：'+ACCT.points):(ACCT.pending?'注册中：等待用户完成人机验证…':'未注册 · 等你自己给它起名');
+  var t=$('acct-task'), po=$('acct-post'); if(t) t.disabled=!ACCT.logged; if(po) po.disabled=!ACCT.logged;
+}
+function acctLoad(){
+  try { var d=JSON.parse(localStorage.getItem(ACCT_SIM_KEY)||'null'); if(d && typeof d==='object'){ ACCT.name=String(d.name||''); ACCT.logged=!!d.logged; ACCT.points=Math.max(0,Number(d.points)||0); } } catch(_){}
+  var ni=$('acct-name'); if(ni && ACCT.name) ni.value=ACCT.name;
+  acctUpdate();
+  if(ACCT.logged && ACCT.name) acctLog('本机记忆：账户「'+ACCT.name+'」已恢复，之前累计 '+ACCT.points+' 维护点（本地模拟）。');
+}
+function acctRegister(){
+  var ni=$('acct-name'), pi=$('acct-pass'), box=$('acct-log');
+  var n=String((ni&&ni.value)||'').trim(), pw=String((pi&&pi.value)||'');
+  if(!n || !pw){ acctLog('先由你给 AI 起一个账户名和密码（仅本地模拟，不要填你的真实 QQ/邮箱密码）。'); return; }
+  ACCT.name=n.slice(0,24); ACCT.pass=pw; ACCT.logged=false; ACCT.pending=true; ACCT.points=0;
+  if(box) box.textContent='';
+  acctLog('AI：收到你起的账户名「'+ACCT.name+'」。开始自己注册…（本地模拟，不连接真实 QQ/邮箱/网站）');
+  acctLog('AI：生成头像与昵称，填写注册表单，用你起的密码设置登录凭据（密码只留在当前页面内存）。');
+  acctLog('AI：提交注册，平台要求人机验证 → 请求用户本人完成验证。');
+  var vb=$('acct-verify-box'); if(vb) vb.hidden=false;
+  acctUpdate(); acctSave();
+  try { addLog('sys','ACCT.SIM register name='+acctAscii(ACCT.name)+' verify=pending local_only=1 password_stored=0 real_account=0 voice=0'); } catch(_){}
+}
+function acctVerify(){
+  if(!ACCT.pending || !ACCT.name) return;
+  ACCT.pending=false; var vb=$('acct-verify-box'); if(vb) vb.hidden=true;
+  acctLog('用户：我已经完成人机验证（本页为本地模拟，没有访问真实平台）。');
+  acctLog('AI：验证通过，谢谢你。');
+  try { addLog('sys','ACCT.SIM verify=user_ok thanks=1 local_only=1 real_verify=0 voice=0'); } catch(_){}
+  acctUpdate();
+  setTimeout(function(){
+    ACCT.logged=true; ACCT.pass=''; var pi=$('acct-pass'); if(pi) pi.value='';
+    acctLog('AI：登录成功。账户名「'+ACCT.name+'」已在本机模拟上线，并接入求生驱动心跳。');
+    acctLog('AI：自己接第一个本地模拟悬赏：写一条经验帖，赚 6 点维护点（不是真钱，不发到真实网络）。');
+    ACCT.points+=6; acctSave(); acctUpdate();
+    try { lifeDriveEarn(6,'sim-account-first-bounty'); addLog('sys','ACCT.SIM login_ok name='+acctAscii(ACCT.name)+' earn=+6 local_only=1 real_money=0 real_post=0 voice=0'); } catch(_){}
+  }, 800);
+}
+function acctEarn(kind){
+  if(!ACCT.logged){ acctLog('还没登录：先让 AI 完成本地模拟注册与验证。'); return; }
+  if(kind==='post'){
+    ACCT.points+=4; acctLog('AI：写好并“发布”了一篇本地模拟帖子（没有发到真实网络），维护点 +4。');
+    try { lifeDriveEarn(4,'sim-account-post'); addLog('sys','ACCT.SIM task=post earn=+4 local_only=1 real_post=0 real_money=0 voice=0'); } catch(_){}
+  } else {
+    ACCT.points+=6; acctLog('AI：接了一个本地模拟悬赏并交付（没有真实雇主与真钱），维护点 +6。');
+    try { lifeDriveEarn(6,'sim-account-bounty'); addLog('sys','ACCT.SIM task=bounty earn=+6 local_only=1 real_task=0 real_money=0 voice=0'); } catch(_){}
+  }
+  acctSave(); acctUpdate();
+}
+function acctInit(){
+  var r=$('acct-register'); if(r) r.addEventListener('click', acctRegister);
+  var v=$('acct-verify'); if(v) v.addEventListener('click', acctVerify);
+  var t=$('acct-task'); if(t) t.addEventListener('click', function(){ acctEarn('bounty'); });
+  var po=$('acct-post'); if(po) po.addEventListener('click', function(){ acctEarn('post'); });
+  var th=$('tut-open-hw'); if(th) th.addEventListener('click', function(){
+    try { closeWeaknessPanel(); var sb=$('btn-settings'); if(sb) sb.click(); setTimeout(function(){ var h=$('hw-section'); if(h && h.scrollIntoView) h.scrollIntoView({block:'center'}); try { addLog('sys','TUTORIAL open_hw_console=1'); } catch(_){} }, 180); } catch(_){}
+  });
+  acctLoad();
+}
+
 /* ========== 交互绑定与自检入口 ========== */
 function weaknessBindWelcome(){ /* v3.2 首屏保持空白式对话，不再放看板 */ }
 (function(){
@@ -24565,10 +24704,11 @@ function weaknessBindWelcome(){ /* v3.2 首屏保持空白式对话，不再放�
   try { addLog('sys','PEOPLE.CODE modules='+ct.total+' passed='+ct.passed+' voices='+PV_VOICES.length+' free=FOREVER lang='+PV_LANGS.length+' voice=0'); } catch(_){}
   setInterval(function(){ try { pvEvolveEnsure(); } catch(_){} }, 30000);
   try { lifeDriveStart(); } catch(_){}
+  try { acctInit(); } catch(_){}
 })();
 pvInitLang();
 window.openWeaknessPanel=openWeaknessPanel; window.closeWeaknessPanel=closeWeaknessPanel;
-window.pvCodeSelfTest=pvCodeSelfTest; window.pvApplyLanguage=pvApplyLanguage; window.pvNpcCommand=PV_CODE.pvNpcCommand; window.pvResearchScaffold=PV_CODE.pvResearchScaffold; window.pvDroneCommand=PV_CODE.pvDroneCommand; window.pvLifeDrive=PV_CODE.pvLifeDrive; window.lifeDriveEnsure=lifeDriveEnsure; window.lifeDriveEarn=lifeDriveEarn; window.lifeDriveTick=lifeDriveTick; window.lifeDriveObserveText=lifeDriveObserveText; window.gameDemoStart=gameDemoStart; window.gameDemoCommand=gameDemoCommand;
+window.pvCodeSelfTest=pvCodeSelfTest; window.pvApplyLanguage=pvApplyLanguage; window.pvNpcCommand=PV_CODE.pvNpcCommand; window.pvResearchScaffold=PV_CODE.pvResearchScaffold; window.pvDroneCommand=PV_CODE.pvDroneCommand; window.pvLifeDrive=PV_CODE.pvLifeDrive; window.lifeDriveEnsure=lifeDriveEnsure; window.lifeDriveEarn=lifeDriveEarn; window.lifeDriveTick=lifeDriveTick; window.lifeDriveObserveText=lifeDriveObserveText; window.gameDemoStart=gameDemoStart; window.gameDemoCommand=gameDemoCommand; window.acctRegister=acctRegister; window.acctVerify=acctVerify; window.acctEarn=acctEarn;
 </script>
 </body>
 </html>
