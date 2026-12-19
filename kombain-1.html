@@ -14687,6 +14687,7 @@ function ineyAnyModalOpen(){
   return false;
 }
 function ineySeedCheckUnlocks(){
+  return []; /* v5.3: 外部 AI 声音种子不再弹出或解锁 */
   try {
     if (typeof S === 'undefined' || !S) return [];
     if (S.streaming) return [];
@@ -14707,6 +14708,7 @@ function updateVoiceSeedUi(){
   try {
     const cur = ineyVoiceCurrent();
     const btn = $('btn-voice-seed'); if (!btn) return;
+    btn.style.display = 'none'; return; /* v5.3: 不显示外部 AI 声音种子入口 */
     const ver = selfAiVersionInfo().ver;
     const hasUnlockedSeed = ineyVoiceSeedsAll().some(function(sd){ return sd.id !== 'shuang' && sd.unlock <= ver + 0.0001; });
     btn.style.display = hasUnlockedSeed ? '' : 'none';
