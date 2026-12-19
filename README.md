@@ -7,6 +7,20 @@
 > 诚实说明：本仓库提供应用的完整前端、研究审计、自检与能力底座；它不包含任何闭源模型权重。
 > 「超越所有 AI」是设计目标与公开短板补齐清单，不是已获第三方认证的基准结论。请以自检结果和实际使用为准。
 
+## 直接下载（不懂源码 / 不会 clone 的人看这里）
+
+不用下载整个仓库，也不用安装开发工具；安装包直接放在**本仓库**的 Releases 里（没有另开新项目）：
+
+- **安卓手机 / 平板安装包 APK**：[下载 elbrus-1-v1.0.0-android.apk](https://github.com/Junfeng2012/elbrus-1/releases/latest/download/elbrus-1-v1.0.0-android.apk)  
+  下载后点开安装；如果手机提示“允许安装未知来源应用”，允许一次即可；覆盖安装会保留旧存档。
+- **开源离线包 ZIP**：[下载 elbrus-1-v1.0.0-open-source.zip](https://github.com/Junfeng2012/elbrus-1/releases/latest/download/elbrus-1-v1.0.0-open-source.zip)  
+  解压后直接用浏览器打开里面的 `kombain-1.html`。
+- **单文件网页版 HTML**：[下载 elbrus-1.html](https://github.com/Junfeng2012/elbrus-1/releases/latest/download/elbrus-1.html)  
+  下载后双击，用 Chrome / Edge / 手机浏览器打开即可，无需联网、无需安装。
+- 所有版本与更新记录：[打开 Releases 页面](https://github.com/Junfeng2012/elbrus-1/releases/latest)
+
+> 联网对话需要自行在应用「设置」里填写自己的模型 API 地址与 Key；不填也能离线运行本地能力与自检。
+
 ## 快速开始
 
 1. 下载或克隆本仓库。
