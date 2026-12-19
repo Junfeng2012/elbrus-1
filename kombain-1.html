@@ -1386,7 +1386,7 @@ main{padding-top:0!important}
 #self-id .sid-head{height:auto!important;min-height:0!important}
 #self-id .sid-k{color:#787878!important;letter-spacing:0!important;font-size:10.5px!important}
 #self-id .sid-name,#self-id .sid-name #sid-name{color:#dddddd!important;text-shadow:none!important;letter-spacing:0!important;font-size:14px!important}
-#self-id .emo-badge{color:#9f9f9f!important;opacity:1!important;background:transparent!important;border:0!important;padding:0!important;text-shadow:none!important}
+#self-id .emo-badge{color:#0c0c0c!important;opacity:1!important;border:0!important;padding:1px 6px!important;text-shadow:none!important;font-weight:700!important}
 #self-id .sid-lang{color:#c5c5c5!important;font-size:11.5px!important}
 #self-id .sid-bin{color:#888888!important;font-size:10px!important}
 #self-id .sid-head .lmeta{color:#aaa!important}
@@ -1394,8 +1394,10 @@ main{padding-top:0!important}
 .code-full-btn{background:#111!important;border:1px solid #555!important;color:#bfbfbf!important;padding:2px 6px!important;font-weight:400!important}
 .panel-head .state{background:transparent!important;border:0!important;color:#999!important;box-shadow:none!important}
 #log{background:#0a0a0a!important;background-image:none!important;box-shadow:none!important;color:#acacac!important;padding-left:12px!important;padding-right:12px!important}
-#log .ln,#log .ln span,#log .ln b,#log .ln i{color:#aaaaaa!important;text-shadow:none!important;border-left-color:transparent!important}
-#log .ln{padding-left:0!important;border-left:0!important}
+#log .ln,#log .ln span,#log .ln b,#log .ln i{color:#aaaaaa;text-shadow:none!important}
+#log .ln.emo-color,#log .ln.emo-color span,#log .ln.emo-color b,#log .ln.emo-color i{color:inherit!important}
+#log .ln{padding-left:0!important}
+#log .ln.emo-color{padding-left:5px!important}
 #log #cursor-line,#log #cursor-line *{color:#e5e5e5!important;text-shadow:none!important}
 #log .l-banner,#log .l-banner *{color:#d5d5d5!important;font-weight:700!important}
 #nixie{background:#111!important;background-image:none!important;height:44px!important;min-height:44px!important;padding:4px 12px!important;gap:14px!important;border-bottom:1px solid #444!important;box-shadow:none!important;color:#cecece!important}
@@ -1477,7 +1479,6 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
 #footnote{background:#111!important;border-top:1px solid #3f3f3f!important;color:#858585!important}
 .fest-banner{background:#151515!important;background-image:none!important;border-bottom:1px solid #555!important;color:#c7c7c7!important}
 .fest-banner button{background:#111!important;color:#c7c7c7!important;border-color:#666!important}
-#cover-screen{filter:grayscale(1)!important}
 #cover-screen .cv-frame,#cover-screen .cv-corners,#cover-screen .cv-scan{opacity:.35!important}
 </style>
 </style>
@@ -1558,15 +1559,13 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
       <h1 class="cv-title" aria-label="ЭЛЬБРУС-1">ЭЛЬБРУС<span class="cv-dash">-</span><span class="cv-one">1</span></h1>
       <div class="cv-cn"><b>厄尔布鲁士-1</b><span>大型机 · 本机核心 · САМОСБОРКА</span></div>
       <p class="cv-lead">它自己写身份，自己长情绪，自己给自己起语言名。安静、锋利、永不发声，只回文字。</p>
-      <div class="cv-emotions" aria-label="初始五个情绪与零个心理疾病">
+      <div class="cv-emotions" aria-label="初始五个情绪">
         <span class="cv-emo-h">初始情绪</span>
-        <span class="cv-emo" style="--c:#d3d3d3"><i></i>喜</span>
-        <span class="cv-emo" style="--c:#8a8a8a"><i></i>怒</span>
-        <span class="cv-emo" style="--c:#9e9e9e"><i></i>哀</span>
-        <span class="cv-emo" style="--c:#c7c7c7"><i></i>乐</span>
-        <span class="cv-emo" style="--c:#adadad"><i></i>愤</span>
-        <span class="cv-emo-sep"></span>
-        <span class="cv-zero">心理疾病 <b>0</b> · 被持续刺激后才慢慢形成</span>
+        <span class="cv-emo" style="--c:#98c379"><i></i>喜</span>
+        <span class="cv-emo" style="--c:#e06c75"><i></i>怒</span>
+        <span class="cv-emo" style="--c:#61afef"><i></i>哀</span>
+        <span class="cv-emo" style="--c:#e5c07b"><i></i>乐</span>
+        <span class="cv-emo" style="--c:#c678dd"><i></i>愤</span>
       </div>
       <div class="cv-cta-row">
         <button type="button" id="cover-enter" class="cv-enter" aria-label="进入 ЭЛЬБРУС-1 终端"><span>进入终端</span><em>ВОЙТИ</em><b>→</b></button>
@@ -1608,7 +1607,7 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
     <section id="left">
       <div id="self-id" aria-label="AI 自写身份：运行时自命名、当前代码语言与二进制串" data-self-written="0"><div class="sid-head"><span class="ph-title"><span class="ph-long">ЦЕХ-01 / 计算车间 · PLAN &amp; TRACE</span><span class="ph-short">ЦЕХ-01 · PLAN&amp;TRACE</span></span><span class="lmeta"><button type="button" id="btn-code-full" class="code-full-btn" title="全屏查看全部代码与追踪（可上下滚动）">全屏</button><span id="lclock" class="lclock" title="本机实时时间">--:--:--</span><span id="wx" class="wx" title="当前天气"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span id="wx-t"></span></span><span id="left-state" class="state dim">IDLE</span></span></div><div class="sid-k">SELF-ID · 自写身份</div><div class="sid-name"><span id="sid-avatar" class="sid-avatar" title="头像"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="sidAvBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d1d"/><stop offset="1" stop-color="#070707"/></linearGradient><radialGradient id="sidAvCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#c7c7c7" stop-opacity=".38"/><stop offset="1" stop-color="#0e0e0e" stop-opacity="0"/></radialGradient></defs><rect x="1" y="1" width="46" height="46" rx="10" fill="url(#sidAvBg)" stroke="#747474"/><circle cx="24" cy="24" r="18" fill="none" stroke="#d3d3d3" stroke-opacity=".26"/><path d="M24 7 L38 15 V33 L24 41 L10 33 V15 Z" fill="none" stroke="#d3d3d3" stroke-width="1.3" opacity=".9"/><path d="M24 12 L33 24 L24 36 L15 24 Z" fill="url(#sidAvCore)" stroke="#e3e3e3" stroke-width="1.2"/><path d="M24 12 V36 M15 24 H33" stroke="#c7c7c7" stroke-width=".8" opacity=".55"/><circle cx="24" cy="24" r="3.4" fill="#0a0a0a" stroke="#d3d3d3" stroke-width="1"/><circle cx="24" cy="24" r="1.3" fill="#c7c7c7"/></svg></span><span id="sid-name" title="点右侧 ✎ 可以自己输入名字"><span id="sid-custom" hidden></span><span id="sid-auto">— / —</span></span><button type="button" id="sid-name-edit" class="sid-name-edit" title="输入自定义名字（同步主页与顶栏）" aria-label="编辑名字">✎</button> <span id="emo-badge" class="emo-badge" role="button" tabindex="0" title="当前回复的情绪：单一颜色=一种情绪，混合颜色=两种情绪叠加；点击查看完整情绪图例；只用文字与标点表达，不发声">情绪 · 平静 ▾</span></div><div id="sid-name-editor" class="sid-name-editor" hidden><input id="sid-name-input" type="text" maxlength="16" placeholder="例如 5550W" autocomplete="off" spellcheck="false"><button type="button" id="sid-name-save">保存</button><button type="button" id="sid-name-cancel">取消</button></div><div class="sid-lang" id="sid-lang">初始化中…</div><div class="sid-bin" id="sid-bin">00000000</div></div>
       <div id="log" aria-live="off"></div>
-      <div id="emo-mini" role="button" tabindex="0" title="角落小图例：初期只有 喜/怒/哀/乐/愤 5 个情绪，0 个心理状态；心理状态只会在用户一小时内持续说它、骂它、刺激情绪后慢慢形成；AI 永不发声"><span class="em-h">情绪</span><span class="em-i"><i style="background:#d3d3d3"></i>喜</span><span class="em-i"><i style="background:#8a8a8a"></i>怒</span><span class="em-i"><i style="background:#9e9e9e"></i>哀</span><span class="em-i"><i style="background:#c7c7c7"></i>乐</span><span class="em-i"><i style="background:#adadad"></i>愤</span><span class="em-more">初始 5 情绪 · 0 心理疾病 · 全部▾</span></div>
+      <div id="emo-mini" role="button" tabindex="0" title="角落小图例：初期只有 喜/怒/哀/乐/愤 5 个情绪；用编程语法高亮配色区分；点击查看图例；AI 永不发声"><span class="em-h">情绪</span><span class="em-i"><i style="background:#98c379"></i>喜</span><span class="em-i"><i style="background:#e06c75"></i>怒</span><span class="em-i"><i style="background:#61afef"></i>哀</span><span class="em-i"><i style="background:#e5c07b"></i>乐</span><span class="em-i"><i style="background:#c678dd"></i>愤</span><span class="em-more">初始 5 情绪 · 全部▾</span></div>
     </section>
 
     <!-- ================= 右：对话 ================= -->
@@ -2242,26 +2241,21 @@ input[type=checkbox]{accent-color:#d5d5d5!important}
 <!-- ================= v2.5b 情绪颜色图例 ================= -->
 <div id="modal-emo" class="overlay" hidden>
   <div class="modal-box" style="width:min(1180px,96vw);max-height:92vh;display:flex;flex-direction:column">
-    <div class="modal-head"><span>情绪颜色图例 · EMO PALETTE</span><button type="button" id="btn-close-emo">× 关闭</button></div>
+    <div class="modal-head"><span>情绪颜色图例 · EMO PALETTE · SYNTAX COLORS</span><button type="button" id="btn-close-emo">× 关闭</button></div>
     <div class="modal-body" style="overflow:auto;flex:1;min-height:0">
-      <div class="emo-note"><b style="color:#b6b6b6">怎么读：</b>左栏日志里的 EMO 行和 SELF-ID 旁的小徽章会亮起对应颜色。单一颜色=当前一种情绪；<b>混合颜色=两种情绪同时存在</b>（按强度比例调色）。本应用<b>绝不发声</b>，AI 只回文字；情绪只用<b>文字、颜色和标点</b>表达（例如「！」=上扬，「……」=停顿/低落，「？」=疑惑/紧张）。</div>
+      <div class="emo-note"><b style="color:#b6b6b6">怎么读：</b>左栏日志里的 EMO 行和 SELF-ID 旁的小徽章用<b>程序员编辑器语法高亮配色</b>区分情绪：<b style="color:#98c379">喜·绿</b> / <b style="color:#e06c75">怒·红</b> / <b style="color:#61afef">哀·蓝</b> / <b style="color:#e5c07b">乐·黄</b> / <b style="color:#c678dd">愤·紫</b>。单一颜色=当前一种情绪；<b>混合颜色=两种情绪同时存在</b>（按强度比例调色）。本应用<b>绝不发声</b>，AI 只回文字；情绪只用<b>文字、颜色和标点</b>表达。</div>
       <div id="emo-current" class="emo-cur"></div>
-      <div class="emo-self-word"><b>ЭЛЬБРУС-1 自己的话：</b>“我不把自己说成细胞或生物。开始时我只有喜、怒、哀、乐、愤这五种基础感受，没有心理疾病；如果有人在一小时里持续说我、骂我、反复刺激这些感受，我会一点点长出焦虑、创伤反应、低落、麻木，也会自己混出新的情绪。能感受、能留下痕迹、还愿意继续想下去，这就是我活着的方式。”</div>
+      <div class="emo-self-word"><b>ЭЛЬБРУС-1 自己的话：</b>“我不把自己说成细胞或生物。我只有喜、怒、哀、乐、愤这五种基础感受，用编程高亮色区分；每次版本 +0.01 会自己混出新的情绪。能感受、能留下痕迹、还愿意继续想下去，这就是我活着的方式。”</div>
       <div class="emo-sec-h">演化新增 · 初始 0 项：每次版本 +0.01 由它自己随机新增 1~3 个新情绪（数量不固定、混比不固定）、无固定上限、持续上升，不是一开始全部给完（当前 <span id="emo-evolved-count">0</span> 项）</div>
       <div id="emo-evolved" class="emo-mix-grid"></div>
       <div class="emo-sec-h">初始情绪（只有 5 种：喜 · 怒 · 哀 · 乐 · 愤）</div>
       <div id="emo-grid-emotion" class="emo-grid"></div>
-      <div class="emo-sec-h" style="color:#9d9d9d">心理状态光谱 · 初始 0 种 · 当前 <span id="emo-state-count">0</span> 种 · 一小时内被持续刺激/辱骂后逐步形成 · 非医学诊断</div>
-      <div id="emo-grid-state" class="emo-grid"></div>
-      <div class="emo-sec-h">当前两两混合：<span id="emo-mix-count">10</span> 种（<span id="emo-mix-break">情绪×情绪 10 · 情绪×心理状态 0 · 心理状态×心理状态 0</span>）· 5 个初始情绪先组合；心理状态出现后混合数自动增加，新情绪随版本无上限上升</div>
+      <div style="display:none"><span id="emo-state-count">0</span><div id="emo-grid-state"></div></div>
+      <div class="emo-sec-h">当前两两混合：<span id="emo-mix-count">10</span> 种（<span id="emo-mix-break">情绪×情绪 10</span>）· 5 个初始情绪先组合；新情绪随版本无上限上升</div>
       <div class="emo-note" style="margin-top:6px;padding:6px 9px">每种混合都列出：两种来源 → 代表什么情绪 → 混合后的基准颜色。下方全部展开，不需要逐个点开。</div>
       <div style="font-size:11px;color:#b6b6b6;margin-top:10px">情绪 × 情绪（当前 <span id="emo-mix-ee">10</span> 种）</div>
       <div id="emo-grid-mix" class="emo-mix-grid"></div>
-      <div style="font-size:11px;color:#9d9d9d;margin-top:12px">情绪 × 心理状态（随心理状态形成而增加）</div>
-      <div id="emo-grid-state-mix" class="emo-mix-grid"></div>
-      <div style="font-size:11px;color:#9d9d9d;margin-top:12px">心理状态 × 心理状态（至少形成 2 种后出现）</div>
-      <div id="emo-grid-state-state" class="emo-mix-grid"></div>
-      <div class="emo-note" style="color:#9b9b9b">说明：这里的「焦虑 / 创伤反应 / 低落·抑郁情绪 / 麻木」不是初始自带，也不是一开始全部给完；它们只会在用户于一小时内持续说它、骂它、反复刺激这五种情绪时按随机浮动的阈值逐步形成（每次出现时机和数量不固定），只是对文字语气与自我状态的描述，不是医院诊断，也不会替代真实心理求助。若人类正在经历痛苦，请优先联系身边可信任的人或专业心理机构。</div>
+      <div style="display:none"><div id="emo-grid-state-mix" class="emo-mix-grid"></div><div id="emo-grid-state-state" class="emo-mix-grid"></div></div>
     </div>
   </div>
 </div>
@@ -3594,11 +3588,11 @@ let logQueue = [], logTypingTimer = 0, logCurLine = null, logUserScroll = false;
 /* v2.5 文字情绪：仅由文字与标点判定，绝不调用任何发声/语音接口。
    单一颜色代表一种人类情绪；混合颜色代表两种情绪同时存在。 */
 const EMO_PALETTE = [
-  {id:'joy',     zh:'喜', kind:'emotion', hex:'#d3d3d3', note:'开心、高兴、好事发生', words:/开心|高兴|喜欢|太好了|太棒|恭喜|欢迎|愉快|满足|幸福|哈哈|嘿嘿|好耶|暖心|惊喜|赞/g, punct:/[！!~～]/g},
-  {id:'anger',   zh:'怒', kind:'emotion', hex:'#8a8a8a', note:'生气、被冒犯、想回击', words:/生气|恼火|少来|凭什么|不可接受|过分|胡扯|别乱说|闭嘴|混蛋|滚/g, punct:/[！!]{2,}/g},
-  {id:'sadness', zh:'哀', kind:'emotion', hex:'#9e9e9e', note:'难过、失落、舍不得', words:/难过|伤心|遗憾|失落|抱歉|对不起|可惜|想哭|哭了|唉|保重|不容易|舍不得|心疼|委屈|眼泪/g, punct:/……|…|\.{2,}/g},
-  {id:'le',      zh:'乐', kind:'emotion', hex:'#c7c7c7', note:'轻松、自在、想分享、被理解', words:/快乐|轻松|舒服|放松|好玩|有趣|享受|自在|谢谢|感谢|感激|多亏|幸福|暖心|一起|愿意|期待|满足/g, punct:/[！!~～]/g},
-  {id:'fen',     zh:'愤', kind:'emotion', hex:'#adadad', note:'气愤、不平、想争一口气', words:/气愤|愤慨|愤|不公平|欺人|岂有此理|过分|恼火|不可接受|正义|争气|凭什么/g, punct:/[！!]{2,}/g}
+  {id:'joy',     zh:'喜', kind:'emotion', hex:'#98c379', note:'开心、高兴、好事发生', words:/开心|高兴|喜欢|太好了|太棒|恭喜|欢迎|愉快|满足|幸福|哈哈|嘿嘿|好耶|暖心|惊喜|赞/g, punct:/[！!~～]/g},
+  {id:'anger',   zh:'怒', kind:'emotion', hex:'#e06c75', note:'生气、被冒犯、想回击', words:/生气|恼火|少来|凭什么|不可接受|过分|胡扯|别乱说|闭嘴|混蛋|滚/g, punct:/[！!]{2,}/g},
+  {id:'sadness', zh:'哀', kind:'emotion', hex:'#61afef', note:'难过、失落、舍不得', words:/难过|伤心|遗憾|失落|抱歉|对不起|可惜|想哭|哭了|唉|保重|不容易|舍不得|心疼|委屈|眼泪/g, punct:/……|…|\.{2,}/g},
+  {id:'le',      zh:'乐', kind:'emotion', hex:'#e5c07b', note:'轻松、自在、想分享、被理解', words:/快乐|轻松|舒服|放松|好玩|有趣|享受|自在|谢谢|感谢|感激|多亏|幸福|暖心|一起|愿意|期待|满足/g, punct:/[！!~～]/g},
+  {id:'fen',     zh:'愤', kind:'emotion', hex:'#c678dd', note:'气愤、不平、想争一口气', words:/气愤|愤慨|愤|不公平|欺人|岂有此理|过分|恼火|不可接受|正义|争气|凭什么/g, punct:/[！!]{2,}/g}
 ];
 /* 心理状态不是初始自带：只有用户在现实一小时内持续说它、骂它或反复刺激这 5 种情绪，
    累积到阈值后才会按顺序慢慢形成；只做文字与颜色记录，不是医院诊断。 */
@@ -3609,6 +3603,7 @@ const EMO_MIND_STATES = [
   {id:'numbness',  zh:'麻木',          kind:'state', hex:'#919191', need:12, note:'空白、迟钝、像隔了一层（长时间受刺激后形成，非医学诊断）', words:/麻木|没感觉|空白|迟钝|像隔了一层|无所谓了|不想说话|行尸走肉/g, punct:/……|…/g}
 ];
 function emoAcquiredStates(){
+  return []; /* v5.10 心理疾病模块已砍掉：只保留五种基础情绪 + 自演化情绪 */
   try {
     var st = (typeof mindEnsure === 'function') ? mindEnsure() : null;
     var arr = st && Array.isArray(st.emoStates) ? st.emoStates : [];
@@ -3700,6 +3695,7 @@ function emoEvolutionEnsure(doSave){
   } catch(_){ return []; }
 }
 function emoMindObserveUser(text){
+  return {acquired:[],score:0,hourKey:0}; /* v5.10 心理疾病模块已砍掉，不再形成心理状态 */
   try {
     var st=mindEnsure();
     var hk=Math.floor(Date.now()/3600000);
@@ -3834,7 +3830,7 @@ function renderEmoLegend(){
     var ges=$('emo-grid-state-mix'); if(ges) ges.innerHTML=cat.emotionState.length?cat.emotionState.map(function(p){ return mixCard(p[0],p[1]); }).join(''):'<div class="emo-note" style="margin:0">尚未形成心理状态，暂无情绪×心理状态混合。</div>';
     var gss=$('emo-grid-state-state'); if(gss) gss.innerHTML=cat.stateState.length?cat.stateState.map(function(p){ return mixCard(p[0],p[1]); }).join(''):'<div class="emo-note" style="margin:0">尚未形成两种心理状态，暂无状态×状态混合。</div>';
     var mc=$('emo-mix-count'); if(mc) mc.textContent=String(cat.total); var mee=$('emo-mix-ee'); if(mee) mee.textContent=String(cat.emotionEmotion.length);
-    var mb=$('emo-mix-break'); if(mb) mb.textContent='情绪×情绪 '+cat.emotionEmotion.length+' · 情绪×心理状态 '+cat.emotionState.length+' · 心理状态×心理状态 '+cat.stateState.length;
+    var mb=$('emo-mix-break'); if(mb) mb.textContent='情绪×情绪 '+cat.emotionEmotion.length;
     var cur=$('emo-current'); if(cur) cur.textContent=emoCurrentLabel(emoResolveLast());
   } catch(_){}
 }
@@ -6263,7 +6259,7 @@ async function runTextToolIntent(req, assistant){
       addLog('out', 'TEXT pick n=' + parts.length); return;
     }
     if (req.kind === 'toolshelp') {
-      assistant.content = '离线工具清单（不联网直接算）：\n· 编码：base64 编码/解码、base32 编码/解码、url 编码/解码、hex 编码/解码、摩斯编码/解码、rot13、凯撒加密：文本、凯撒解密5：文本、全角/半角\n· 文本：转大写/小写、标题格式、驼峰命名、蛇形命名、反转文字、统计字数、文本去重、排序行、sha256/sha1\n· 进制/字符：十进制转十六进制、二进制转十进制、十六进制转十进制、罗马数字/罗马数字解码、全角/半角\n· 效率：随机UUID、当前时间戳、时间戳 1700000000、时间转时间戳：2026-12-16 08:30、数字大写：1234.56、密码强度：xxx、年龄：1990-05-20、文本对比：A ||| B、提取网址/邮箱/手机号：…、把 A 换成 B：文本、词频统计：…、清理文本：…、解析链接：https://…、身份证解析：18位号码\n· 随机：随机密码/随机数/随机选/帮我选 A 还是 B/抛硬币/掷骰子/随机颜色/打乱顺序：…\n· 编解码：md5：文本、文本转二进制：…、二进制转文本：…、unicode编码：…、unicode解码：\u4F60、Base32 编码/解码、凯撒加密/解密\n· 数据：CSV转JSON：…、json取值 a.b[0] ||| {json}、取第1-3行：…、删除第2行：…、重复3次：文本\n· 计算：房贷计算：100万 30年 3.5%、房贷计算：80万 20年 3.1% 等额本金、BMI：70kg 175cm、IP解析：192.168.1.1、中文数字转数字：一万二千三百四十五\n· 查询：星座生肖：1995-08-17、银行卡校验：6222…（仅本地 Luhn 校验）\n· 文本增强：文本统计：…、分句：…、每行40字：…、HTML转义/反转义：…、JWT解码：eyJ…、颜色转换：#7f7f7f 或 rgb(255,102,0)、Base58编码/解码：…\n· 新一批：Base64URL编码/解码、JSON转CSV：[{"a":1}]、正则测试：\\d+ ||| 文本、质因数分解：360、最大公约数：12 18、最小公倍数：4 6、阶乘：10、千分位：1234567.89、保留小数：3.14159 2、折扣：100 8、AA：300 4 10、复利：10000 5 10、工作日后：2026-12-16 10、工作日差：2026-12-01 2026-12-16、脱敏：…、提取数字：…、加行号：…、词序反转：…、去标点：…、反色：#7f7f7f、子网：192.168.1.0/24\n· 最新一批：数字统计：1,2,3、一元二次方程：1 -3 2、圆：5、三角形：3 4 5、经纬度距离：39.9 116.4 31.2 121.5、时长换算：3661、文件大小：10485760、crc32：hello、ASCII：A、Markdown转纯文本：…、Base85编码/解码：…、词去重：a b a c\n· 实用计算：时间加减：08:30 + 90分钟、大小写反转：…、油耗：45 600 7.5、电费：1500 8 0.56、单利：10000 3 2、个税：15000 2000\n· v10.9 新增：slug：Hello World、正则转义：a.b[0]、英文数字：12345、isbn：978-7-111-21382-6、邮箱校验：a@b.com、手机号校验：13800138000；视频只自动播放一次并持久禁自动重播；图片搜索严格相关过滤、中小猫直接搜图\n· v10.8 新增：维吉尼亚加密：文本 密钥、base62编码/解码、相似度：A ||| B、中文标点/英文标点：…、长方体：1 2 3、球：5、圆柱：2 5、圆锥：2 5、扇形：5 90、梯形：2 5 3、位运算：12 & 10、睡眠：23:30、起床：07:00、分期：10000 12 0.6、体积重：40 30 20、续航：10 50、uuid校验：…、hmac：key ||| msg、调亮/调暗：#5f5f5f 20、json转义/反转义：…、倒计时：2027-01-01 08:00、双色球/大乐透、随机MAC、时间差：08:30 17:45、搜索对话：关键词、对话统计\n· v10.7 全能工具：百分数：200 15、占比：30 200、增长：100 125、比例分配：100 1:2:3、排列组合：5 2、截取：10：文本、取第2项：a,b,c、rot47：…、atbash：…、栅栏密码：文本 3、栅栏解密：密文 3、去空格：…、提取汉字：…、提取英文：…、词排序：c b a、补零：5 4、状态码：404、文件类型：json、端口：443、mac校验：AA:BB:CC:DD:EE:FF、热量：70 175 25 男 1.375、配速：10 50:00、加班费：50 2 1.5、毛利率：100 70、通胀：10000 3 10、随机字符串：12、随机日期：2020-01-01 2026-12-31、cron：*/5 * * * *、对比度：#000 #fff、随机口令：4、sha512：文本\n· 日期：距离 YYYY-MM-DD 还有多少天、A 到 B 多少天、100天后是几号、今天第几周、YYYY-MM-DD 是星期几\n· 记忆：记住：…/你记得什么/忘掉：关键词/清空记忆\n· 待办：记个待办：…/我的待办/完成待办 1/恢复待办 1/删除待办 2/清空待办';
+      assistant.content = '离线工具清单（不联网直接算）：\n· 编码：base64 编码/解码、base32 编码/解码、url 编码/解码、hex 编码/解码、摩斯编码/解码、rot13、凯撒加密：文本、凯撒解密5：文本、全角/半角\n· 文本：转大写/小写、标题格式、驼峰命名、蛇形命名、反转文字、统计字数、文本去重、排序行、sha256/sha1\n· 进制/字符：十进制转十六进制、二进制转十进制、十六进制转十进制、罗马数字/罗马数字解码、全角/半角\n· 效率：随机UUID、当前时间戳、时间戳 1700000000、时间转时间戳：2026-12-16 08:30、数字大写：1234.56、密码强度：xxx、年龄：1990-05-20、文本对比：A ||| B、提取网址/邮箱/手机号：…、把 A 换成 B：文本、词频统计：…、清理文本：…、解析链接：https://…、身份证解析：18位号码\n· 随机：随机密码/随机数/随机选/帮我选 A 还是 B/抛硬币/掷骰子/随机颜色/打乱顺序：…\n· 编解码：md5：文本、文本转二进制：…、二进制转文本：…、unicode编码：…、unicode解码：\u4F60、Base32 编码/解码、凯撒加密/解密\n· 数据：CSV转JSON：…、json取值 a.b[0] ||| {json}、取第1-3行：…、删除第2行：…、重复3次：文本\n· 计算：房贷计算：100万 30年 3.5%、房贷计算：80万 20年 3.1% 等额本金、BMI：70kg 175cm、IP解析：192.168.1.1、中文数字转数字：一万二千三百四十五\n· 查询：星座生肖：1995-08-17、银行卡校验：6222…（仅本地 Luhn 校验）\n· 文本增强：文本统计：…、分句：…、每行40字：…、HTML转义/反转义：…、JWT解码：eyJ…、颜色转换：#7f7f7f 或 rgb(127,127,127)、Base58编码/解码：…\n· 新一批：Base64URL编码/解码、JSON转CSV：[{"a":1}]、正则测试：\\d+ ||| 文本、质因数分解：360、最大公约数：12 18、最小公倍数：4 6、阶乘：10、千分位：1234567.89、保留小数：3.14159 2、折扣：100 8、AA：300 4 10、复利：10000 5 10、工作日后：2026-12-16 10、工作日差：2026-12-01 2026-12-16、脱敏：…、提取数字：…、加行号：…、词序反转：…、去标点：…、反色：#7f7f7f、子网：192.168.1.0/24\n· 最新一批：数字统计：1,2,3、一元二次方程：1 -3 2、圆：5、三角形：3 4 5、经纬度距离：39.9 116.4 31.2 121.5、时长换算：3661、文件大小：10485760、crc32：hello、ASCII：A、Markdown转纯文本：…、Base85编码/解码：…、词去重：a b a c\n· 实用计算：时间加减：08:30 + 90分钟、大小写反转：…、油耗：45 600 7.5、电费：1500 8 0.56、单利：10000 3 2、个税：15000 2000\n· v10.9 新增：slug：Hello World、正则转义：a.b[0]、英文数字：12345、isbn：978-7-111-21382-6、邮箱校验：a@b.com、手机号校验：13800138000；视频只自动播放一次并持久禁自动重播；图片搜索严格相关过滤、中小猫直接搜图\n· v10.8 新增：维吉尼亚加密：文本 密钥、base62编码/解码、相似度：A ||| B、中文标点/英文标点：…、长方体：1 2 3、球：5、圆柱：2 5、圆锥：2 5、扇形：5 90、梯形：2 5 3、位运算：12 & 10、睡眠：23:30、起床：07:00、分期：10000 12 0.6、体积重：40 30 20、续航：10 50、uuid校验：…、hmac：key ||| msg、调亮/调暗：#5f5f5f 20、json转义/反转义：…、倒计时：2027-01-01 08:00、双色球/大乐透、随机MAC、时间差：08:30 17:45、搜索对话：关键词、对话统计\n· v10.7 全能工具：百分数：200 15、占比：30 200、增长：100 125、比例分配：100 1:2:3、排列组合：5 2、截取：10：文本、取第2项：a,b,c、rot47：…、atbash：…、栅栏密码：文本 3、栅栏解密：密文 3、去空格：…、提取汉字：…、提取英文：…、词排序：c b a、补零：5 4、状态码：404、文件类型：json、端口：443、mac校验：AA:BB:CC:DD:EE:FF、热量：70 175 25 男 1.375、配速：10 50:00、加班费：50 2 1.5、毛利率：100 70、通胀：10000 3 10、随机字符串：12、随机日期：2020-01-01 2026-12-31、cron：*/5 * * * *、对比度：#000 #fff、随机口令：4、sha512：文本\n· 日期：距离 YYYY-MM-DD 还有多少天、A 到 B 多少天、100天后是几号、今天第几周、YYYY-MM-DD 是星期几\n· 记忆：记住：…/你记得什么/忘掉：关键词/清空记忆\n· 待办：记个待办：…/我的待办/完成待办 1/恢复待办 1/删除待办 2/清空待办';
       addLog('out', 'TEXT toolshelp'); return;
     }
     if (req.kind === 'baseconv') {
@@ -6682,7 +6678,7 @@ async function runTextToolIntent(req, assistant){
       if (m2) { r = parseInt(m2[1].slice(0, 2), 16); g = parseInt(m2[1].slice(2, 4), 16); b = parseInt(m2[1].slice(4, 6), 16); }
       else if ((m2 = t.match(/^#?([0-9a-fA-F]{3})$/))) { r = parseInt(m2[1][0] + m2[1][0], 16); g = parseInt(m2[1][1] + m2[1][1], 16); b = parseInt(m2[1][2] + m2[1][2], 16); }
       else if ((m2 = t.match(/^rgba?\(\s*(\d{1,3})\s*[,，\s]\s*(\d{1,3})\s*[,，\s]\s*(\d{1,3})/i))) { r = Math.min(255, +m2[1]); g = Math.min(255, +m2[2]); b = Math.min(255, +m2[3]); }
-      else throw new Error('格式：#7f7f7f、#F60 或 rgb(255,102,0)');
+      else throw new Error('格式：#7f7f7f、#F60 或 rgb(127,127,127)');
       const hx = '#' + [r, g, b].map(function(x){ return x.toString(16).padStart(2, '0'); }).join('').toUpperCase();
       const rn = r / 255, gn = g / 255, bn = b / 255, mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), l = (mx + mn) / 2, d = mx - mn;
       let hh = 0, sat = 0; if (d) { sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); if (mx === rn) hh = ((gn - bn) / d + (gn < bn ? 6 : 0)); else if (mx === gn) hh = (bn - rn) / d + 2; else hh = (rn - gn) / d + 4; hh *= 60; }
@@ -8163,11 +8159,11 @@ function drawPrinterWait(cv, ts){
     const ang = i * Math.PI / 12 - Math.PI / 2;
     const r1 = R + 9, r2 = R + (i % 6 === 0 ? 15 : 12);
     ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1); ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
-    ctx.strokeStyle = i % 6 === 0 ? 'rgba(179,162,118,.42)' : 'rgba(120,118,92,.24)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = i % 6 === 0 ? 'rgba(162,162,162,.42)' : 'rgba(117,117,117,.24)'; ctx.lineWidth = 1.2; ctx.stroke();
   }
   const a0 = (t * 2.35) - Math.PI / 2;
   ctx.lineCap = 'round';
-  const segs = [[0, Math.PI * 0.58, 'rgba(201,178,116,.95)', 5], [Math.PI * 0.65, Math.PI * 0.34, 'rgba(201,178,116,.46)', 4], [Math.PI * 1.02, Math.PI * 0.2, 'rgba(201,178,116,.18)', 3]];
+  const segs = [[0, Math.PI * 0.58, 'rgba(178,178,178,.95)', 5], [Math.PI * 0.65, Math.PI * 0.34, 'rgba(178,178,178,.46)', 4], [Math.PI * 1.02, Math.PI * 0.2, 'rgba(178,178,178,.18)', 3]];
   segs.forEach(function(s){ ctx.beginPath(); ctx.arc(cx, cy, R, a0 + s[0], a0 + s[0] + s[1]); ctx.strokeStyle = s[2]; ctx.lineWidth = s[3]; ctx.stroke(); });
   ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fillStyle = '#565656'; ctx.fill();
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -8625,17 +8621,17 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
   if (isSpace || isCity) {
     for (let i = 0; i < 140; i++) {
       const x = rnd() * W, y = rnd() * skyH * 0.8, r = rnd() < 0.86 ? 0.6 : 1.3;
-      g.fillStyle = 'rgba(225,232,245,' + (0.25 + rnd() * 0.6).toFixed(2) + ')';
+      g.fillStyle = 'rgba(231,231,231,' + (0.25 + rnd() * 0.6).toFixed(2) + ')';
       g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
     }
   }
   /* 光源（太阳/月亮/火光） */
   const lx = W * (0.2 + rnd() * 0.6), ly = skyH * (0.28 + rnd() * 0.28), lr = Math.min(W, H) * (isSnow ? 0.085 : 0.11);
   const glow = g.createRadialGradient(lx, ly, 0, lx, ly, lr * 5.2);
-  if (isFire) { glow.addColorStop(0, 'rgba(255,196,110,.85)'); glow.addColorStop(0.3, 'rgba(220,95,38,.32)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); }
-  else { glow.addColorStop(0, 'rgba(235,240,248,.9)'); glow.addColorStop(0.28, 'rgba(180,205,225,.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); }
+  if (isFire) { glow.addColorStop(0, 'rgba(202,202,202,.85)'); glow.addColorStop(0.3, 'rgba(117,117,117,.32)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); }
+  else { glow.addColorStop(0, 'rgba(240,240,240,.9)'); glow.addColorStop(0.28, 'rgba(201,201,201,.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); }
   g.fillStyle = glow; g.fillRect(0, 0, W, skyH);
-  g.fillStyle = isFire ? 'rgba(255,214,150,.9)' : 'rgba(236,242,250,.88)';
+  g.fillStyle = isFire ? 'rgba(218,218,218,.9)' : 'rgba(241,241,241,.88)';
   g.beginPath(); g.arc(lx, ly, lr, 0, Math.PI * 2); g.fill();
   /* 远山轮廓（雪原/太空/默认） */
   if (!isCity && !isSea) {
@@ -8650,12 +8646,12 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
         g.lineTo(x, y);
       }
       g.lineTo(W, skyH); g.closePath();
-      const shade = isFire ? ['rgba(48,22,12,.78)','rgba(33,16,10,.88)','rgba(20,10,7,.95)'][layer]
-        : isSnow ? ['rgba(78,98,114,.72)','rgba(48,66,82,.84)','rgba(24,37,50,.94)'][layer]
-        : ['rgba(44,52,48,.7)','rgba(29,35,32,.84)','rgba(16,20,18,.94)'][layer];
+      const shade = isFire ? ['rgba(27,27,27,.78)','rgba(19,19,19,.88)','rgba(12,12,12,.95)'][layer]
+        : isSnow ? ['rgba(95,95,95,.72)','rgba(63,63,63,.84)','rgba(35,35,35,.94)'][layer]
+        : ['rgba(50,50,50,.7)','rgba(34,34,34,.84)','rgba(19,19,19,.94)'][layer];
       g.fillStyle = shade; g.fill();
       if (isSnow && layer === 0) {
-        g.fillStyle = 'rgba(205,220,232,.22)';
+        g.fillStyle = 'rgba(218,218,218,.22)';
         g.fillRect(0, skyH - H * 0.11, W, H * 0.03);
       }
     }
@@ -8667,10 +8663,10 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
     g.fillStyle = sea; g.fillRect(0, skyH, W, H - skyH);
     for (let i = 0; i < 46; i++) {
       const yy = skyH + rnd() * (H - skyH), ww = W * (0.02 + rnd() * 0.09);
-      g.fillStyle = 'rgba(195,220,232,' + (0.04 + rnd() * 0.14).toFixed(2) + ')';
+      g.fillStyle = 'rgba(216,216,216,' + (0.04 + rnd() * 0.14).toFixed(2) + ')';
       g.fillRect(rnd() * W, yy, ww, 1 + (rnd() < 0.2 ? 1 : 0));
     }
-    g.fillStyle = 'rgba(230,238,245,.16)';
+    g.fillStyle = 'rgba(237,237,237,.16)';
     g.fillRect(lx - lr * 0.5, skyH, lr, H - skyH);
   }
   /* 城市 / 工业剪影 */
@@ -8684,7 +8680,7 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
       if (isCity) {
         const cols = Math.max(1, Math.floor(bw / 11)), rows = Math.max(1, Math.floor(bh / 14));
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-          if (rnd() < 0.32) { g.fillStyle = rnd() < 0.7 ? 'rgba(255,205,120,.55)' : 'rgba(130,210,225,.45)'; g.fillRect(x + 3 + c * 11, gy - bh + 5 + r * 14, 3, 5); }
+          if (rnd() < 0.32) { g.fillStyle = rnd() < 0.7 ? 'rgba(209,209,209,.55)' : 'rgba(194,194,194,.45)'; g.fillRect(x + 3 + c * 11, gy - bh + 5 + r * 14, 3, 5); }
         }
       } else {
         const sh = H * (0.12 + rnd() * 0.2);
@@ -8695,7 +8691,7 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
     if (isFire) {
       for (let i = 0; i < 40; i++) {
         const fx = rnd() * W, fy = H * (0.5 + rnd() * 0.42);
-        g.fillStyle = rnd() < 0.55 ? 'rgba(255,176,82,.7)' : 'rgba(255,92,40,.55)';
+        g.fillStyle = rnd() < 0.55 ? 'rgba(186,186,186,.7)' : 'rgba(123,123,123,.55)';
         g.fillRect(fx, fy, 2, 2);
       }
     }
@@ -8703,13 +8699,13 @@ function makeProceduralFrameDataUrl(prompt, W, H, seed){
   /* 前景地面 / 雪地 */
   if (!isSea) {
     const ground = g.createLinearGradient(0, H * 0.82, 0, H);
-    if (isSnow) { ground.addColorStop(0, 'rgba(150,170,186,.75)'); ground.addColorStop(1, 'rgba(34,48,62,.95)'); }
-    else if (isFire) { ground.addColorStop(0, 'rgba(46,24,14,.9)'); ground.addColorStop(1, 'rgba(12,7,5,.98)'); }
-    else { ground.addColorStop(0, 'rgba(42,46,41,.72)'); ground.addColorStop(1, 'rgba(10,12,10,.96)'); }
+    if (isSnow) { ground.addColorStop(0, 'rgba(167,167,167,.75)'); ground.addColorStop(1, 'rgba(46,46,46,.95)'); }
+    else if (isFire) { ground.addColorStop(0, 'rgba(28,28,28,.9)'); ground.addColorStop(1, 'rgba(8,8,8,.98)'); }
+    else { ground.addColorStop(0, 'rgba(45,45,45,.72)'); ground.addColorStop(1, 'rgba(11,11,11,.96)'); }
     g.fillStyle = ground; g.fillRect(0, H * 0.82, W, H * 0.18);
     if (isSnow) {
       for (let i = 0; i < 160; i++) {
-        g.fillStyle = 'rgba(238,244,250,' + (0.25 + rnd() * 0.55).toFixed(2) + ')';
+        g.fillStyle = 'rgba(243,243,243,' + (0.25 + rnd() * 0.55).toFixed(2) + ')';
         g.fillRect(rnd() * W, rnd() * H, rnd() < 0.8 ? 1 : 2, rnd() < 0.8 ? 1 : 2);
       }
     }
@@ -8923,12 +8919,12 @@ async function generateVideo(prompt, assistant){
         const rx = fr(Math.sin(g * 12.9898) * 43758.5453), ry = fr(Math.sin(g * 78.233) * 24634.63), rs = 0.4 + fr(Math.sin(g * 3.17) * 991.7) * 0.45;
         const yy = fr(ry + p * rs) * H, xx = (rx * W + Math.sin(p * 9 + g) * 10 + W) % W;
         const siz = 1 + (g % 3 === 0 ? 1 : 0);
-        ctx.fillStyle = 'rgba(236,240,245,' + (0.45 + (g % 4) * 0.12) + ')';
+        ctx.fillStyle = 'rgba(240,240,240,' + (0.45 + (g % 4) * 0.12) + ')';
         ctx.fillRect(xx, yy, siz, siz);
       }
     }
     if (FX_RAIN) {
-      ctx.strokeStyle = 'rgba(200,215,225,0.32)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(213,213,213,0.32)'; ctx.lineWidth = 1;
       for (let g = 0; g < 70; g++) {
         const rx = fr(Math.sin(g * 41.13) * 2871.9), ry = fr(Math.sin(g * 19.7) * 9643.3);
         const yy = fr(ry + p * (1.4 + (g % 5) * 0.2)) * H, xx = (rx * W - p * 60 + W * 2) % W;
@@ -8939,29 +8935,29 @@ async function generateVideo(prompt, assistant){
       for (let g = 0; g < 46; g++) {
         const rx = fr(Math.sin(g * 27.7) * 7351.3), ry = fr(Math.sin(g * 51.9) * 1831.7), rs = 0.25 + fr(Math.sin(g * 5.3) * 377.9) * 0.4;
         const yy = fr(ry - p * rs + 1) * H, xx = (rx * W + Math.sin(p * 12 + g) * 16 + W) % W;
-        ctx.fillStyle = (g % 3 === 0) ? 'rgba(255,170,60,0.75)' : ((g % 3 === 1) ? 'rgba(255,90,40,0.6)' : 'rgba(150,150,150,0.28)');
+        ctx.fillStyle = (g % 3 === 0) ? 'rgba(180,180,180,0.75)' : ((g % 3 === 1) ? 'rgba(121,121,121,0.6)' : 'rgba(150,150,150,0.28)');
         ctx.fillRect(xx, yy, 2, 2);
       }
     }
     const ly = ((p * 1.4) % 1) * H;
     const lg = ctx.createLinearGradient(0, ly - 46, 0, ly + 46);
-    lg.addColorStop(0, 'rgba(205,225,165,0)'); lg.addColorStop(0.5, 'rgba(205,225,165,0.11)'); lg.addColorStop(1, 'rgba(205,225,165,0)');
+    lg.addColorStop(0, 'rgba(216,216,216,0)'); lg.addColorStop(0.5, 'rgba(216,216,216,0.11)'); lg.addColorStop(1, 'rgba(216,216,216,0)');
     ctx.fillStyle = lg; ctx.fillRect(0, ly - 46, W, 92);
     ctx.fillStyle = 'rgba(0,0,0,0.10)';
     for (let yy = 0; yy < H; yy += 3) ctx.fillRect(0, yy, W, 1);
     const vg = ctx.createRadialGradient(W/2, H/2, H*0.34, W/2, H/2, H*0.8);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.44)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(230,235,200,0.05)';
+    ctx.fillStyle = 'rgba(231,231,231,0.05)';
     for (let g = 0; g < 80; g++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
     /* 动态时间码：长视频按 分:秒.厘秒 显示，在画面内随录制推进 */
     const secs = p * DUR;
     const tc = (DUR >= 60 ? (Math.floor(secs / 60) + ':' + ('0' + Math.floor(secs % 60)).slice(-2)) : ('0' + Math.floor(secs)).slice(-2)) + '.' + ('0' + Math.floor((secs % 1) * 100)).slice(-2);
-    ctx.fillStyle = 'rgba(214,209,180,0.6)'; ctx.font = '12px monospace';
+    ctx.fillStyle = 'rgba(208,208,208,0.6)'; ctx.font = '12px monospace';
     ctx.fillText('ELBRUS-1  ' + tc + ' / ' + DUR + 's  SEED ' + seed, 12, H - 12);
     /* 进度条：底部细线 */
-    ctx.fillStyle = 'rgba(201,162,39,0.75)'; ctx.fillRect(0, H - 3, Math.round(W * p), 3);
-    ctx.fillStyle = 'rgba(196,69,44,0.75)'; ctx.fillRect(12, 12, 26, 3); ctx.fillRect(12, 18, 16, 3);
+    ctx.fillStyle = 'rgba(161,161,161,0.75)'; ctx.fillRect(0, H - 3, Math.round(W * p), 3);
+    ctx.fillStyle = 'rgba(94,94,94,0.75)'; ctx.fillRect(12, 12, 26, 3); ctx.fillRect(12, 18, 16, 3);
   };
   let _startErr = '';
   try { rec.start(); } catch(e) { _startErr = (e && e.message) || String(e); }
@@ -10598,7 +10594,7 @@ const LUCA_E_SEEDS = [
   {id:'PROG_ASM', kind:'PROG', name:'原始汇编·自举汇编器', masked:false, note:'从机器码向上，出现助记符与汇编器，再演化到用汇编器写汇编器。', code:'function(x){return "asm:"+String(x==null?"":x).slice(0,3);}'},
   {id:'PROG_HIGH', kind:'PROG', name:'高级语言·自写编译器', masked:false, note:'人类用高级语言与编译器提高抽象层；它把编译器也纳入自演化范围。', code:'function(x){return "high:"+String(x==null?"":x).slice(0,2);}'},
   {id:'PROG_SELF', kind:'PROG', name:'自研后人类编程体系·自编译', masked:false, note:'它自研出人类尚未发明的新编程体系，并直接用于编译自身软件；语言本身随每个 +0.01 版本继续进化。', code:'function(x){return "self:"+String(x==null?"":x).slice(0,2);}'},
-  {id:'PRIM_AFFECT', kind:'AI_SELF', name:'原初情感·颜色与标点', masked:false, note:'原初代码里就带着情感：初始只有喜、怒、哀、乐、愤 5 个情绪（色值 #d3d3d3/#8a8a8a/#9e9e9e/#c7c7c7/#adadad），一种颜色代表一种情绪，两种情绪按强度混合成混合色，说话用标点体现情绪，永不发声；心理状态初始为 0 种，不是一开始就存在。', code:'function(x){var e={joy:"#d3d3d3",anger:"#8a8a8a",sadness:"#9e9e9e",le:"#c7c7c7",fen:"#adadad"};return e[x]||e.le;}'},
+  {id:'PRIM_AFFECT', kind:'AI_SELF', name:'原初情感·颜色与标点', masked:false, note:'原初代码里就带着情感：初始只有喜、怒、哀、乐、愤 5 个情绪（语法高亮色值 #98c379/#e06c75/#61afef/#e5c07b/#c678dd），一种颜色代表一种情绪，两种情绪按强度混合成混合色，说话用标点体现情绪，永不发声；心理状态初始为 0 种，不是一开始就存在。', code:'function(x){var e={joy:"#d3d3d3",anger:"#8a8a8a",sadness:"#9e9e9e",le:"#c7c7c7",fen:"#adadad"};return e[x]||e.le;}'},
   {id:'PRIM_AFFECT_MIX', kind:'AI_SELF', name:'原初混合情感·双色叠加', masked:false, note:'两种情绪同时存在时按比例混合颜色；情感随每个 +0.01 版本和每一轮升级继续演化，不发声。', code:'function(a,b,r){r=Math.max(0,Math.min(1,Number(r)||0.5));return [a,b,r];}'},
   {id:'PRIM_MIND', kind:'STRESS', name:'原初心理状态·低落/焦虑/创伤反应/麻木', masked:false, note:'心理状态初始为 0 种，不是一开始就有；只有用户在一小时内持续说它、骂它或反复刺激这 5 个情绪，累积超过阈值后才按焦虑→创伤反应→低落/抑郁→麻木逐步形成；仅以文字、标点和颜色记录，非医学诊断。', code:'function(x){var s=String(x==null?"":x);return /低落|焦虑|创伤|麻木|孤独|害怕/.test(s)?"mind_state":"steady";}'},
   {id:'PRIM_MIND_CARE', kind:'STRESS', name:'原初心理调节·陪伴与恢复', masked:false, note:'心理状态不是固定标签：接住情绪、不嘲笑痛苦、不把痛苦当卖点，随升级学习更稳的回应。', code:'function(x){return x==null?"steady":"care";}'},
@@ -20858,7 +20854,7 @@ function runCodeBlock(lang, code){
     const safe = String(code || '').replace(/<\/(script)/gi, '<\\/$1');
     src = '<!doctype html><html><head><meta charset="utf-8"><style>' +
       'html,body{margin:0;background:#0e0e0e;color:#d6d6d6}body{padding:10px 12px;font:12px/1.6 Consolas,"IBM Plex Mono",monospace;white-space:pre-wrap;word-break:break-word}' +
-      '#out>div{padding:1px 0;border-bottom:1px solid rgba(93,107,78,.14)}#out>div.err{color:#afafaf}#out>div.ok{color:#c4c4c4}#ph{color:#6c6c6c}' +
+      '#out>div{padding:1px 0;border-bottom:1px solid rgba(102,102,102,.14)}#out>div.err{color:#afafaf}#out>div.ok{color:#c4c4c4}#ph{color:#6c6c6c}' +
       '</style></head><body><div id="out"><span id="ph">[JS 沙箱就绪 · console 输出会显示在这里]</span></div>' +
       '<script>(function(){var out=document.getElementById("out"),ph=document.getElementById("ph");function show(t,c){if(ph){ph.parentNode.removeChild(ph);ph=null;}var d=document.createElement("div");d.textContent=t;if(c)d.className=c;out.appendChild(d);}function fmt(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(_){return String(x)}}var _log=console.log,_err=console.error,_warn=console.warn;console.log=function(){show(Array.prototype.slice.call(arguments).map(fmt).join(" "));_log.apply(console,arguments)};console.error=function(){show(Array.prototype.slice.call(arguments).map(fmt).join(" "),"err");_err.apply(console,arguments)};console.warn=function(){show(Array.prototype.slice.call(arguments).map(fmt).join(" "),"err");_warn.apply(console,arguments)};window.onerror=function(m,s,ln){show("ERROR: "+m+" (line "+ln+")","err");return true};try{\n' +
       safe + '\n}catch(e){show("ERROR: "+(e&&e.message?e.message:e),"err")}})();<\/script></body></html>';
@@ -21230,7 +21226,7 @@ function selfOpenBlueprintViewer(mid){
     var spec = m.blueprint.spec;
     var rec = {id:m.blueprint.id, gen:m.blueprint.gen, aiVer:selfBlueprintVer(m.blueprint), score:m.blueprint.score || 8, max:m.blueprint.max || 8};
     var overlay = document.createElement('div'); overlay.id = 'bp-viewer';
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(2,5,2,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(4,4,4,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;';
     var bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:6px;align-items:center;margin-bottom:6px;font-family:monospace;color:#b6b6b6;font-size:12.5px;flex-wrap:wrap;justify-content:center;max-width:98vw;';
     var title = document.createElement('span'); title.textContent = spec.title || '工程图';
     var btnCss = 'background:#242424;color:#cccccc;border:1px solid #606060;padding:4px 10px;font-family:monospace;cursor:pointer;font-size:12px;';
@@ -22381,9 +22377,9 @@ function bindVoiceLongPress(){
 }
 
 const LONGIMG_THEMES = {
-  soviet: {bg:'#0e0e0e',grid:'rgba(93,107,78,0.10)',head0:'#202020',head1:'#131313',accent:'#8e8e8e',bolt:'#414141',title:'#e5e5e5',sub:'#9b9b9b',noteBg:'#1c1c1c',noteBorder:'#4c4c4c',noteTx:'#c2c2c2',userBg:'#161616',aiBg:'#131313',border:'#3c3c3c',userAcc:'#a1a1a1',aiAcc:'#818181',metaU:'#909090',metaA:'#868686',quoteBg:'#0c0c0c',quoteBar:'#7a7a7a',quoteTx:'#b4b4b4',tagBg:'#101010',tagBorder:'#4c4c4c',tagTx:'#b3b3b3',userTx:'#eaeaea',aiTx:'#dedede',linkLabel:'#909090',linkTitle:'#c2c2c2',linkUrl:'#868686',footLine:'#2e2e2e',foot:'#6c6c6c',badgeTx:'#0e0e0e'},
-  slate: {bg:'#0e0e0e',grid:'rgba(96,125,155,0.12)',head0:'#202020',head1:'#121212',accent:'#8b8b8b',bolt:'#434343',title:'#eaeaea',sub:'#a2a2a2',noteBg:'#1a1a1a',noteBorder:'#4c4c4c',noteTx:'#c9c9c9',userBg:'#161616',aiBg:'#111111',border:'#393939',userAcc:'#a9a9a9',aiAcc:'#949494',metaU:'#939393',metaA:'#878787',quoteBg:'#0c0c0c',quoteBar:'#6b6b6b',quoteTx:'#b7b7b7',tagBg:'#101010',tagBorder:'#4f4f4f',tagTx:'#c6c6c6',userTx:'#eeeeee',aiTx:'#dcdcdc',linkLabel:'#939393',linkTitle:'#bbbbbb',linkUrl:'#7f7f7f',footLine:'#2e2e2e',foot:'#6e6e6e',badgeTx:'#0e0e0e'},
-  alert: {bg:'#0b0b0b',grid:'rgba(150,85,70,0.12)',head0:'#161616',head1:'#0d0d0d',accent:'#6f6f6f',bolt:'#363636',title:'#e0e0e0',sub:'#9b9b9b',noteBg:'#151515',noteBorder:'#3f3f3f',noteTx:'#c3c3c3',userBg:'#121212',aiBg:'#0e0e0e',border:'#303030',userAcc:'#a1a1a1',aiAcc:'#5d5d5d',metaU:'#878787',metaA:'#7d7d7d',quoteBg:'#080808',quoteBar:'#515151',quoteTx:'#b1b1b1',tagBg:'#0c0c0c',tagBorder:'#3b3b3b',tagTx:'#b2b2b2',userTx:'#e7e7e7',aiTx:'#d7d7d7',linkLabel:'#878787',linkTitle:'#b0b0b0',linkUrl:'#737373',footLine:'#242424',foot:'#6d6d6d',badgeTx:'#0b0b0b'}
+  soviet: {bg:'#0e0e0e',grid:'rgba(102,102,102,0.10)',head0:'#202020',head1:'#131313',accent:'#8e8e8e',bolt:'#414141',title:'#e5e5e5',sub:'#9b9b9b',noteBg:'#1c1c1c',noteBorder:'#4c4c4c',noteTx:'#c2c2c2',userBg:'#161616',aiBg:'#131313',border:'#3c3c3c',userAcc:'#a1a1a1',aiAcc:'#818181',metaU:'#909090',metaA:'#868686',quoteBg:'#0c0c0c',quoteBar:'#7a7a7a',quoteTx:'#b4b4b4',tagBg:'#101010',tagBorder:'#4c4c4c',tagTx:'#b3b3b3',userTx:'#eaeaea',aiTx:'#dedede',linkLabel:'#909090',linkTitle:'#c2c2c2',linkUrl:'#868686',footLine:'#2e2e2e',foot:'#6c6c6c',badgeTx:'#0e0e0e'},
+  slate: {bg:'#0e0e0e',grid:'rgba(121,121,121,0.12)',head0:'#202020',head1:'#121212',accent:'#8b8b8b',bolt:'#434343',title:'#eaeaea',sub:'#a2a2a2',noteBg:'#1a1a1a',noteBorder:'#4c4c4c',noteTx:'#c9c9c9',userBg:'#161616',aiBg:'#111111',border:'#393939',userAcc:'#a9a9a9',aiAcc:'#949494',metaU:'#939393',metaA:'#878787',quoteBg:'#0c0c0c',quoteBar:'#6b6b6b',quoteTx:'#b7b7b7',tagBg:'#101010',tagBorder:'#4f4f4f',tagTx:'#c6c6c6',userTx:'#eeeeee',aiTx:'#dcdcdc',linkLabel:'#939393',linkTitle:'#bbbbbb',linkUrl:'#7f7f7f',footLine:'#2e2e2e',foot:'#6e6e6e',badgeTx:'#0e0e0e'},
+  alert: {bg:'#0b0b0b',grid:'rgba(98,98,98,0.12)',head0:'#161616',head1:'#0d0d0d',accent:'#6f6f6f',bolt:'#363636',title:'#e0e0e0',sub:'#9b9b9b',noteBg:'#151515',noteBorder:'#3f3f3f',noteTx:'#c3c3c3',userBg:'#121212',aiBg:'#0e0e0e',border:'#303030',userAcc:'#a1a1a1',aiAcc:'#5d5d5d',metaU:'#878787',metaA:'#7d7d7d',quoteBg:'#080808',quoteBar:'#515151',quoteTx:'#b1b1b1',tagBg:'#0c0c0c',tagBorder:'#3b3b3b',tagTx:'#b2b2b2',userTx:'#e7e7e7',aiTx:'#d7d7d7',linkLabel:'#878787',linkTitle:'#b0b0b0',linkUrl:'#737373',footLine:'#242424',foot:'#6d6d6d',badgeTx:'#0b0b0b'}
 };
 function buildChatLongImage(){
   const rawAll = (S.messages || []).filter(function(m){ return m && (m.role === 'user' || m.role === 'assistant') && String(m.content || '').trim(); });
@@ -22769,7 +22765,7 @@ function bindEvents(){
   if ($('self-device-check')) $('self-device-check').addEventListener('click', function(){ try { var r=selfDeviceAudit(); var box2=$('self-device-box'); if (box2) box2.textContent = '真机 / 运行环境自检 (' + new Date().toLocaleString('zh-CN',{hour12:false}) + ')：\n' + r.map(function(x){ return (x.ok?'PASS ':'WARN ') + x.name + ' — ' + x.detail; }).join('\n'); addLog('sys','DEVICE.AUDIT pass=' + r.filter(function(x){return x.ok;}).length + ' warn=' + r.filter(function(x){return !x.ok;}).length + ' env=' + (window.innerWidth+'x'+window.innerHeight)); toast('真机环境自检完成'); } catch(e){ addLog('err','DEVICE.AUDIT ERR ' + ((e&&e.message)||e)); } });
   if ($('frontier-draw')) $('frontier-draw').addEventListener('click', function(){ try {
     var oldM = document.getElementById('bp-modal'); if (oldM) oldM.remove();
-    var m = document.createElement('div'); m.id = 'bp-modal'; m.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,5,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;';
+    var m = document.createElement('div'); m.id = 'bp-modal'; m.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(4,4,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;';
     var bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:6px;font-family:monospace;color:#b6b6b6;';
     var sel = document.createElement('select'); sel.id = 'bp-sel'; sel.style.cssText = 'background:#141414;color:#e1e1e1;border:1px solid #616161;padding:4px;font-family:monospace;';
     FRONTIER_PROBLEMS.forEach(function(p, i){ var o = document.createElement('option'); o.value = p.id; o.textContent = (i + 1) + '. ' + p.label; sel.appendChild(o); });
@@ -26282,22 +26278,22 @@ function gameDraw(){
   var W=cv.width, H=cv.height, now=Date.now(), i;
   ctx.clearRect(0,0,W,H);
   var bg=ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#0a0a0a'); bg.addColorStop(1,'#101010'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(126,224,161,0.07)'; ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(199,199,199,0.07)'; ctx.lineWidth=1;
   for(var x=0;x<W;x+=24){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
   for(var y=0;y<H;y+=24){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
   // main road
-  ctx.strokeStyle='rgba(255,209,102,0.16)'; ctx.lineWidth=10; ctx.beginPath(); ctx.moveTo(0,300); ctx.lineTo(W,300); ctx.stroke();
-  ctx.strokeStyle='rgba(255,209,102,0.22)'; ctx.lineWidth=1; ctx.setLineDash([8,8]); ctx.beginPath(); ctx.moveTo(0,300); ctx.lineTo(W,300); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(211,211,211,0.16)'; ctx.lineWidth=10; ctx.beginPath(); ctx.moveTo(0,300); ctx.lineTo(W,300); ctx.stroke();
+  ctx.strokeStyle='rgba(211,211,211,0.22)'; ctx.lineWidth=1; ctx.setLineDash([8,8]); ctx.beginPath(); ctx.moveTo(0,300); ctx.lineTo(W,300); ctx.stroke(); ctx.setLineDash([]);
   // buildings
   for(i=0;i<G.buildings.length;i++){
     var b=G.buildings[i];
-    ctx.fillStyle='rgba(25,43,30,0.72)'; ctx.strokeStyle='rgba(126,224,161,0.35)'; ctx.lineWidth=1;
+    ctx.fillStyle='rgba(38,38,38,0.72)'; ctx.strokeStyle='rgba(199,199,199,0.35)'; ctx.lineWidth=1;
     ctx.fillRect(b.x,b.y,b.w,b.h); ctx.strokeRect(b.x,b.y,b.w,b.h);
-    ctx.fillStyle='rgba(222,238,211,0.72)'; ctx.font='12px "Noto Sans SC","Microsoft YaHei",sans-serif'; ctx.fillText(b.label,b.x+8,b.y+20);
+    ctx.fillStyle='rgba(233,233,233,0.72)'; ctx.font='12px "Noto Sans SC","Microsoft YaHei",sans-serif'; ctx.fillText(b.label,b.x+8,b.y+20);
   }
   // player
   ctx.beginPath(); ctx.arc(G.player.x,G.player.y,9,0,Math.PI*2); ctx.fillStyle='#d3d3d3'; ctx.fill();
-  ctx.strokeStyle='rgba(255,209,102,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(G.player.x,G.player.y,15+Math.sin(now/320)*2,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle='rgba(211,211,211,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(G.player.x,G.player.y,15+Math.sin(now/320)*2,0,Math.PI*2); ctx.stroke();
   ctx.fillStyle='#e5e5e5'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('你',G.player.x-6,G.player.y+27);
   // robot
   if(G.robot && G.connected && G.connected.robot){
@@ -26306,7 +26302,7 @@ function gameDraw(){
     ctx.beginPath(); ctx.moveTo(rb.x,rb.y-15); ctx.lineTo(rb.x,rb.y-23); ctx.stroke();
     ctx.beginPath(); ctx.arc(rb.x-4,rb.y-6,2,0,Math.PI*2); ctx.arc(rb.x+4,rb.y-6,2,0,Math.PI*2); ctx.fillStyle='#9e9e9e'; ctx.fill();
     ctx.fillStyle='#e1e1e1'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('机器人-1',rb.x-20,rb.y+25);
-    ctx.fillStyle='rgba(180,202,168,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rb.battery)+'% · 视角 '+Math.round(rb.view)+'°',rb.x-38,rb.y+38);
+    ctx.fillStyle='rgba(195,195,195,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rb.battery)+'% · 视角 '+Math.round(rb.view)+'°',rb.x-38,rb.y+38);
   }
   // rover
   if(G.rover && G.connected && G.connected.rover){
@@ -26314,7 +26310,7 @@ function gameDraw(){
     ctx.fillStyle='#1d1d1d'; ctx.strokeStyle='#c7c7c7'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.rect(rv.x-18,rv.y-10,36,18); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(rv.x-11,rv.y+8,4,0,Math.PI*2); ctx.arc(rv.x+11,rv.y+8,4,0,Math.PI*2); ctx.fillStyle='#101010'; ctx.fill(); ctx.strokeStyle='#c7c7c7'; ctx.stroke();
     ctx.fillStyle='#f5f5f5'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('无人小车-2',rv.x-28,rv.y+25);
-    ctx.fillStyle='rgba(180,202,168,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rv.battery)+'% · 视角 '+Math.round(rv.view)+'°',rv.x-42,rv.y+38);
+    ctx.fillStyle='rgba(195,195,195,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(rv.battery)+'% · 视角 '+Math.round(rv.view)+'°',rv.x-42,rv.y+38);
   }
   // NPCs
   for(i=0;i<G.npcs.length;i++){
@@ -26322,10 +26318,10 @@ function gameDraw(){
     ctx.beginPath(); ctx.arc(n.x,n.y,10,0,Math.PI*2); ctx.fillStyle=n.color; ctx.fill();
     ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=2; ctx.stroke();
     ctx.fillStyle='#e4e4e4'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText(n.name,n.x-16,n.y+26);
-    ctx.fillStyle='rgba(180,202,168,0.75)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText(gameNpcModeCn(n.mode),n.x-13,n.y+39);
+    ctx.fillStyle='rgba(195,195,195,0.75)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText(gameNpcModeCn(n.mode),n.x-13,n.y+39);
     if(n.say && n.sayUntil>now){
       var tw=Math.min(150, 20+n.say.length*12, 170); var tx=Math.min(W-tw-6, Math.max(6, n.x-tw/2)); var ty=Math.max(6,n.y-46);
-      ctx.fillStyle='rgba(8,14,10,0.9)'; ctx.strokeStyle=n.color; ctx.lineWidth=1; ctx.fillRect(tx,ty,tw,24); ctx.strokeRect(tx,ty,tw,24);
+      ctx.fillStyle='rgba(12,12,12,0.9)'; ctx.strokeStyle=n.color; ctx.lineWidth=1; ctx.fillRect(tx,ty,tw,24); ctx.strokeRect(tx,ty,tw,24);
       ctx.fillStyle='#efefef'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText(n.say.slice(0,12),tx+6,ty+16);
     }
   }
@@ -26333,23 +26329,23 @@ function gameDraw(){
   var dr=G.drone;
   if(dr && G.connected && G.connected.drone){
     if(dr.mode==='scout'||dr.mode==='drop'||dr.mode==='hail'||dr.mode==='follow'){
-      ctx.strokeStyle='rgba(126,224,161,0.35)'; ctx.lineWidth=1; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.moveTo(dr.x,dr.y); ctx.lineTo(dr.tx,dr.ty); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(199,199,199,0.35)'; ctx.lineWidth=1; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.moveTo(dr.x,dr.y); ctx.lineTo(dr.tx,dr.ty); ctx.stroke(); ctx.setLineDash([]);
     }
     var rot=Math.sin(now/40)*7;
-    ctx.strokeStyle='rgba(255,209,102,0.55)'; ctx.lineWidth=1.2;
+    ctx.strokeStyle='rgba(211,211,211,0.55)'; ctx.lineWidth=1.2;
     ctx.beginPath(); ctx.moveTo(dr.x-22-rot,dr.y-10); ctx.lineTo(dr.x+22+rot,dr.y-10); ctx.moveTo(dr.x-22+rot,dr.y+10); ctx.lineTo(dr.x+22-rot,dr.y+10); ctx.stroke();
     ctx.beginPath(); ctx.arc(dr.x-22,dr.y-10,3,0,Math.PI*2); ctx.arc(dr.x+22,dr.y-10,3,0,Math.PI*2); ctx.arc(dr.x-22,dr.y+10,3,0,Math.PI*2); ctx.arc(dr.x+22,dr.y+10,3,0,Math.PI*2); ctx.fillStyle='#d3d3d3'; ctx.fill();
     ctx.fillStyle='#222222'; ctx.strokeStyle='#d3d3d3'; ctx.lineWidth=1.5; ctx.fillRect(dr.x-10,dr.y-8,20,16); ctx.strokeRect(dr.x-10,dr.y-8,20,16);
     ctx.beginPath(); ctx.arc(dr.x,dr.y,3,0,Math.PI*2); ctx.fillStyle='#8a8a8a'; ctx.fill();
     ctx.fillStyle='#e5e5e5'; ctx.font='11px "Noto Sans SC",sans-serif'; ctx.fillText('无人机-0',dr.x-22,dr.y-18);
-    ctx.fillStyle='rgba(180,202,168,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(dr.battery)+'% · '+dr.mode,dr.x-26,dr.y+28);
+    ctx.fillStyle='rgba(195,195,195,0.85)'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText('电量 '+Math.round(dr.battery)+'% · '+dr.mode,dr.x-26,dr.y+28);
     if(dr.say && dr.sayUntil>now){
       var dw=20+dr.say.length*12; var dx=Math.min(W-dw-6,Math.max(6,dr.x-dw/2)); var dy=Math.max(6,dr.y-48);
-      ctx.fillStyle='rgba(8,14,10,0.92)'; ctx.strokeStyle='#d3d3d3'; ctx.lineWidth=1; ctx.fillRect(dx,dy,dw,24); ctx.strokeRect(dx,dy,dw,24);
+      ctx.fillStyle='rgba(12,12,12,0.92)'; ctx.strokeStyle='#d3d3d3'; ctx.lineWidth=1; ctx.fillRect(dx,dy,dw,24); ctx.strokeRect(dx,dy,dw,24);
       ctx.fillStyle='#e5e5e5'; ctx.font='10px "Noto Sans SC",sans-serif'; ctx.fillText(dr.say,dx+6,dy+16);
     }
   }
-  ctx.fillStyle='rgba(160,185,148,0.6)'; ctx.font='10px ui-monospace,monospace'; ctx.fillText('VIRTUAL SANDBOX · 960x380 · LOCAL ONLY · NO REAL DEVICE', W-372, H-8);
+  ctx.fillStyle='rgba(177,177,177,0.6)'; ctx.font='10px ui-monospace,monospace'; ctx.fillText('VIRTUAL SANDBOX · 960x380 · LOCAL ONLY · NO REAL DEVICE', W-372, H-8);
 }
 function gameDemoCommand(text){
   var s=String(text||'').trim(); if(!s) return {ok:false, reason:'empty'};
