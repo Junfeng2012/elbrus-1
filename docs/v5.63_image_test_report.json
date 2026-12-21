@@ -1,0 +1,16 @@
+{
+  "version": "v5.63",
+  "ok": true,
+  "errs": [],
+  "before": {
+    "a": 0,
+    "imgs": 0
+  },
+  "r": {
+    "finish": "image",
+    "text": "【自进化·AI 写实合成 #G0001】它自己在运行时把要求翻译成写实生成提示词，调用公开 AI 图像模型现场合成，不是网上下载的实拍素材。\n· AI 写实提示词：A photorealistic photograph of a black rain in falling rain by a window, real everyday scene, natural lighting, realistic textures, shot on 35mm camera, sharp focus, true-to-life p\n· 生成引擎：Pollinations Classic · flux-compatible (Sana synthesis) · seed=781240\n· 本机基因库：共 1 条，累计回忆调用 0 次\n已输出 1280×720 PNG AI 写实合成图（无字幕、无水印、无",
+    "hasImgField": true,
+    "imgCount": 1,
+    "lastImg": "blob:null/3d6c981d-b108-4a35-828c-7d3371acc975"
+  }
+}

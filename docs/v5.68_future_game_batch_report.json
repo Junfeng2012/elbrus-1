@@ -1,0 +1,48 @@
+{
+  "total": 6000,
+  "breakdown": {
+    "arcade2d": 5000,
+    "openworld": 1000
+  },
+  "parseFail": [],
+  "genFail": [],
+  "syntaxFail": [],
+  "markerFail": [],
+  "modes": {
+    "platformer": 742,
+    "puzzle": 1287,
+    "shooter": 474,
+    "collect": 628,
+    "racer": 1394,
+    "rhythm": 475,
+    "openworld": 1000
+  },
+  "uniqueTitles": 204,
+  "uniqueSizes": 65,
+  "minLen": 29105,
+  "maxLen": 51379,
+  "worldCount": 30,
+  "capability": {
+    "pass": 10,
+    "fail": [],
+    "total": 10
+  },
+  "site": {
+    "pass": 7,
+    "fail": [],
+    "total": 7
+  },
+  "photoParse": {
+    "pass": 360,
+    "fail": [],
+    "total": 360
+  },
+  "videoParse": {
+    "pass": 360,
+    "fail": [],
+    "total": 360
+  },
+  "ok": true,
+  "elapsedMs": 4246,
+  "errs": []
+}

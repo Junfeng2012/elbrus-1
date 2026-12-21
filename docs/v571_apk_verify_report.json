@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "apk": "elbrus-1-v1.0.0-android.apk",
+  "bytes": 54422343,
+  "md5": "1e736d909aca4ee2c66ef870b4f701d6",
+  "versionName": "1.0.0",
+  "versionCode": 2816,
+  "package": "su.kombain.app",
+  "sdkVersion": 21,
+  "targetSdkVersion": 33,
+  "embeddedIndexMd5": "48cd475d1d8af9414337678aa0fd511d",
+  "releasedHtmlMd5": "48cd475d1d8af9414337678aa0fd511d",
+  "embeddedMatches": true,
+  "embeddedIndexBytes": 3598617,
+  "releasedHtmlBytes": 3598617,
+  "modelFileCount": 14,
+  "assetsOther": [
+    "assets/model-cn/README",
+    "assets/model-cn/am/final.mdl",
+    "assets/model-cn/conf/mfcc.conf",
+    "assets/model-cn/conf/model.conf",
+    "assets/model-cn/graph/Gr.fst",
+    "assets/model-cn/graph/HCLr.fst",
+    "assets/model-cn/graph/disambig_tid.int",
+    "assets/model-cn/graph/phones/word_boundary.int",
+    "assets/model-cn/ivector/final.dubm",
+    "assets/model-cn/ivector/final.ie",
+    "assets/model-cn/ivector/final.mat",
+    "assets/model-cn/ivector/global_cmvn.stats",
+    "assets/model-cn/ivector/online_cmvn.conf",
+    "assets/model-cn/ivector/splice.conf"
+  ],
+  "nativeLibs": [
+    "libjnidispatch.so",
+    "libvosk.so"
+  ],
+  "autoSwipeService": true,
+  "signerDN": "CN=ELBRUS-1, OU=SelfDev, O=ELBRUS, L=Jinan, ST=Shandong, C=CN",
+  "signerSha256": "1920673b7c4e13f5dd3beb28397afcc410c51d907e9ed00d40db7bd2c9251649",
+  "game": {
+    "htmlMd5": "02bfe17d3cf04167e54aef1152804496",
+    "apkMd5": "2ea89a202647840813720fcbfe16d89e",
+    "bytes": 69591,
+    "embeddedMatches": true
+  }
+}

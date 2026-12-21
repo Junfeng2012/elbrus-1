@@ -1,0 +1,62 @@
+{
+  "steps": [
+    {
+      "name": "mailbox",
+      "ok": true,
+      "mailBtns": {
+        "brand": true,
+        "sid": true,
+        "head": true
+      },
+      "shown": true,
+      "textLen": 1754
+    },
+    {
+      "name": "autoswipe_manual_auto",
+      "ok": true,
+      "s0": {
+        "auto": false,
+        "idx": 0,
+        "interval": 6000,
+        "pauseUntil": 0,
+        "androidRunning": false
+      },
+      "s1": 1,
+      "s2pause": 7996,
+      "s3idx": 2,
+      "s4idx": 3,
+      "s4status": "方块光标上滑完成 → 下一条"
+    },
+    {
+      "name": "autoswipe_command",
+      "ok": true,
+      "tLen": 241,
+      "asModal": true
+    },
+    {
+      "name": "works_replay",
+      "ok": true,
+      "g1": {
+        "works": 1,
+        "title": "星环边境 · 3D 开放世界",
+        "desc": "本机创作工坊生成 · 3D 开放世界 · 51363 字符 · 单文件离线可运行 · 51363 字符 · 已自动存入我的作品",
+        "frame": true,
+        "apk": true
+      },
+      "g2": {
+        "hasFrame": true,
+        "len": 51363,
+        "x": null
+      },
+      "g3": {
+        "hasFrame": true,
+        "x": null
+      },
+      "persisted": 1,
+      "worksCount": 1,
+      "apkShown": true
+    }
+  ],
+  "errs": [],
+  "ok": true
+}

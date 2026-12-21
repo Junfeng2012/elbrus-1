@@ -1,0 +1,206 @@
+{
+  "games": 2000,
+  "turnsPerGame": 4,
+  "chainsValid": 2000,
+  "initialAutoWin": 1983,
+  "turnsTotal": 8000,
+  "recognized": 8000,
+  "unrecognized": 0,
+  "applied": 7992,
+  "autoWinAfter": 7992,
+  "rollback": 8,
+  "rejectedNoop": 0,
+  "crashes": 0,
+  "preserved": 7992,
+  "preservedChecked": 7992,
+  "historyOK": 2000,
+  "uniqueInitial": 2000,
+  "uniqueFinal": 2000,
+  "opStats": {
+    "add_hazard": {
+      "tried": 1251,
+      "applied": 1250,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "restyle": {
+      "tried": 664,
+      "applied": 664,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "add_boss": {
+      "tried": 711,
+      "applied": 711,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "shield": {
+      "tried": 680,
+      "applied": 679,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "remove_hazard": {
+      "tried": 664,
+      "applied": 663,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "add_goods": {
+      "tried": 548,
+      "applied": 547,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "time_more": {
+      "tried": 702,
+      "applied": 701,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "portal": {
+      "tried": 597,
+      "applied": 596,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "harder": {
+      "tried": 422,
+      "applied": 421,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "magnet": {
+      "tried": 562,
+      "applied": 561,
+      "rollback": 1,
+      "rejected": 0
+    },
+    "easier": {
+      "tried": 701,
+      "applied": 701,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "remove_boss": {
+      "tried": 52,
+      "applied": 52,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "lowgrav": {
+      "tried": 109,
+      "applied": 109,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "doublejump": {
+      "tried": 102,
+      "applied": 102,
+      "rollback": 0,
+      "rejected": 0
+    },
+    "speed_up": {
+      "tried": 235,
+      "applied": 235,
+      "rollback": 0,
+      "rejected": 0
+    }
+  },
+  "failureSamples": [
+    {
+      "game": 168,
+      "turn": 2,
+      "instruction": "难度高一点",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "生长一个冰封荒原 坚持住冒险 · 全收集·磁吸收集 #TVAO R1",
+      "input": "paddle",
+      "win": "collect_all",
+      "rolledBack": true
+    },
+    {
+      "game": 287,
+      "turn": 4,
+      "instruction": "磁吸收集",
+      "reason": "补丁后自动试玩未通过（护盾耗尽），已回退上一版",
+      "title": "来一个熔岩矿脉 坚持住 · 全收集·危险脉冲·Boss #8ZM7 R3",
+      "input": "orbit",
+      "win": "collect_all",
+      "rolledBack": true
+    },
+    {
+      "game": 469,
+      "turn": 1,
+      "instruction": "加两个敌人",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "做空岛遗迹 坚持住 · 抵达·磁吸收集 #LIXH",
+      "input": "orbit",
+      "win": "reach_exit",
+      "rolledBack": true
+    },
+    {
+      "game": 1411,
+      "turn": 1,
+      "instruction": "时间多一点",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "做一个轨道废墟 抵达终点 · 运送 #C1EB",
+      "input": "orbit",
+      "win": "deliver",
+      "rolledBack": true
+    },
+    {
+      "game": 1411,
+      "turn": 2,
+      "instruction": "加传送门",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "做一个轨道废墟 抵达终点 · 运送 #C1EB",
+      "input": "orbit",
+      "win": "deliver",
+      "rolledBack": true
+    },
+    {
+      "game": 1411,
+      "turn": 3,
+      "instruction": "加个护盾",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "做一个轨道废墟 抵达终点 · 运送 #C1EB",
+      "input": "orbit",
+      "win": "deliver",
+      "rolledBack": true
+    },
+    {
+      "game": 1588,
+      "turn": 2,
+      "instruction": "去掉一个敌人",
+      "reason": "补丁后自动试玩未通过（护盾耗尽），已回退上一版",
+      "title": "生长一个晶体管弦 收集核心 · 全收集·场地收缩 #DCNW R1",
+      "input": "dir8",
+      "win": "collect_all",
+      "rolledBack": true
+    },
+    {
+      "game": 1921,
+      "turn": 1,
+      "instruction": "加两枚星核",
+      "reason": "补丁后自动试玩未通过（bot_timeout），已回退上一版",
+      "title": "做一个星际探索 · 运送·危险脉冲 #4U75",
+      "input": "orbit",
+      "win": "deliver",
+      "rolledBack": true
+    }
+  ],
+  "htmlSamples": 2000,
+  "htmlMin": 34229,
+  "htmlMax": 37696,
+  "repairRounds": 38,
+  "mechanicChangedChains": 2000,
+  "autoWinRate": 100,
+  "appliedRate": 99.9,
+  "preservedRate": 100,
+  "elapsedMs": 11469,
+  "avgMs": 1.434,
+  "pass": true,
+  "scope": "真实生成+对话式补丁+自动玩家逐版试玩；共 2000 款 × 4 轮 = 8000 次续作指令，不是上亿/千亿次",
+  "version": "5.72"
+}

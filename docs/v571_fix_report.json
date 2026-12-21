@@ -1,0 +1,682 @@
+{
+  "steps": [
+    {
+      "name": "grow_ui_tab",
+      "ok": true,
+      "tabInfo": {
+        "exists": true,
+        "text": "无模板生长",
+        "panes": [
+          "game",
+          "photo",
+          "video",
+          "grow",
+          "works",
+          "site"
+        ]
+      },
+      "paneText": {
+        "visible": true,
+        "text": "这一栏不走 11 类 2D / 3D 玩法模板：每次从原子规则随机生长出不同结构——操作方式 7 种 × 获胜规则 6 种 × 布局 6 种 × 实体轨迹 × 规则子集 × 视觉原子。先由规则引擎自动试玩验收，再交给你玩；每个候选的机制指纹/布局都不同。共享的只是底层渲染/碰撞/输入/存档，不是玩法模板。\n星际探索\n深海潜艇\n机械骆驼\n赛博快递\n雨林甲虫\n失重维修\n随机题材\n生长并试玩\n真实试玩 10000 个候选\n待生成\n还没有评测。点「真实试玩 10000 个候选」会真实生成 10000 个不同机制/布局的候选"
+      },
+      "jumpBtn": true
+    },
+    {
+      "name": "same_prompt_diff_structures",
+      "ok": true,
+      "samples": [
+        {
+          "title": "星际探索 · 运送·传送门 #06Y0",
+          "mechanicKey": "dir8|deliver|hp|spiral|patrol|1|bob|3||portal|144|3|||",
+          "fullKey": "dir8|deliver|hp|spiral|patrol|1|bob|3||portal|144|3|||||diamond|circle|diamond|stars|深空蓝金||5,18;g23,12;g19,8;g5,13;h19,8;e19,8;p27,8;p31,6",
+          "input": "dir8",
+          "win": "deliver",
+          "layout": "spiral",
+          "mods": [
+            "portal"
+          ],
+          "htmlSize": 34824,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 运送·危险脉冲 #071T",
+          "mechanicKey": "pointer|deliver|hp|ring|pulse|3|bob|1||pulse|158|4|||",
+          "fullKey": "pointer|deliver|hp|ring|pulse|3|bob|1||pulse|158|4|||||hex|hex|square|scan|锈红荒原||5,18;g19,7;h22,6;h31,14;h10,14;e18,6",
+          "input": "pointer",
+          "win": "deliver",
+          "layout": "ring",
+          "mods": [
+            "pulse"
+          ],
+          "htmlSize": 34700,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 全收集·周期风力 #075M",
+          "mechanicKey": "pointer|collect_all|hp+time|corridor|orbit|1|static|5||wind|154|3|39||",
+          "fullKey": "pointer|collect_all|hp+time|corridor|orbit|1|static|5||wind|154|3|39||||hex|square|hex|stars|紫电夜航||5,18;g6,8;g13,15;g20,8;g27,16;g34,9;h20,9",
+          "input": "pointer",
+          "win": "collect_all",
+          "layout": "corridor",
+          "mods": [
+            "wind"
+          ],
+          "htmlSize": 35032,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 抵达·边界回卷 #079F",
+          "mechanicKey": "pointer|reach_exit|hp+time|spiral|patrol|2|none|0||wrap|158|3|43||",
+          "fullKey": "pointer|reach_exit|hp+time|spiral|patrol|2|none|0||wrap|158|3|43||||square|square|diamond|grid|深空蓝金||5,18;h23,12;h5,13;e19,8",
+          "input": "pointer",
+          "win": "reach_exit",
+          "layout": "spiral",
+          "mods": [
+            "wrap"
+          ],
+          "htmlSize": 34331,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 生存·危险脉冲 #07D8",
+          "mechanicKey": "dir4|survive|hp|ring|bounce|3|orbit|1||pulse|142|4||13|",
+          "fullKey": "dir4|survive|hp|ring|bounce|3|orbit|1||pulse|142|4||13|||square|circle|square|waves|冷白极简||5,18;g19,6;h22,6;h31,14;h10,14",
+          "input": "dir4",
+          "win": "survive",
+          "layout": "ring",
+          "mods": [
+            "pulse"
+          ],
+          "htmlSize": 34731,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 抵达·周期风力 #07H1",
+          "mechanicKey": "dir8|reach_exit|hp+time|grid|patrol|4|none|0||portal+wind|162|4|40||",
+          "fullKey": "dir8|reach_exit|hp+time|grid|patrol|4|none|0||portal+wind|162|4|40||||triangle|square|diamond|waves|琥珀工业||5,18;h13,8;h27,7;h13,16;h28,16;e13,12;p21,17;p33,7",
+          "input": "dir8",
+          "win": "reach_exit",
+          "layout": "grid",
+          "mods": [
+            "wind",
+            "portal"
+          ],
+          "htmlSize": 34886,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 生存·周期风力 #07KU",
+          "mechanicKey": "pointer|survive|hp|ring|bounce|4|bob|1||bounce+shrink+wind|154|4||12|",
+          "fullKey": "pointer|survive|hp|ring|bounce|4|bob|1||bounce+shrink+wind|154|4||12|||circle|square|circle|void|琥珀工业||5,18;g20,7;h19,7;h31,11;h19,16;h10,12",
+          "input": "pointer",
+          "win": "survive",
+          "layout": "ring",
+          "mods": [
+            "wind",
+            "shrink",
+            "bounce"
+          ],
+          "htmlSize": 35057,
+          "oldMarker": false,
+          "atomMarker": true
+        },
+        {
+          "title": "星际探索 · 生存 #07ON",
+          "mechanicKey": "pointer|survive|hp|ring|orbit|2|none|0|||141|4||16|",
+          "fullKey": "pointer|survive|hp|ring|orbit|2|none|0|||141|4||16|||circle|hex|hex|stars|琥珀工业||5,18;h19,7;h20,16",
+          "input": "pointer",
+          "win": "survive",
+          "layout": "ring",
+          "mods": [],
+          "htmlSize": 34230,
+          "oldMarker": false,
+          "atomMarker": true
+        }
+      ]
+    },
+    {
+      "name": "ui_generate_preview_input_save",
+      "ok": true,
+      "title": "星际探索 · 运送·边界回卷 #PACY",
+      "input": "pointer",
+      "win": "deliver",
+      "pre": {
+        "x": 108,
+        "y": 424,
+        "t": 0.08333333333333333
+      },
+      "post": {
+        "x": 192,
+        "y": 424,
+        "t": 0.6833333333333338,
+        "goodsGot": 0,
+        "score": 0
+      },
+      "works": [
+        {
+          "id": "wmxxwazs339",
+          "title": "星际探索 · 运送·边界回卷 #PACY",
+          "mode": "无模板生长",
+          "size": "35004"
+        }
+      ]
+    },
+    {
+      "name": "works_reopen_grown_game",
+      "ok": true,
+      "reopenTitle": "星际探索 · 运送·边界回卷 #PACY",
+      "got": "星际探索 · 运送·边界回卷 #PACY"
+    },
+    {
+      "name": "batch_10000_ui",
+      "ok": true,
+      "summary": {
+        "total": 10000,
+        "valid": 10000,
+        "autoWin": 9923,
+        "autoWinRate": 99.23,
+        "autoLose": 64,
+        "notOver": 13,
+        "uniqueMechanic": 10000,
+        "uniqueMechanicRate": 100,
+        "uniqueFull": 10000,
+        "uniqueFullRate": 100,
+        "uniqueStyle": 3686,
+        "nicheCount": 42,
+        "nicheTotal": 42,
+        "elapsedMs": 5037,
+        "avgMs": 0.504,
+        "htmlSamples": 159,
+        "htmlMin": 34114,
+        "htmlMax": 36765,
+        "duplicateMechanic": 0,
+        "failSamples": 15
+      },
+      "text": "真实生成并自动试玩：10000/10000 个候选（有效生成率 100.0%）\n自动试玩通过率：99.23%（9923/10000）· 失败 64 · 自动玩家未完成 13\n机制结构唯一率：100%（10000/10000，mechanicKey 去重）· 完整布局唯一率：100%（10000/10000）\n覆盖生态位：42/42（7 种操作 × 6 种获胜规则全命中）· 视觉风格组合去重 3686 套 · 同机制重抽 0 次\nHTML 抽样 159 个：34114~36765 字符 · 平均 0.504ms/候选 · 总耗时 5037ms\n范围说明：本地真实生成+规则引擎自动试玩；不是 1 亿/1 万亿次，也不冒称\n\n真实失败样本（自动玩家未通关，不代表人一定不能过）：\n· 无声雪原 · 运送·二段跳 #VSC6 [platformer/deliver/护盾耗尽] t=9.7s hp=0\n· 晶体洞窟 躲开危险 · 全收集 #1DZ9 [orbit/collect_all/bot_timeout] t=56s 4/5 hp=2\n· 来一个云端群岛 找齐星核 · 冲分·边界弹跳 #YB",
+      "status": "完成：9923/10000 自动通过 · 用时 5.04s"
+    },
+    {
+      "name": "real_browser_sample_24",
+      "ok": true,
+      "passed": 24,
+      "total": 24,
+      "failed": []
+    },
+    {
+      "name": "legacy_template_intact",
+      "ok": true,
+      "space": {
+        "mode": "openworld",
+        "title": "星际探索 · 3D 开放世界",
+        "size": 51306,
+        "markers": true,
+        "is2d": false
+      },
+      "arc": {
+        "mode": "platformer",
+        "size": 48691
+      }
+    }
+  ],
+  "sampleResults": [
+    {
+      "i": 0,
+      "title": "星际探索游戏 #0 · 冲分·场地收缩 #12KW",
+      "input": "dir8",
+      "win": "score_goal",
+      "moved": true,
+      "t": 0.4,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 1,
+      "title": "深海潜艇躲开危险收集能量 # · 运送·磁吸收集 #13Y9",
+      "input": "dir4",
+      "win": "deliver",
+      "moved": true,
+      "t": 0.32,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 2,
+      "title": "沙漠机械骆驼找水源 #2 · 生存·磁吸收集 #15BM",
+      "input": "orbit",
+      "win": "survive",
+      "moved": true,
+      "t": 0.32,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 3,
+      "title": "赛博快递员带着核心穿过城市  · 冲分·危险脉冲 #16OZ",
+      "input": "drift",
+      "win": "score_goal",
+      "moved": true,
+      "t": 0.35,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 4,
+      "title": "雨林里的发光甲虫清除障碍 # · 清场·危险脉冲 #182C",
+      "input": "orbit",
+      "win": "clear_targets",
+      "moved": true,
+      "t": 0.35,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 5,
+      "title": "失重空间站修电路 #5 · 抵达·边界回卷 #19FP",
+      "input": "dir8",
+      "win": "reach_exit",
+      "moved": true,
+      "t": 0.35,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 6,
+      "title": "熔岩矿带坚持生存 #6 · 冲分·二段跳 #1AT2",
+      "input": "platformer",
+      "win": "score_goal",
+      "moved": true,
+      "t": 0.32,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 7,
+      "title": "极光观测站清除目标 #7 · 运送·危险脉冲 #1C6F",
+      "input": "dir4",
+      "win": "deliver",
+      "moved": true,
+      "t": 0.35,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 8,
+      "title": "午夜灯塔抵达终点 #8 · 运送·传送门 #1DJS",
+      "input": "dir8",
+      "win": "deliver",
+      "moved": true,
+      "t": 0.35,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 9,
+      "title": "云端群岛收集全部星核 #9 · 冲分·磁吸收集 #1EX5",
+      "input": "orbit",
+      "win": "score_goal",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 10,
+      "title": "星际探索游戏 #10 · 清场·危险脉冲 #1GAI",
+      "input": "paddle",
+      "win": "clear_targets",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 11,
+      "title": "深海潜艇躲开危险收集能量 # · 清场·场地收缩 #1HNV",
+      "input": "drift",
+      "win": "clear_targets",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 12,
+      "title": "沙漠机械骆驼找水源 #12 · 运送·危险脉冲 #1J18",
+      "input": "paddle",
+      "win": "deliver",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 13,
+      "title": "赛博快递员带着核心穿过城市  · 抵达·低重力 #1KEL",
+      "input": "platformer",
+      "win": "reach_exit",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 14,
+      "title": "雨林里的发光甲虫清除障碍 # · 清场·边界弹跳 #1LRY",
+      "input": "drift",
+      "win": "clear_targets",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 15,
+      "title": "失重空间站修电路 #15 · 运送·传送门 #1N5B",
+      "input": "dir8",
+      "win": "deliver",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 16,
+      "title": "熔岩矿带坚持生存 #16 · 全收集·边界回卷 #1OIO",
+      "input": "dir8",
+      "win": "collect_all",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 17,
+      "title": "极光观测站清除目标 #17 · 生存·危险脉冲 #1PW1",
+      "input": "orbit",
+      "win": "survive",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 18,
+      "title": "午夜灯塔抵达终点 #18 · 抵达·低重力 #1R9E",
+      "input": "platformer",
+      "win": "reach_exit",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 19,
+      "title": "云端群岛收集全部星核 #19 · 生存·危险脉冲 #1SMR",
+      "input": "pointer",
+      "win": "survive",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 20,
+      "title": "星际探索游戏 #20 · 生存·边界回卷 #1U04",
+      "input": "pointer",
+      "win": "survive",
+      "moved": true,
+      "t": 0.28,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 21,
+      "title": "深海潜艇躲开危险收集能量 # · 抵达·边界回卷 #1VDH",
+      "input": "dir4",
+      "win": "reach_exit",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 22,
+      "title": "沙漠机械骆驼找水源 #22 · 清场·周期风力 #1WQU",
+      "input": "pointer",
+      "win": "clear_targets",
+      "moved": true,
+      "t": 0.3,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 23,
+      "title": "赛博快递员带着核心穿过城市  · 冲分·周期风力 #1Y47",
+      "input": "drift",
+      "win": "score_goal",
+      "moved": true,
+      "t": 0.27,
+      "started": true,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    }
+  ],
+  "multiPrompt": [
+    {
+      "title": "星际探索 · 运送·传送门 #06Y0",
+      "mechanicKey": "dir8|deliver|hp|spiral|patrol|1|bob|3||portal|144|3|||",
+      "fullKey": "dir8|deliver|hp|spiral|patrol|1|bob|3||portal|144|3|||||diamond|circle|diamond|stars|深空蓝金||5,18;g23,12;g19,8;g5,13;h19,8;e19,8;p27,8;p31,6",
+      "input": "dir8",
+      "win": "deliver",
+      "layout": "spiral",
+      "mods": [
+        "portal"
+      ],
+      "htmlSize": 34824,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 运送·危险脉冲 #071T",
+      "mechanicKey": "pointer|deliver|hp|ring|pulse|3|bob|1||pulse|158|4|||",
+      "fullKey": "pointer|deliver|hp|ring|pulse|3|bob|1||pulse|158|4|||||hex|hex|square|scan|锈红荒原||5,18;g19,7;h22,6;h31,14;h10,14;e18,6",
+      "input": "pointer",
+      "win": "deliver",
+      "layout": "ring",
+      "mods": [
+        "pulse"
+      ],
+      "htmlSize": 34700,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 全收集·周期风力 #075M",
+      "mechanicKey": "pointer|collect_all|hp+time|corridor|orbit|1|static|5||wind|154|3|39||",
+      "fullKey": "pointer|collect_all|hp+time|corridor|orbit|1|static|5||wind|154|3|39||||hex|square|hex|stars|紫电夜航||5,18;g6,8;g13,15;g20,8;g27,16;g34,9;h20,9",
+      "input": "pointer",
+      "win": "collect_all",
+      "layout": "corridor",
+      "mods": [
+        "wind"
+      ],
+      "htmlSize": 35032,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 抵达·边界回卷 #079F",
+      "mechanicKey": "pointer|reach_exit|hp+time|spiral|patrol|2|none|0||wrap|158|3|43||",
+      "fullKey": "pointer|reach_exit|hp+time|spiral|patrol|2|none|0||wrap|158|3|43||||square|square|diamond|grid|深空蓝金||5,18;h23,12;h5,13;e19,8",
+      "input": "pointer",
+      "win": "reach_exit",
+      "layout": "spiral",
+      "mods": [
+        "wrap"
+      ],
+      "htmlSize": 34331,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 生存·危险脉冲 #07D8",
+      "mechanicKey": "dir4|survive|hp|ring|bounce|3|orbit|1||pulse|142|4||13|",
+      "fullKey": "dir4|survive|hp|ring|bounce|3|orbit|1||pulse|142|4||13|||square|circle|square|waves|冷白极简||5,18;g19,6;h22,6;h31,14;h10,14",
+      "input": "dir4",
+      "win": "survive",
+      "layout": "ring",
+      "mods": [
+        "pulse"
+      ],
+      "htmlSize": 34731,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 抵达·周期风力 #07H1",
+      "mechanicKey": "dir8|reach_exit|hp+time|grid|patrol|4|none|0||portal+wind|162|4|40||",
+      "fullKey": "dir8|reach_exit|hp+time|grid|patrol|4|none|0||portal+wind|162|4|40||||triangle|square|diamond|waves|琥珀工业||5,18;h13,8;h27,7;h13,16;h28,16;e13,12;p21,17;p33,7",
+      "input": "dir8",
+      "win": "reach_exit",
+      "layout": "grid",
+      "mods": [
+        "wind",
+        "portal"
+      ],
+      "htmlSize": 34886,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 生存·周期风力 #07KU",
+      "mechanicKey": "pointer|survive|hp|ring|bounce|4|bob|1||bounce+shrink+wind|154|4||12|",
+      "fullKey": "pointer|survive|hp|ring|bounce|4|bob|1||bounce+shrink+wind|154|4||12|||circle|square|circle|void|琥珀工业||5,18;g20,7;h19,7;h31,11;h19,16;h10,12",
+      "input": "pointer",
+      "win": "survive",
+      "layout": "ring",
+      "mods": [
+        "wind",
+        "shrink",
+        "bounce"
+      ],
+      "htmlSize": 35057,
+      "oldMarker": false,
+      "atomMarker": true
+    },
+    {
+      "title": "星际探索 · 生存 #07ON",
+      "mechanicKey": "pointer|survive|hp|ring|orbit|2|none|0|||141|4||16|",
+      "fullKey": "pointer|survive|hp|ring|orbit|2|none|0|||141|4||16|||circle|hex|hex|stars|琥珀工业||5,18;h19,7;h20,16",
+      "input": "pointer",
+      "win": "survive",
+      "layout": "ring",
+      "mods": [],
+      "htmlSize": 34230,
+      "oldMarker": false,
+      "atomMarker": true
+    }
+  ],
+  "errs": [],
+  "ok": true
+}

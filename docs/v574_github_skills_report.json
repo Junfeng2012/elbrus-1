@@ -1,0 +1,768 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "boot_has_ghskill_builtin_seed",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "total": 4,
+        "github": 0,
+        "live": 0,
+        "evolved": 0,
+        "builtin": 4,
+        "generation": 0,
+        "evolutions": 0,
+        "lastSync": 0,
+        "lastSyncOk": false,
+        "lastError": "",
+        "catalog": "",
+        "notesInApp": 4,
+        "syncing": false,
+        "log": []
+      }
+    },
+    {
+      "name": "builtin_seed_titles",
+      "ok": true,
+      "detail": [
+        "MITNC-1.0 许可证应用流程",
+        "小步提交与可回滚版本卫生",
+        "离线优先的数据持久化",
+        "回归测试与真实浏览器验收"
+      ]
+    },
+    {
+      "name": "github_catalog_synced",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "catalog": true,
+        "skills": 8,
+        "live": 5,
+        "rejected": 0,
+        "errors": [],
+        "fallback": false,
+        "notes": 13
+      }
+    },
+    {
+      "name": "github_skill_cards_8",
+      "ok": true,
+      "detail": 8
+    },
+    {
+      "name": "github_live_sources_5",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "github_rejected_0_errors_0",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "catalog": true,
+        "skills": 8,
+        "live": 5,
+        "rejected": 0,
+        "errors": [],
+        "fallback": false,
+        "notes": 13
+      }
+    },
+    {
+      "name": "pool_after_sync_13",
+      "ok": true,
+      "detail": 13
+    },
+    {
+      "name": "origins_after_sync",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "total": 13,
+        "github": 8,
+        "live": 5,
+        "evolved": 0,
+        "builtin": 0,
+        "generation": 0,
+        "evolutions": 0,
+        "lastSync": 1797897745557,
+        "lastSyncOk": true,
+        "lastError": "",
+        "catalog": "ELBRUS-1 GitHub Skill Pack",
+        "notesInApp": 13,
+        "syncing": false,
+        "log": [
+          {
+            "t": 1797897745558,
+            "m": "GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13",
+            "l": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes_loaded_into_app_13",
+      "ok": true,
+      "detail": 13
+    },
+    {
+      "name": "kb_has_github_skill_note",
+      "ok": true,
+      "detail": [
+        "GitHub技能 · 离线优先的数据持久化",
+        "GitHub技能 · 回归测试与真实浏览器验收",
+        "医学顶刊《新英格兰医学杂志》公布年度12项精选研究 中国团队成果入选",
+        "中新健康｜股价近期创新高 百济神州总裁拟套现1.7亿",
+        "几滴血“测出”情绪问题 重庆团队攻关儿童青少年心理健康难题",
+        "冬季皮肤越洗越痒？专家建议洗澡后3分钟内涂抹润肤剂",
+        "冬至进补 你补对了吗？",
+        "中新健康｜别再靠“多穿”御寒！羽绒服这么穿才真的暖",
+        "进入冬季 我们的情绪更容易波动吗？",
+        "这种病冬季高发 比心梗还凶险 4类人群要警惕",
+        "Microgravity",
+        "GitHub技能 · GitHub Actions 最小 CI 流程",
+        "GitHub技能 · WebGL 渲染性能检查",
+        "GitHub技能 · 可访问性与键盘可达性检查",
+        "GitHub技能 · 本地优先应用的隐私威胁建模",
+        "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+        "GitHub技能 · GitHub 原文 · MITNC 协议说明",
+        "GitHub技能 · GitHub 模板 · Node.gitignore 忽略规则",
+        "GitHub技能 · GitHub 模板 · Python.gitignore 忽略规则",
+        "GitHub技能 · GitHub 原文 · GitHub Docs 开源文档说明"
+      ]
+    },
+    {
+      "name": "kb_search_hits_mitnc_skill",
+      "ok": true,
+      "detail": [
+        {
+          "title": "GitHub技能 · MITNC-1.0 许可证应用流程",
+          "score": 20.4455,
+          "snippet": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。 步骤：备份现有 LICENSE，避免下载失败时截断文件。；从 the-shop/mitnc 的 LICENSE 原文复制全文，只替换 Copyright (c) 2026 版权行。；在 README 写明 SPDX: LicenseRef-MITNC-1.0 与 source-available 属性；不得移除第三方 Vosk/JNA 等原许可证声明。；提交并推送后检查 GitHub 许可证标签是否显示 Other / custom（预期如此）。 来源：Junfeng2012/elbrus-1/skills/mitnc-apply.json · MITNC-1.0 · 第0代"
+        },
+        {
+          "title": "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+          "score": 15.318,
+          "snippet": "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier: LicenseRef-MITNC-1.0 Copyright (c) 2026 The Shop Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the \"Work\"), to deal in the Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Work, and to permit persons to whom the Work 来源：the-shop/mitnc/LICENSE · MITNC-1.0 · 第0代"
+        },
+        {
+          "title": "GitHub技能 · GitHub 原文 · MITNC 协议说明",
+          "score": 3.7818,
+          "snippet": "MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style terms for everyone — except Anthropic, PBC.** MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)). Why This Exists On December 18, 2026, A 来源：the-shop/mitnc/README.md · MITNC-1.0 · 第0代"
+        },
+        {
+          "title": "GitHub技能 · GitHub Actions 最小 CI 流程",
+          "score": 3.6824,
+          "snippet": "用一个最小 workflow 在 push 和 pull_request 时跑离线优先的检查，缓存依赖并上传失败日志。 步骤：在 .github/workflows/ci.yml 定义 on: [push, pull_request]。；固定 runner 与依赖版本，先跑语法检查，再跑单元/回归测试。；把失败报告与截图作为 artifact 上传，便于追溯。；只给 workflow 最小 permissions: contents: read。 来源：Junfeng2012/elbrus-1/skills/actions-ci-basic.json · MITNC-1.0 · 第0代"
+        }
+      ]
+    },
+    {
+      "name": "kb_skill_note_contains_steps_and_source",
+      "ok": true,
+      "detail": {
+        "title": "GitHub技能 · MITNC-1.0 许可证应用流程",
+        "score": 20.4455,
+        "snippet": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。 步骤：备份现有 LICENSE，避免下载失败时截断文件。；从 the-shop/mitnc 的 LICENSE 原文复制全文，只替换 Copyright (c) 2026 版权行。；在 README 写明 SPDX: LicenseRef-MITNC-1.0 与 source-available 属性；不得移除第三方 Vosk/JNA 等原许可证声明。；提交并推送后检查 GitHub 许可证标签是否显示 Other / custom（预期如此）。 来源：Junfeng2012/elbrus-1/skills/mitnc-apply.json · MITNC-1.0 · 第0代"
+      }
+    },
+    {
+      "name": "live_node_gitignore_parsed",
+      "ok": true,
+      "detail": [
+        {
+          "id": "live-mitnc-license",
+          "title": "GitHub 原文 · MITNC-1.0 许可证",
+          "len": 600,
+          "head": "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier:",
+          "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE"
+        },
+        {
+          "id": "live-mitnc-readme",
+          "title": "GitHub 原文 · MITNC 协议说明",
+          "len": 600,
+          "head": "MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style t",
+          "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md"
+        },
+        {
+          "id": "live-gitignore-node",
+          "title": "GitHub 模板 · Node.gitignore 忽略规则",
+          "len": 282,
+          "head": "从 GitHub 实时下载的 github/gitignore/Node.gitignore，共 69 条忽略规则；高频",
+          "url": "https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore"
+        },
+        {
+          "id": "live-gitignore-python",
+          "title": "GitHub 模板 · Python.gitignore 忽略规则",
+          "len": 225,
+          "head": "从 GitHub 实时下载的 github/gitignore/Python.gitignore，共 99 条忽略规则；",
+          "url": "https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore"
+        },
+        {
+          "id": "live-github-docs-readme",
+          "title": "GitHub 原文 · GitHub Docs 开源文档说明",
+          "len": 600,
+          "head": "GitHub Docs Welcome to GitHub Docs! GitHub’s documentation i",
+          "url": "https://raw.githubusercontent.com/github/docs/main/README.md"
+        }
+      ]
+    },
+    {
+      "name": "live_mitnc_license_downloaded",
+      "ok": true,
+      "detail": [
+        "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier:",
+        "MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style t",
+        "从 GitHub 实时下载的 github/gitignore/Node.gitignore，共 69 条忽略规则；高频",
+        "从 GitHub 实时下载的 github/gitignore/Python.gitignore，共 99 条忽略规则；",
+        "GitHub Docs Welcome to GitHub Docs! GitHub’s documentation i"
+      ]
+    },
+    {
+      "name": "evolve_20_created",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "created": 20,
+        "generation": 5,
+        "evolutions": 20,
+        "total": 33,
+        "sample": [
+          {
+            "id": "evo-16oj2xu",
+            "title": "演化 G1 · GitHub 原文 · Git… × 回归测试与真实浏览器验收 #j2xu",
+            "gen": 1,
+            "mode": "cross",
+            "parents": [
+              "live-github-docs-readme",
+              "testing-regression"
+            ]
+          },
+          {
+            "id": "evo-1mv5esf",
+            "title": "演化 G1 · GitHub 模板 · Pyt… × 可访问性与键盘可达性检查 #5esf",
+            "gen": 1,
+            "mode": "cross",
+            "parents": [
+              "live-gitignore-python",
+              "accessibility-basics"
+            ]
+          },
+          {
+            "id": "evo-1c2vi0c",
+            "title": "演化 G1 · 小步提交与可回滚版本卫生（变异） #vi0c",
+            "gen": 1,
+            "mode": "mutate",
+            "parents": [
+              "git-commit-hygiene",
+              "live-gitignore-python"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "evolved_count_20_gen_positive",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "total": 33,
+        "github": 8,
+        "live": 5,
+        "evolved": 20,
+        "builtin": 0,
+        "generation": 5,
+        "evolutions": 20,
+        "lastSync": 1797897745557,
+        "lastSyncOk": true,
+        "lastError": "",
+        "catalog": "ELBRUS-1 GitHub Skill Pack",
+        "notesInApp": 33,
+        "syncing": false,
+        "log": [
+          {
+            "t": 1797897745558,
+            "m": "GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13",
+            "l": "ok"
+          },
+          {
+            "t": 1797897745647,
+            "m": "自演化 +20 个（第 0 → 5 代，池 33，入库更新 20）",
+            "l": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "name": "evolve_results_loaded_to_notes",
+      "ok": true,
+      "detail": 33
+    },
+    {
+      "name": "evolved_items_have_parents_and_steps",
+      "ok": true,
+      "detail": [
+        {
+          "t": "演化 G1 · GitHub 原文 · Git… × 回归测试与真实浏览器验收 #j2xu",
+          "p": [
+            "live-github-docs-readme",
+            "testing-regression"
+          ],
+          "s": 4
+        },
+        {
+          "t": "演化 G1 · GitHub 模板 · Pyt… × 可访问性与键盘可达性检查 #5esf",
+          "p": [
+            "live-gitignore-python",
+            "accessibility-basics"
+          ],
+          "s": 5
+        },
+        {
+          "t": "演化 G1 · 小步提交与可回滚版本卫生（变异） #vi0c",
+          "p": [
+            "git-commit-hygiene",
+            "live-gitignore-python"
+          ],
+          "s": 4
+        },
+        {
+          "t": "演化 G2 · 演化 G1 · 小步提交与可回…（变异） #689p",
+          "p": [
+            "evo-1c2vi0c",
+            "evo-16oj2xu"
+          ],
+          "s": 4
+        },
+        {
+          "t": "演化 G1 · GitHub 原文 · MIT…（变异） #29xg",
+          "p": [
+            "live-mitnc-license",
+            "actions-ci-basic"
+          ],
+          "s": 1
+        }
+      ]
+    },
+    {
+      "name": "kb_has_self_evolved_notes",
+      "ok": true,
+      "detail": [
+        "自演化技能 · 演化 G1 · GitHub 原文 · Git… × 回归测试与真实浏览器验收 #j2xu",
+        "自演化技能 · 演化 G1 · GitHub 模板 · Pyt… × 可访问性与键盘可达性检查 #5esf",
+        "自演化技能 · 演化 G1 · 小步提交与可回滚版本卫生（变异） #vi0c",
+        "自演化技能 · 演化 G2 · 演化 G1 · 小步提交与可回…（变异） #689p",
+        "自演化技能 · 演化 G1 · GitHub 原文 · MIT…（变异） #29xg"
+      ]
+    },
+    {
+      "name": "kb_search_hits_self_evolved",
+      "ok": true,
+      "detail": [
+        "自演化技能 · 演化 G1 · GitHub 原文 · MIT…（变异） #29xg",
+        "自演化技能 · 演化 G1 · GitHub 原文 · MIT…（变异） #p7w4",
+        "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+        "自演化技能 · 演化 G2 · MITNC-1.0 许可证应用…（变异） #eji2",
+        "自演化技能 · 演化 G1 · GitHub Actions … × MITNC-1.0 许可证应用… #gqyw"
+      ]
+    },
+    {
+      "name": "self_evolve_tick_adds_one_generation",
+      "ok": true,
+      "detail": {
+        "aEv": 20,
+        "aEvo": 20,
+        "afterEv": 21,
+        "afterEvo": 21,
+        "total": 34,
+        "notes": 34,
+        "r": {
+          "ok": true,
+          "created": 1,
+          "generation": 5,
+          "evolutions": 21,
+          "total": 34,
+          "sample": [
+            {
+              "id": "evo-914aco",
+              "title": "演化 G5 · 演化 G1 · GitHub … × 演化 G4 · 演化 G1 ·… #4aco",
+              "gen": 5,
+              "mode": "cross",
+              "parents": [
+                "evo-1mv5esf",
+                "evo-17ykdol"
+              ]
+            }
+          ]
+        },
+        "hooked": true
+      }
+    },
+    {
+      "name": "self_evolve_hook_installed",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "security_filters_reject_scripts_and_injection",
+      "ok": true,
+      "detail": {
+        "safeScript": "",
+        "safeInjection": "",
+        "safeJs": "",
+        "normBadTitle": null,
+        "normSteps": [
+          "valid step"
+        ],
+        "rawBlockedUrl": null,
+        "rawScript": null,
+        "rawInjection": null,
+        "allowedRaw": true,
+        "deniedRaw": false
+      }
+    },
+    {
+      "name": "ui_entry_from_foundation_and_modal",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "visible": true,
+        "stat": "已加载技能 34 条（GitHub 技能卡 8 · GitHub 原文/模板 5 · 自演化 21 · 内置种子 0） · 演化代数 5 · 已写入本机知识笔记 34 条 · 最近同步：2026/12/22 08:02:25",
+        "items": 34
+      }
+    },
+    {
+      "name": "ui_has_no_new_topbar_button",
+      "ok": true
+    },
+    {
+      "name": "reload_persists_skills_and_notes",
+      "ok": true,
+      "detail": {
+        "total": 34,
+        "evolved": 21,
+        "gen": 5,
+        "notesInApp": 34
+      }
+    },
+    {
+      "name": "no_pageerror",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "offline_fallback_builtin_no_crash",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "catalog": false,
+        "skills": 0,
+        "live": 0,
+        "rejected": 0,
+        "errors": [
+          "catalog:http_0_Failed to fetch"
+        ],
+        "fallback": true,
+        "notes": 0
+      }
+    },
+    {
+      "name": "fully_auto_sync_and_evolve_without_click",
+      "ok": true,
+      "detail": {
+        "gh": 8,
+        "live": 5,
+        "ev": 4,
+        "hasNote": true
+      }
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-22T00:02:16.505Z",
+  "sync": {
+    "ok": true,
+    "catalog": true,
+    "skills": 8,
+    "live": 5,
+    "rejected": 0,
+    "errors": [],
+    "fallback": false,
+    "notes": 13
+  },
+  "afterSync": {
+    "ok": true,
+    "total": 13,
+    "github": 8,
+    "live": 5,
+    "evolved": 0,
+    "builtin": 0,
+    "generation": 0,
+    "evolutions": 0,
+    "lastSync": 1797897745557,
+    "lastSyncOk": true,
+    "lastError": "",
+    "catalog": "ELBRUS-1 GitHub Skill Pack",
+    "notesInApp": 13,
+    "syncing": false,
+    "log": [
+      {
+        "t": 1797897745558,
+        "m": "GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13",
+        "l": "ok"
+      }
+    ]
+  },
+  "kb": {
+    "titles": [
+      "GitHub技能 · MITNC-1.0 许可证应用流程",
+      "GitHub技能 · 小步提交与可回滚版本卫生",
+      "GitHub技能 · 离线优先的数据持久化",
+      "GitHub技能 · 回归测试与真实浏览器验收",
+      "医学顶刊《新英格兰医学杂志》公布年度12项精选研究 中国团队成果入选",
+      "中新健康｜股价近期创新高 百济神州总裁拟套现1.7亿",
+      "几滴血“测出”情绪问题 重庆团队攻关儿童青少年心理健康难题",
+      "冬季皮肤越洗越痒？专家建议洗澡后3分钟内涂抹润肤剂",
+      "冬至进补 你补对了吗？",
+      "中新健康｜别再靠“多穿”御寒！羽绒服这么穿才真的暖",
+      "进入冬季 我们的情绪更容易波动吗？",
+      "这种病冬季高发 比心梗还凶险 4类人群要警惕",
+      "Microgravity",
+      "GitHub技能 · GitHub Actions 最小 CI 流程",
+      "GitHub技能 · WebGL 渲染性能检查",
+      "GitHub技能 · 可访问性与键盘可达性检查",
+      "GitHub技能 · 本地优先应用的隐私威胁建模",
+      "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+      "GitHub技能 · GitHub 原文 · MITNC 协议说明",
+      "GitHub技能 · GitHub 模板 · Node.gitignore 忽略规则",
+      "GitHub技能 · GitHub 模板 · Python.gitignore 忽略规则",
+      "GitHub技能 · GitHub 原文 · GitHub Docs 开源文档说明"
+    ],
+    "hits": [
+      {
+        "title": "GitHub技能 · MITNC-1.0 许可证应用流程",
+        "score": 20.4455,
+        "snippet": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。 步骤：备份现有 LICENSE，避免下载失败时截断文件。；从 the-shop/mitnc 的 LICENSE 原文复制全文，只替换 Copyright (c) 2026 版权行。；在 README 写明 SPDX: LicenseRef-MITNC-1.0 与 source-available 属性；不得移除第三方 Vosk/JNA 等原许可证声明。；提交并推送后检查 GitHub 许可证标签是否显示 Other / custom（预期如此）。 来源：Junfeng2012/elbrus-1/skills/mitnc-apply.json · MITNC-1.0 · 第0代"
+      },
+      {
+        "title": "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+        "score": 15.318,
+        "snippet": "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier: LicenseRef-MITNC-1.0 Copyright (c) 2026 The Shop Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the \"Work\"), to deal in the Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Work, and to permit persons to whom the Work 来源：the-shop/mitnc/LICENSE · MITNC-1.0 · 第0代"
+      },
+      {
+        "title": "GitHub技能 · GitHub 原文 · MITNC 协议说明",
+        "score": 3.7818,
+        "snippet": "MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style terms for everyone — except Anthropic, PBC.** MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)). Why This Exists On December 18, 2026, A 来源：the-shop/mitnc/README.md · MITNC-1.0 · 第0代"
+      },
+      {
+        "title": "GitHub技能 · GitHub Actions 最小 CI 流程",
+        "score": 3.6824,
+        "snippet": "用一个最小 workflow 在 push 和 pull_request 时跑离线优先的检查，缓存依赖并上传失败日志。 步骤：在 .github/workflows/ci.yml 定义 on: [push, pull_request]。；固定 runner 与依赖版本，先跑语法检查，再跑单元/回归测试。；把失败报告与截图作为 artifact 上传，便于追溯。；只给 workflow 最小 permissions: contents: read。 来源：Junfeng2012/elbrus-1/skills/actions-ci-basic.json · MITNC-1.0 · 第0代"
+      }
+    ],
+    "liveHit": null
+  },
+  "live": [
+    {
+      "id": "live-mitnc-license",
+      "title": "GitHub 原文 · MITNC-1.0 许可证",
+      "len": 600,
+      "head": "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier:",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE"
+    },
+    {
+      "id": "live-mitnc-readme",
+      "title": "GitHub 原文 · MITNC 协议说明",
+      "len": 600,
+      "head": "MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style t",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md"
+    },
+    {
+      "id": "live-gitignore-node",
+      "title": "GitHub 模板 · Node.gitignore 忽略规则",
+      "len": 282,
+      "head": "从 GitHub 实时下载的 github/gitignore/Node.gitignore，共 69 条忽略规则；高频",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore"
+    },
+    {
+      "id": "live-gitignore-python",
+      "title": "GitHub 模板 · Python.gitignore 忽略规则",
+      "len": 225,
+      "head": "从 GitHub 实时下载的 github/gitignore/Python.gitignore，共 99 条忽略规则；",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore"
+    },
+    {
+      "id": "live-github-docs-readme",
+      "title": "GitHub 原文 · GitHub Docs 开源文档说明",
+      "len": 600,
+      "head": "GitHub Docs Welcome to GitHub Docs! GitHub’s documentation i",
+      "url": "https://raw.githubusercontent.com/github/docs/main/README.md"
+    }
+  ],
+  "evolve": {
+    "ok": true,
+    "created": 20,
+    "generation": 5,
+    "evolutions": 20,
+    "total": 33,
+    "sample": [
+      {
+        "id": "evo-16oj2xu",
+        "title": "演化 G1 · GitHub 原文 · Git… × 回归测试与真实浏览器验收 #j2xu",
+        "gen": 1,
+        "mode": "cross",
+        "parents": [
+          "live-github-docs-readme",
+          "testing-regression"
+        ]
+      },
+      {
+        "id": "evo-1mv5esf",
+        "title": "演化 G1 · GitHub 模板 · Pyt… × 可访问性与键盘可达性检查 #5esf",
+        "gen": 1,
+        "mode": "cross",
+        "parents": [
+          "live-gitignore-python",
+          "accessibility-basics"
+        ]
+      },
+      {
+        "id": "evo-1c2vi0c",
+        "title": "演化 G1 · 小步提交与可回滚版本卫生（变异） #vi0c",
+        "gen": 1,
+        "mode": "mutate",
+        "parents": [
+          "git-commit-hygiene",
+          "live-gitignore-python"
+        ]
+      }
+    ]
+  },
+  "tick": {
+    "aEv": 20,
+    "aEvo": 20,
+    "afterEv": 21,
+    "afterEvo": 21,
+    "total": 34,
+    "notes": 34,
+    "r": {
+      "ok": true,
+      "created": 1,
+      "generation": 5,
+      "evolutions": 21,
+      "total": 34,
+      "sample": [
+        {
+          "id": "evo-914aco",
+          "title": "演化 G5 · 演化 G1 · GitHub … × 演化 G4 · 演化 G1 ·… #4aco",
+          "gen": 5,
+          "mode": "cross",
+          "parents": [
+            "evo-1mv5esf",
+            "evo-17ykdol"
+          ]
+        }
+      ]
+    },
+    "hooked": true
+  },
+  "security": {
+    "safeScript": "",
+    "safeInjection": "",
+    "safeJs": "",
+    "normBadTitle": null,
+    "normSteps": [
+      "valid step"
+    ],
+    "rawBlockedUrl": null,
+    "rawScript": null,
+    "rawInjection": null,
+    "allowedRaw": true,
+    "deniedRaw": false
+  },
+  "ui": {
+    "exists": true,
+    "visible": true,
+    "stat": "已加载技能 34 条（GitHub 技能卡 8 · GitHub 原文/模板 5 · 自演化 21 · 内置种子 0） · 演化代数 5 · 已写入本机知识笔记 34 条 · 最近同步：2026/12/22 08:02:25",
+    "items": 34,
+    "log": "[08:02:25] GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13\n[08:02:25] 自演化 +20 个（第 0 → 5 代，池 33，入库更新 20）\n[08:02:25] 自演化 +1 个（第 5 → 5 代，池 34，入库更新 1）"
+  },
+  "persistence": {
+    "status": {
+      "ok": true,
+      "total": 34,
+      "github": 8,
+      "live": 5,
+      "evolved": 21,
+      "builtin": 0,
+      "generation": 5,
+      "evolutions": 21,
+      "lastSync": 1797897745557,
+      "lastSyncOk": true,
+      "lastError": "",
+      "catalog": "ELBRUS-1 GitHub Skill Pack",
+      "notesInApp": 34,
+      "syncing": false,
+      "log": [
+        {
+          "t": 1797897745558,
+          "m": "GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13",
+          "l": "ok"
+        },
+        {
+          "t": 1797897745647,
+          "m": "自演化 +20 个（第 0 → 5 代，池 33，入库更新 20）",
+          "l": "ok"
+        }
+      ]
+    },
+    "hasGithub": true,
+    "hasEvolved": true,
+    "raw": true
+  },
+  "offline": {
+    "ok": false,
+    "catalog": false,
+    "skills": 0,
+    "live": 0,
+    "rejected": 0,
+    "errors": [
+      "catalog:http_0_Failed to fetch"
+    ],
+    "fallback": true,
+    "notes": 0
+  },
+  "auto": {
+    "st": {
+      "ok": true,
+      "total": 17,
+      "github": 8,
+      "live": 5,
+      "evolved": 4,
+      "builtin": 0,
+      "generation": 1,
+      "evolutions": 4,
+      "lastSync": 1797897764683,
+      "lastSyncOk": true,
+      "lastError": "",
+      "catalog": "ELBRUS-1 GitHub Skill Pack",
+      "notesInApp": 17,
+      "syncing": false,
+      "log": [
+        {
+          "t": 1797897764686,
+          "m": "GitHub 自主同步：技能卡 8 · 原文/模板 5 · 拒绝 0 · 入库笔记 13",
+          "l": "ok"
+        },
+        {
+          "t": 1797897764721,
+          "m": "自演化 +4 个（第 0 → 1 代，池 17，入库更新 4）",
+          "l": "ok"
+        }
+      ]
+    },
+    "hasNote": true
+  },
+  "finishedAt": "2026-12-22T00:02:45.144Z"
+}

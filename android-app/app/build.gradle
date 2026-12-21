@@ -1,0 +1,51 @@
+apply plugin: 'com.android.application'
+
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file('keystore.properties')
+if (keyPropsFile.exists()) { keyPropsFile.withInputStream { keyProps.load(it) } }
+
+android {
+    namespace 'su.kombain.app'
+    compileSdk 33
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId 'su.kombain.app'
+        minSdk 21
+        targetSdk 33
+        versionCode 2824
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            storeFile rootProject.file(keyProps['storeFile'] ?: 'keystore/su-kombain-release.jks')
+            storePassword keyProps['storePassword'] ?: System.getenv('ELBRUS_STORE_PASSWORD') ?: ''
+            keyAlias keyProps['keyAlias'] ?: 'elbrus'
+            keyPassword keyProps['keyPassword'] ?: System.getenv('ELBRUS_KEY_PASSWORD') ?: ''
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    aaptOptions {
+        noCompress 'gguf'
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+            excludes += ['lib/x86/**', 'lib/x86_64/**', 'lib/armeabi/**', 'lib/armeabi-v7a/**', 'lib/mips/**', 'lib/mips64/**']
+        }
+    }
+}
+
+dependencies {
+    implementation('com.alphacephei:vosk-android:0.3.47') { transitive = false }
+    implementation files('libs/jna-5.13.0.aar')
+}

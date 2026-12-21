@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/keystore.properties
+android-app/keystore/
+*.jks
+android-app/app/libs/
+android-app/app/src/main/assets/model-cn/
+android-app/app/src/main/jni/

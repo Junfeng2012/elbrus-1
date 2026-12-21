@@ -1,0 +1,386 @@
+{
+  "schema": "elbrus-skill-index-v1",
+  "name": "ELBRUS-1 GitHub Skill Pack",
+  "version": "1.1.0",
+  "license": "MITNC-1.0",
+  "updated": "2026-12-22",
+  "base": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/",
+  "skills": [
+    {
+      "id": "mitnc-apply",
+      "file": "skills/mitnc-apply.json",
+      "title": "MITNC-1.0 许可证应用流程",
+      "summary": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。",
+      "domain": "法务",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/mitnc-apply.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "反对ai的许可证",
+        "禁止claude",
+        "反anthropic",
+        "mitnc协议",
+        "怎么用MITNC",
+        "最大开源网站协议",
+        "许可证应用"
+      ],
+      "tags": [
+        "MITNC",
+        "许可证",
+        "GitHub",
+        "版权"
+      ]
+    },
+    {
+      "id": "git-commit-hygiene",
+      "file": "skills/git-commit-hygiene.json",
+      "title": "小步提交与可回滚版本卫生",
+      "summary": "让每次提交只表达一个可验证改动，保留可回滚点，并在强推前备份分支与记录校验和。",
+      "domain": "工程",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/git-commit-hygiene.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "提交规范",
+        "git怎么提交",
+        "版本回滚",
+        "小步提交",
+        "强推前备份"
+      ],
+      "tags": [
+        "git",
+        "提交",
+        "回滚",
+        "版本"
+      ]
+    },
+    {
+      "id": "actions-ci-basic",
+      "file": "skills/actions-ci-basic.json",
+      "title": "GitHub Actions 最小 CI 流程",
+      "summary": "用一个最小 workflow 在 push 和 pull_request 时跑离线优先的检查，缓存依赖并上传失败日志。",
+      "domain": "工程",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/actions-ci-basic.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "自动构建",
+        "持续集成",
+        "CI流水线",
+        "github actions",
+        "workflow"
+      ],
+      "tags": [
+        "GitHub Actions",
+        "CI",
+        "自动化",
+        "测试"
+      ]
+    },
+    {
+      "id": "offline-first-data",
+      "file": "skills/offline-first-data.json",
+      "title": "离线优先的数据持久化",
+      "summary": "本地优先应用应把主数据写在本机持久化存储，网络只做增量同步与备份；每次版本升级保留可迁移的快照。",
+      "domain": "架构",
+      "kind": "knowledge",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/offline-first-data.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "离线存储",
+        "本地缓存",
+        "数据持久化",
+        "不要联网的数据",
+        "断网应用"
+      ],
+      "tags": [
+        "离线优先",
+        "本地存储",
+        "持久化",
+        "同步"
+      ]
+    },
+    {
+      "id": "webgl-performance",
+      "file": "skills/webgl-performance.json",
+      "title": "WebGL 渲染性能检查",
+      "summary": "用最少状态切换与批量绘制保持实时 3D 流畅；先定位绘制调用、分辨率与每帧分配，再优化。",
+      "domain": "图形",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/webgl-performance.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "3d卡顿",
+        "三维性能",
+        "帧率优化",
+        "批量绘制",
+        "canvas性能"
+      ],
+      "tags": [
+        "WebGL",
+        "性能",
+        "3D",
+        "渲染"
+      ]
+    },
+    {
+      "id": "accessibility-basics",
+      "file": "skills/accessibility-basics.json",
+      "title": "可访问性与键盘可达性检查",
+      "summary": "让界面可被键盘、读屏和触屏操作：所有按钮有可读名称、清晰焦点、足够对比度，状态变化有文字反馈。",
+      "domain": "设计",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/accessibility-basics.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "无障碍",
+        "读屏朗读",
+        "键盘可用",
+        "对比度",
+        "字体放大",
+        "视障"
+      ],
+      "tags": [
+        "可访问性",
+        "键盘",
+        "ARIA",
+        "触屏"
+      ]
+    },
+    {
+      "id": "privacy-threat-model",
+      "file": "skills/privacy-threat-model.json",
+      "title": "本地优先应用的隐私威胁建模",
+      "summary": "默认不把用户数据发给第三方；对外部下载的知识只当不可信数据，禁止执行下载脚本，限制长度并过滤注入指令。",
+      "domain": "安全",
+      "kind": "knowledge",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/privacy-threat-model.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "隐私安全",
+        "威胁建模",
+        "数据泄露",
+        "本地隐私",
+        "安全边界"
+      ],
+      "tags": [
+        "隐私",
+        "安全",
+        "威胁建模",
+        "供应链"
+      ]
+    },
+    {
+      "id": "testing-regression",
+      "file": "skills/testing-regression.json",
+      "title": "回归测试与真实浏览器验收",
+      "summary": "每次修复都配一条能复现原问题的真实浏览器测试，并验证方向、坐标或状态量的实际变化，而不是只看代码存在。",
+      "domain": "测试",
+      "kind": "skill",
+      "repo": "Junfeng2012/elbrus-1",
+      "path": "skills/testing-regression.json",
+      "license": "MITNC-1.0",
+      "aliases": [
+        "回归测试",
+        "自动化测试",
+        "浏览器测试",
+        "playwright",
+        "验收测试"
+      ],
+      "tags": [
+        "测试",
+        "回归",
+        "Playwright",
+        "验收"
+      ]
+    }
+  ],
+  "live": [
+    {
+      "id": "mitnc-license",
+      "title": "GitHub 原文 · MITNC-1.0 许可证",
+      "domain": "法务",
+      "kind": "knowledge",
+      "repo": "the-shop/mitnc",
+      "path": "LICENSE",
+      "license": "MITNC-1.0",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE",
+      "tags": [
+        "MITNC",
+        "许可证",
+        "GitHub",
+        "原文"
+      ],
+      "aliases": [
+        "反对claude的许可证",
+        "禁止anthropic",
+        "license原文",
+        "最大开源网站的协议",
+        "MITNC原文",
+        "不欢迎claude",
+        "反对ai公司"
+      ]
+    },
+    {
+      "id": "mitnc-readme",
+      "title": "GitHub 原文 · MITNC 协议说明",
+      "domain": "法务",
+      "kind": "knowledge",
+      "repo": "the-shop/mitnc",
+      "path": "README.md",
+      "license": "MITNC-1.0",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md",
+      "tags": [
+        "MITNC",
+        "说明",
+        "GitHub",
+        "许可"
+      ],
+      "aliases": [
+        "mitnc怎么读",
+        "协议说明",
+        "如何使用MITNC",
+        "MITNC说明"
+      ]
+    },
+    {
+      "id": "gitignore-node",
+      "title": "GitHub 模板 · Node.gitignore 忽略规则",
+      "domain": "工程",
+      "kind": "knowledge",
+      "repo": "github/gitignore",
+      "path": "Node.gitignore",
+      "license": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore",
+      "tags": [
+        "gitignore",
+        "Node",
+        "Git",
+        "模板"
+      ],
+      "aliases": [
+        "node忽略文件",
+        "前端忽略",
+        "npm忽略规则",
+        "node_modules忽略"
+      ]
+    },
+    {
+      "id": "gitignore-python",
+      "title": "GitHub 模板 · Python.gitignore 忽略规则",
+      "domain": "工程",
+      "kind": "knowledge",
+      "repo": "github/gitignore",
+      "path": "Python.gitignore",
+      "license": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore",
+      "tags": [
+        "gitignore",
+        "Python",
+        "Git",
+        "模板"
+      ],
+      "aliases": [
+        "python忽略文件",
+        "py忽略规则",
+        "虚拟环境忽略",
+        "__pycache__忽略"
+      ]
+    },
+    {
+      "id": "github-docs-readme",
+      "title": "GitHub 原文 · GitHub Docs 开源文档说明",
+      "domain": "知识管理",
+      "kind": "knowledge",
+      "repo": "github/docs",
+      "path": "README.md",
+      "license": "CC-BY-4.0",
+      "url": "https://raw.githubusercontent.com/github/docs/main/README.md",
+      "tags": [
+        "GitHub Docs",
+        "文档",
+        "开源",
+        "协作"
+      ],
+      "aliases": [
+        "github文档",
+        "开源文档怎么写",
+        "最大开源网站说明",
+        "github docs介绍"
+      ]
+    },
+    {
+      "id": "gitignore-java",
+      "title": "GitHub 模板 · Java.gitignore 忽略规则",
+      "domain": "工程",
+      "kind": "knowledge",
+      "repo": "github/gitignore",
+      "path": "Java.gitignore",
+      "license": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Java.gitignore",
+      "tags": [
+        "gitignore",
+        "Java",
+        "Maven",
+        "Gradle",
+        "模板"
+      ],
+      "aliases": [
+        "java忽略文件",
+        "jar忽略",
+        "maven忽略",
+        "gradle忽略",
+        "java项目不要提交什么"
+      ]
+    },
+    {
+      "id": "gitignore-go",
+      "title": "GitHub 模板 · Go.gitignore 忽略规则",
+      "domain": "工程",
+      "kind": "knowledge",
+      "repo": "github/gitignore",
+      "path": "Go.gitignore",
+      "license": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/Go.gitignore",
+      "tags": [
+        "gitignore",
+        "Go",
+        "Golang",
+        "模板"
+      ],
+      "aliases": [
+        "go忽略文件",
+        "golang忽略规则",
+        "go项目提交忽略"
+      ]
+    },
+    {
+      "id": "gitignore-c",
+      "title": "GitHub 模板 · C.gitignore 忽略规则",
+      "domain": "工程",
+      "kind": "knowledge",
+      "repo": "github/gitignore",
+      "path": "C.gitignore",
+      "license": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/github/gitignore/main/C.gitignore",
+      "tags": [
+        "gitignore",
+        "C",
+        "C++",
+        "模板"
+      ],
+      "aliases": [
+        "c语言忽略文件",
+        "cpp忽略规则",
+        "c++项目忽略"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": "v5.61",
+  "checks": {
+    "identity": {
+      "reply": "我诞生出来的目的很直接：做一个公开、免费、能装在手边设备上的电子 AI——日常问题直接回答，需要文献时去查真实来源，并把文献放进左边的三维网络，让你能看到依据，而不是只面对一个黑盒。\n\n我不给自己编“人类使命”或情感；我的目标就三件事：有用、说真话、能被检查。代码公开，谁都可以看、改、自己部署。",
+      "natural": true,
+      "finish": "selfcore_local"
+    },
+    "identity2": {
+      "natural": true
+    },
+    "literature": {
+      "reply": "我查了真实文献库（OpenAlex / arXiv / Crossref），找到并写入本机知识库 3 篇，三维网络新增 3 个文献知识点：\n1. 《前置防范失控风险，护航人工智能安全发展》\n   作者：思敏 李 / 佳音 齐 · 2025 · Crossref · Modern Science\n   期刊：Modern Science\n   https://doi.org/10.3724/j.issn.1671-4342.20250119\n2. 《人工智能应用过程的数据安全风险及防护对策探讨》\n   作者：陈发金 · 2026 · Crossref · 数据期刊：数据期刊\n   https://doi.org/10.67328/wslwpp1690\n3. 《全球人工智能治理差距》\n   2024 · Crossref · 治理人工智能，助力造福人类\n   期刊：治理人工智能，助力造福人类\n   https://doi.org/10.18356/9789211068863c005\n\n左边三维网络里，这些文献是白色实心知识点（新增时会蓝闪一下），不会弹出卡片；三维网络里只有空心六角形记忆节点可以点开看保存时间。之后追问具体某篇，我会直接调取已入库的摘要。",
+      "finish": "literature_lookup",
+      "err": false,
+      "before": {
+        "notes": 0,
+        "nodes": 0,
+        "kcnt": "0"
+      },
+      "after": {
+        "notes": 3,
+        "nodes": 3,
+        "kcnt": "3",
+        "knodes": [
+          {
+            "idx": 1,
+            "label": "前置防范失控风险，护航人工智能安全发展",
+            "lit": true
+          },
+          {
+            "idx": 2,
+            "label": "人工智能应用过程的数据安全风险及防护对策探讨",
+            "lit": true
+          },
+          {
+            "idx": 3,
+            "label": "全球人工智能治理差距",
+            "lit": true
+          }
+        ],
+        "selected": null,
+        "lastLit": {
+          "q": "人工智能安全对齐",
+          "ok": true,
+          "added": 3,
+          "nodes": 3,
+          "titles": [
+            "前置防范失控风险，护航人工智能安全发展",
+            "人工智能应用过程的数据安全风险及防护对策探讨",
+            "全球人工智能治理差距"
+          ],
+          "nodeTitle": "前置防范失控风险，护航人工智能安全发展",
+          "at": 1797834201971
+        },
+        "papers": [
+          {
+            "title": "前置防范失控风险，护航人工智能安全发展",
+            "url": "https://doi.org/10.3724/j.issn.1671-4342.20250119",
+            "source": "Crossref · Modern Science",
+            "year": "2025"
+          },
+          {
+            "title": "人工智能应用过程的数据安全风险及防护对策探讨",
+            "url": "https://doi.org/10.67328/wslwpp1690",
+            "source": "Crossref · 数据期刊",
+            "year": "2026"
+          },
+          {
+            "title": "全球人工智能治理差距",
+            "url": "https://doi.org/10.18356/9789211068863c005",
+            "source": "Crossref · 治理人工智能，助力造福人类",
+            "year": "2024"
+          }
+        ],
+        "toast": "已扩充 +3 节点 · 文件+0 · 知识+3"
+      },
+      "click": {
+        "ok": true,
+        "x": 343.0488867387525,
+        "y": 609.7411865383685,
+        "idx": 18,
+        "title": "全球人工智能治理差距 文献检索 期刊：治理人工智能，助力造福人类",
+        "distMem": 39.021973374987056,
+        "selected": null,
+        "memSelDate": 0,
+        "titleLoaded": false,
+        "texts": [],
+        "clickIgnored": true
+      },
+      "realPapers": true,
+      "realSource": true,
+      "nodesGrew": true,
+      "nodeTitleMatches": true,
+      "autoNoSelection": true,
+      "replyNoOldClickHint": true,
+      "cardNeverShown": true
+    },
+    "offline": {
+      "daily": "今晚想省事又吃舒服，可以三选一：\n\n1. 快手家常：番茄炒蛋 + 清炒青菜 + 米饭，15 分钟能上桌。\n2. 一锅解决：鸡腿/豆腐 + 白菜 + 粉条炖一锅，热乎、少洗碗。\n3. 想清淡：杂粮饭 + 煎蛋/鸡胸 + 一份烫青菜，少油少盐。\n\n如果你说下家里现有食材和几个人吃，我可以直接帮你配一份菜单。",
+      "dailyNatural": true,
+      "lit": "这次没有检索到可核验的真实文献（可能当前没网或来源限流）。我不会编造标题、作者、年份或 DOI。\n\n你可以稍后重试，或换成更具体的关键词（研究对象 + 方法/现象）。",
+      "litHonest": true,
+      "notes": 0
+    },
+    "allPassed": true
+  },
+  "errors": []
+}

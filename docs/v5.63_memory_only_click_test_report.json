@@ -1,0 +1,136 @@
+{
+  "version": "v5.61",
+  "checks": {
+    "base": {
+      "stored": 2,
+      "ts": [
+        1797834132449,
+        1797834136588
+      ],
+      "dates": [
+        "2026-12-21 14:22",
+        "2026-12-21 14:22"
+      ],
+      "markers": 2,
+      "nodes": 62,
+      "hint": "单指拖动 360° 旋转 · 双指捏合或滚轮缩放 · 点击记忆六角形看时间 · 双击复位",
+      "aria": "代码意识三维空间：实心球是联网下载的知识点，空心圆是AI自演化的新程序文件，空心六角形套圆点是记忆，每条问答记忆一个、每次聊天新增一个且数量不设上限、按网络随机位置摆放；单指拖动可 360° 无死角旋转视角，双指捏合或滚轮可放大看每个节点、缩小成一团；只有记忆六角形可以点击，点中后只显示这条记忆的保存时间（年-月-日 时:分），其他节点点击不弹出任何内容",
+      "typeCounts": {
+        "knowledge": 32,
+        "file": 29
+      }
+    },
+    "memory0": {
+      "mp": {
+        "x": 347.922079665444,
+        "y": 89.34295374091694,
+        "r": 5.079118079719889,
+        "idx": 0,
+        "t": 1797834132449
+      },
+      "selected": {
+        "kind": "memory",
+        "pickIdx": 0,
+        "idx": 0,
+        "date": 1797834132449
+      },
+      "memSelDate": 1797834132449,
+      "texts": [
+        "2026-12-21 14:22"
+      ],
+      "onlyDate": {
+        "dates": [
+          "2026-12-21 14:22"
+        ],
+        "other": [],
+        "ok": true
+      },
+      "dateMatches": true
+    },
+    "memory1": {
+      "mp": {
+        "x": 387.87846720887734,
+        "y": 92.88481869802669,
+        "r": 5.271851424258611,
+        "idx": 1,
+        "t": 1797834136588
+      },
+      "selected": {
+        "kind": "memory",
+        "pickIdx": 1,
+        "idx": 1,
+        "date": 1797834136588
+      },
+      "memSelDate": 1797834136588,
+      "texts": [
+        "2026-12-21 14:22"
+      ],
+      "onlyDate": {
+        "dates": [
+          "2026-12-21 14:22"
+        ],
+        "other": [],
+        "ok": true
+      },
+      "dateMatches": true,
+      "distinctFromM0": true
+    },
+    "fileClick": {
+      "target": {
+        "i": 23,
+        "x": 308.3971207151034,
+        "y": 101.95931211775901,
+        "type": "file",
+        "label": "code-23",
+        "distMem": 41.489696054791985
+      },
+      "selected": null,
+      "texts": [],
+      "noPopup": {
+        "selectedNull": true,
+        "noDate": true,
+        "noOther": true,
+        "memSelZero": true
+      }
+    },
+    "knowledgeClick": {
+      "target": {
+        "i": 1,
+        "x": 363.14964461299377,
+        "y": 105.07317753257075,
+        "type": "knowledge",
+        "label": "knowledge-1",
+        "distMem": 79.2645535784163
+      },
+      "selected": null,
+      "texts": [],
+      "noPopup": {
+        "selectedNull": true,
+        "noDate": true,
+        "noOther": true,
+        "memSelZero": true
+      }
+    },
+    "memoryAfterKnowledge": {
+      "selected": {
+        "kind": "memory",
+        "pickIdx": 0,
+        "idx": 0,
+        "date": 1797834132449
+      },
+      "texts": [
+        "2026-12-21 14:22"
+      ],
+      "dateMatches": true,
+      "onlyDate": {
+        "dates": [
+          "2026-12-21 14:22"
+        ],
+        "other": [],
+        "ok": true
+      }
+    }
+  },
+  "errors": [],
+  "ok": true
+}

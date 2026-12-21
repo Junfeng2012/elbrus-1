@@ -1,0 +1,235 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "ui_4_arrow_buttons_no_obsolete_rotate_toggle_reset_present",
+      "ok": true,
+      "detail": {
+        "pan": 4,
+        "rot": false,
+        "rst": true,
+        "hint": "单指拖动=360° 无死角旋转（左右环绕/上下俯仰） · 双指捏合=缩放大小 · ↑↓←→=上下左右平移 · 双击或 ⌂ 复位"
+      }
+    },
+    {
+      "name": "hint_defines_single_finger_360_pinch_zoom_arrows_pan",
+      "ok": true,
+      "detail": "单指拖动=360° 无死角旋转（左右环绕/上下俯仰） · 双指捏合=缩放大小 · ↑↓←→=上下左右平移 · 双击或 ⌂ 复位"
+    },
+    {
+      "name": "single_finger_horizontal_rotates_yaw_without_pan_zoom",
+      "ok": true,
+      "detail": {
+        "dYaw": 0.8999999999999999,
+        "dp": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "name": "single_finger_vertical_rotates_pitch_without_pan_zoom",
+      "ok": true,
+      "detail": {
+        "dPitch": 0.6499999999999998,
+        "dYaw": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "name": "single_finger_yaw_traverses_full_720_deg_no_dead_zone",
+      "ok": true,
+      "detail": {
+        "accumulatedYaw": 18.000000000000004,
+        "maxStep": 2.250000000000001
+      }
+    },
+    {
+      "name": "single_finger_pitch_traverses_full_720_deg_no_dead_zone",
+      "ok": true,
+      "detail": {
+        "accumulatedPitch": 15.600000000000016,
+        "maxStep": 0.19500000000000028
+      }
+    },
+    {
+      "name": "single_finger_rotation_steps_stay_smooth_small",
+      "ok": true,
+      "detail": {
+        "maxStep": 0.19500000000000028,
+        "accumulatedPitch": 15.600000000000016
+      }
+    },
+    {
+      "name": "two_finger_spread_zooms_in_only",
+      "ok": true,
+      "detail": {
+        "before": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        },
+        "after": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1.8076923076923084,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        }
+      }
+    },
+    {
+      "name": "two_finger_pinch_zooms_out_only",
+      "ok": true,
+      "detail": {
+        "before": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        },
+        "after": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 0.5531914893617021,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        }
+      }
+    },
+    {
+      "name": "two_finger_twist_does_not_rotate_or_zoom",
+      "ok": true,
+      "detail": {
+        "before": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        },
+        "after": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 0.9999999999999998,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        }
+      }
+    },
+    {
+      "name": "four_arrows_pan_literal_left_right_up_down_only",
+      "ok": true,
+      "detail": [
+        {
+          "dir": "left",
+          "dx": -24,
+          "dy": 0,
+          "ok": true
+        },
+        {
+          "dir": "right",
+          "dx": 24,
+          "dy": 0,
+          "ok": true
+        },
+        {
+          "dir": "up",
+          "dx": 0,
+          "dy": -24,
+          "ok": true
+        },
+        {
+          "dir": "down",
+          "dx": 0,
+          "dy": 24,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "reset_button_restores_yaw_pitch_zoom_pan",
+      "ok": true,
+      "detail": {
+        "yaw": -0.38,
+        "pitch": 0.15,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "pts": 121
+      }
+    },
+    {
+      "name": "single_touch_pointer_events_rotate_360",
+      "ok": true,
+      "detail": {
+        "before": {
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        },
+        "after": {
+          "yaw": 0.5199999999999999,
+          "pitch": 0.41000000000000014,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "pts": 121
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-22T01:23:51.820Z",
+  "ui": {
+    "pan": 4,
+    "rot": false,
+    "rst": true,
+    "hint": "单指拖动=360° 无死角旋转（左右环绕/上下俯仰） · 双指捏合=缩放大小 · ↑↓←→=上下左右平移 · 双击或 ⌂ 复位"
+  },
+  "arrows": [
+    {
+      "dir": "left",
+      "dx": -24,
+      "dy": 0,
+      "ok": true
+    },
+    {
+      "dir": "right",
+      "dx": 24,
+      "dy": 0,
+      "ok": true
+    },
+    {
+      "dir": "up",
+      "dx": 0,
+      "dy": -24,
+      "ok": true
+    },
+    {
+      "dir": "down",
+      "dx": 0,
+      "dy": 24,
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-22T01:24:48.618Z"
+}

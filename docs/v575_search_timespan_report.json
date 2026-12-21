@@ -1,0 +1,442 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "v575_sync_8cards_8live_16notes",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "catalog": true,
+        "skills": 8,
+        "live": 8,
+        "rejected": 0,
+        "errors": [],
+        "fallback": false,
+        "notes": 16
+      }
+    },
+    {
+      "name": "ai_foundation_has_both_entries_no_topbar_change",
+      "ok": true,
+      "detail": {
+        "gh": true,
+        "ts": true,
+        "topNew": false
+      }
+    },
+    {
+      "name": "search_box_exists_visible",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "btn": true,
+        "visible": true,
+        "placeholder": "输入模糊名称 / 仓库地址 / 技能关键词：如 MITNC 协议、Node 忽略规则、lodash"
+      }
+    },
+    {
+      "name": "vague_query_mitnc_finds_and_downloads",
+      "ok": true,
+      "detail": "已找到并下载：MITNC-1.0 许可证应用流程 [本地目录重下载 · Junfeng2012/elbrus-1 / skills/mitnc-apply.json · 1214 字节 · 已写入本机知识库]把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO"
+    },
+    {
+      "name": "vague_query_mitnc_in_items_and_notes",
+      "ok": true,
+      "detail": [
+        "GitHub技能 · GitHub 模板 · Java.gitignore 忽略规则",
+        "GitHub技能 · GitHub 模板 · Go.gitignore 忽略规则",
+        "GitHub技能 · GitHub 模板 · C.gitignore 忽略规则",
+        "再生能源"
+      ]
+    },
+    {
+      "name": "vague_query_mitnc_kb_search_hit",
+      "ok": true,
+      "detail": [
+        "GitHub技能 · MITNC-1.0 许可证应用流程",
+        "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证"
+      ]
+    },
+    {
+      "name": "vague_query_python_gitignore",
+      "ok": true,
+      "detail": "已找到并下载：GitHub 模板 · Python.gitignore 忽略规则 [本地目录重下载 · github/gitignore / Python.gitignore · 4728 字节 · 已写入本机知识库]从 GitHub 实时下载的 github/gitignore/Python.gitignore，共 "
+    },
+    {
+      "name": "vague_query_java_gitignore",
+      "ok": true,
+      "detail": "已找到并下载：GitHub 模板 · Java.gitignore 忽略规则 [本地目录重下载 · github/gitignore / Java.gitignore · 290 字节 · 已写入本机知识库]从 GitHub 实时下载的 github/gitignore/Java.gitignore，共 13 条忽略规"
+    },
+    {
+      "name": "vague_query_accessibility_skill",
+      "ok": true,
+      "detail": "已找到并下载：可访问性与键盘可达性检查 [本地目录重下载 · Junfeng2012/elbrus-1 / skills/accessibility-basics.json · 1057 字节 · 已写入本机知识库]让界面可被键盘、读屏和触屏操作：所有按钮有可读名称、清晰焦点、足够对比度，状态变化有文字反馈。…"
+    },
+    {
+      "name": "repo_address_direct_download",
+      "ok": true,
+      "detail": {
+        "text": "已找到并下载：搜索下载 · the-shop/mitnc · README.md [仓库地址直下 · the-shop/mitnc / README.md · 4660 字节 · 已写入本机知识库]MIT + NO CLAUDE License (`MITNC-1.0`) Permissive MIT-style te",
+        "items": [
+          {
+            "id": "live-mitnc-license",
+            "title": "GitHub 原文 · MITNC-1.0 许可证",
+            "origin": "github-live",
+            "repo": "the-shop/mitnc",
+            "path": "LICENSE"
+          },
+          {
+            "id": "live-mitnc-readme",
+            "title": "GitHub 原文 · MITNC 协议说明",
+            "origin": "github-live",
+            "repo": "the-shop/mitnc",
+            "path": "README.md"
+          },
+          {
+            "id": "search-frv0t8",
+            "title": "搜索下载 · the-shop/mitnc · README.md",
+            "origin": "github-search",
+            "repo": "the-shop/mitnc",
+            "path": "README.md"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw_url_direct_download",
+      "ok": true,
+      "detail": "已找到并下载：搜索下载 · the-shop/mitnc · LICENSE [raw 地址直下 · the-shop/mitnc / LICENSE · 5168 字节 · 已写入本机知识库]MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier: LicenseRef-MITNC-1.0 C"
+    },
+    {
+      "name": "non_github_url_blocked",
+      "ok": true,
+      "detail": "未找到 / 下载失败：unsupported_url_host_only_github （已尝试本机目录与 GitHub 仓库模糊搜索）"
+    },
+    {
+      "name": "search_items_persisted_in_pool",
+      "ok": true,
+      "detail": {
+        "total": 18,
+        "searchItems": 2,
+        "searches": 8,
+        "lastSearch": "MITNC-1.0 许可证应用流程",
+        "notes": 18
+      }
+    },
+    {
+      "name": "timespan_default_1h_3x_base_3h",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "progress": 0,
+        "duration": 3600,
+        "baseSpanSeconds": 10800,
+        "speedup": 3,
+        "eventIndex": 0,
+        "event": {
+          "p": 0,
+          "y": -10000,
+          "label": "旧石器时代",
+          "sub": "打制石器 · 狩猎采集 · 火与洞穴（约公元前 10,000 年）",
+          "tag": "PALEOLITHIC"
+        },
+        "year": -10000,
+        "yearText": "公元前 10,000 年",
+        "baseTimecode": "00:00:00"
+      }
+    },
+    {
+      "name": "timespan_stone_age_start_10000bce",
+      "ok": true,
+      "detail": {
+        "label": "旧石器时代",
+        "year": "公元前 10,000 年",
+        "base": "00:00:00"
+      }
+    },
+    {
+      "name": "timespan_present_2026",
+      "ok": true,
+      "detail": {
+        "label": "现在",
+        "year": "公元 2,026 年",
+        "base": "00:54:00"
+      }
+    },
+    {
+      "name": "timespan_red_giant_5b_years",
+      "ok": true,
+      "detail": {
+        "label": "约 50 亿年后 · 红巨星",
+        "year": "公元 +5 十亿年",
+        "base": "02:09:36"
+      }
+    },
+    {
+      "name": "timespan_white_dwarf_end_3h_base",
+      "ok": true,
+      "detail": {
+        "label": "太阳终局 · 白矮星",
+        "year": "公元 +5 十亿年",
+        "base": "03:00:00"
+      }
+    },
+    {
+      "name": "timespan_ui_text_has_3x_and_science_note",
+      "ok": true,
+      "detail": "ЭЛЬБРУС-1 · 时间跨度测试 // TIMESPAN旧石器时代 → 太阳终局（约 50 亿年后） · 基准 03:00:00 极限跨度 ÷ 3× = 1 小时（3600 秒）3× 加速等价基准 03:00:00 / 03:00:00（×3 加速）01:00:00 / 01:00:00科普校正：太阳不会“爆炸”；约 50 亿年后它膨胀为红巨星，随后抛散"
+    },
+    {
+      "name": "timespan_animation_runs_to_done",
+      "ok": true,
+      "detail": {
+        "done": true,
+        "progress": 1,
+        "elapsed": 1.0403999999999543
+      }
+    },
+    {
+      "name": "no_pageerror",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-22T00:32:32.693Z",
+  "sync": {
+    "ok": true,
+    "catalog": true,
+    "skills": 8,
+    "live": 8,
+    "rejected": 0,
+    "errors": [],
+    "fallback": false,
+    "notes": 16
+  },
+  "search_mitnc": {
+    "text": "已找到并下载：MITNC-1.0 许可证应用流程 [本地目录重下载 · Junfeng2012/elbrus-1 / skills/mitnc-apply.json · 1214 字节 · 已写入本机知识库]把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。…",
+    "last": "MITNC-1.0 许可证应用流程",
+    "items": [
+      {
+        "id": "mitnc-apply",
+        "title": "MITNC-1.0 许可证应用流程",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/mitnc-apply.json"
+      },
+      {
+        "id": "git-commit-hygiene",
+        "title": "小步提交与可回滚版本卫生",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/git-commit-hygiene.json"
+      },
+      {
+        "id": "offline-first-data",
+        "title": "离线优先的数据持久化",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/offline-first-data.json"
+      },
+      {
+        "id": "testing-regression",
+        "title": "回归测试与真实浏览器验收",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/testing-regression.json"
+      },
+      {
+        "id": "actions-ci-basic",
+        "title": "GitHub Actions 最小 CI 流程",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/actions-ci-basic.json"
+      },
+      {
+        "id": "webgl-performance",
+        "title": "WebGL 渲染性能检查",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/webgl-performance.json"
+      },
+      {
+        "id": "accessibility-basics",
+        "title": "可访问性与键盘可达性检查",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/accessibility-basics.json"
+      },
+      {
+        "id": "privacy-threat-model",
+        "title": "本地优先应用的隐私威胁建模",
+        "origin": "github",
+        "repo": "Junfeng2012/elbrus-1",
+        "path": "skills/privacy-threat-model.json"
+      },
+      {
+        "id": "live-mitnc-license",
+        "title": "GitHub 原文 · MITNC-1.0 许可证",
+        "origin": "github-live",
+        "repo": "the-shop/mitnc",
+        "path": "LICENSE"
+      },
+      {
+        "id": "live-mitnc-readme",
+        "title": "GitHub 原文 · MITNC 协议说明",
+        "origin": "github-live",
+        "repo": "the-shop/mitnc",
+        "path": "README.md"
+      },
+      {
+        "id": "live-gitignore-node",
+        "title": "GitHub 模板 · Node.gitignore 忽略规则",
+        "origin": "github-live",
+        "repo": "github/gitignore",
+        "path": "Node.gitignore"
+      },
+      {
+        "id": "live-gitignore-python",
+        "title": "GitHub 模板 · Python.gitignore 忽略规则",
+        "origin": "github-live",
+        "repo": "github/gitignore",
+        "path": "Python.gitignore"
+      },
+      {
+        "id": "live-github-docs-readme",
+        "title": "GitHub 原文 · GitHub Docs 开源文档说明",
+        "origin": "github-live",
+        "repo": "github/docs",
+        "path": "README.md"
+      },
+      {
+        "id": "live-gitignore-java",
+        "title": "GitHub 模板 · Java.gitignore 忽略规则",
+        "origin": "github-live",
+        "repo": "github/gitignore",
+        "path": "Java.gitignore"
+      },
+      {
+        "id": "live-gitignore-go",
+        "title": "GitHub 模板 · Go.gitignore 忽略规则",
+        "origin": "github-live",
+        "repo": "github/gitignore",
+        "path": "Go.gitignore"
+      },
+      {
+        "id": "live-gitignore-c",
+        "title": "GitHub 模板 · C.gitignore 忽略规则",
+        "origin": "github-live",
+        "repo": "github/gitignore",
+        "path": "C.gitignore"
+      }
+    ],
+    "notes": [
+      "GitHub技能 · MITNC-1.0 许可证应用流程",
+      "GitHub技能 · 小步提交与可回滚版本卫生",
+      "GitHub技能 · 离线优先的数据持久化",
+      "GitHub技能 · 回归测试与真实浏览器验收",
+      "多地推出延迟到校、取消统一早读 家长喜忧交织",
+      "广西推动县域普通高中振兴 让县中孩子家门口上好学",
+      "甘肃高校探思政育人路：贯通学段 盘活场馆阵地",
+      "清华大学（统计系）—光启技术物理人工智能联合研究中心成立",
+      "深化医工融合 中外高校机构夯实多边合作根基",
+      "AI时代 高校艺术人才培养的破题路径",
+      "引才聚智赢未来 2026盐城沿海人才发展大会举行",
+      "可屏蔽安检？多家电商平台销售“藏手机神器”",
+      "GitHub技能 · GitHub Actions 最小 CI 流程",
+      "GitHub技能 · WebGL 渲染性能检查",
+      "GitHub技能 · 可访问性与键盘可达性检查",
+      "GitHub技能 · 本地优先应用的隐私威胁建模",
+      "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+      "GitHub技能 · GitHub 原文 · MITNC 协议说明",
+      "GitHub技能 · GitHub 模板 · Node.gitignore 忽略规则",
+      "GitHub技能 · GitHub 模板 · Python.gitignore 忽略规则",
+      "GitHub技能 · GitHub 原文 · GitHub Docs 开源文档说明",
+      "GitHub技能 · GitHub 模板 · Java.gitignore 忽略规则",
+      "GitHub技能 · GitHub 模板 · Go.gitignore 忽略规则",
+      "GitHub技能 · GitHub 模板 · C.gitignore 忽略规则",
+      "再生能源"
+    ]
+  },
+  "kbHit": [
+    {
+      "t": "GitHub技能 · MITNC-1.0 许可证应用流程",
+      "s": 22.4666,
+      "snippet": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。 步骤：备份现有 LICENSE，避免下载失败时截断文件。；从 the-shop/mitnc 的 LICENSE 原文复制全文，只替换 Copyright (c) 2026 版权行。；在 README 写明 SPDX: LicenseRef-MITNC-1.0 与 source-available 属性；不得移除第三方 Vosk/JNA 等原许可证声明。；提交并推送后检查 GitHub 许可证标签是否显示 Other / custom（预期如此）。 来源：Junfeng2012/elbrus-1/skills/mitnc-apply.json · MITNC-1.0 · 第0代"
+    },
+    {
+      "t": "GitHub技能 · GitHub 原文 · MITNC-1.0 许可证",
+      "s": 16.6593,
+      "snippet": "MIT + NO CLAUDE License (MITNC-1.0) SPDX-License-Identifier: LicenseRef-MITNC-1.0 Copyright (c) 2026 The Shop Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the \"Work\"), to deal in the Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Work, and to permit persons to whom the Work 来源：the-shop/mitnc/LICENSE · MITNC-1.0 · 第0代"
+    }
+  ],
+  "statusAfterSearch": {
+    "total": 18,
+    "searchItems": 2,
+    "searches": 8,
+    "lastSearch": "MITNC-1.0 许可证应用流程",
+    "notes": 18
+  },
+  "tsInit": {
+    "ok": true,
+    "progress": 0,
+    "duration": 3600,
+    "baseSpanSeconds": 10800,
+    "speedup": 3,
+    "eventIndex": 0,
+    "event": {
+      "p": 0,
+      "y": -10000,
+      "label": "旧石器时代",
+      "sub": "打制石器 · 狩猎采集 · 火与洞穴（约公元前 10,000 年）",
+      "tag": "PALEOLITHIC"
+    },
+    "year": -10000,
+    "yearText": "公元前 10,000 年",
+    "baseTimecode": "00:00:00"
+  },
+  "tsSnaps": {
+    "a": {
+      "label": "旧石器时代",
+      "year": "公元前 10,000 年",
+      "base": "00:00:00"
+    },
+    "b": {
+      "label": "现在",
+      "year": "公元 2,026 年",
+      "base": "00:54:00"
+    },
+    "c": {
+      "label": "约 50 亿年后 · 红巨星",
+      "year": "公元 +5 十亿年",
+      "base": "02:09:36"
+    },
+    "d": {
+      "label": "太阳终局 · 白矮星",
+      "year": "公元 +5 十亿年",
+      "base": "03:00:00"
+    }
+  },
+  "tsLive": {
+    "ok": true,
+    "progress": 1,
+    "duration": 1,
+    "baseSpanSeconds": 10800,
+    "speedup": 3,
+    "eventIndex": 13,
+    "event": {
+      "p": 1,
+      "y": 5000000000,
+      "label": "太阳终局 · 白矮星",
+      "sub": "致密核心成为白矮星并逐渐冷却 · 约 50 亿年后",
+      "tag": "WHITE DWARF"
+    },
+    "year": 5000000000,
+    "yearText": "公元 +5 十亿年",
+    "baseTimecode": "03:00:00",
+    "running": false,
+    "done": true,
+    "elapsed": 1.0403999999999543
+  },
+  "finishedAt": "2026-12-22T00:32:54.566Z"
+}

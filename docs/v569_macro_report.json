@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "name": "record_steps",
+      "ok": true,
+      "draftLen": 4,
+      "types": [
+        "click",
+        "click",
+        "click",
+        "swipe"
+      ],
+      "recLen": 4,
+      "like": 2,
+      "slide": 2
+    },
+    {
+      "name": "save_operation",
+      "ok": true,
+      "count": 1,
+      "status": "已保存「测试连点」· 4 步 · 刷新后仍可加载"
+    },
+    {
+      "name": "reload_load_play_once",
+      "ok": true,
+      "like": 2,
+      "slide": 2,
+      "playing": false,
+      "status": "单次播放完成（共 4 步）",
+      "cycles": 1
+    },
+    {
+      "name": "loop_toggle_and_stop",
+      "ok": true,
+      "loopBtn": "循环：开",
+      "loopPlaying": true,
+      "cycles": 1,
+      "like": 6,
+      "status": "循环播放中 · 已执行 1 轮 · 点「停止」结束",
+      "stopped": false
+    },
+    {
+      "name": "no_popup_dialogs",
+      "ok": true,
+      "dialogs": [],
+      "focus": {
+        "tag": "BODY",
+        "id": ""
+      }
+    }
+  ],
+  "errs": [],
+  "dialogs": [],
+  "ok": true
+}

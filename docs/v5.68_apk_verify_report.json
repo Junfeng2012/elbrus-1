@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "apk": "elbrus-1-v1.0.0-android.apk",
+  "bytes": 54371093,
+  "md5": "88624f8152aa371c7919653ea1994165",
+  "versionName": "1.0.0",
+  "versionCode": 2813,
+  "package": "su.kombain.app",
+  "embeddedIndexMd5": "378e3706e604c13e144151e7ec50b53b",
+  "releasedHtmlMd5": "378e3706e604c13e144151e7ec50b53b",
+  "modelFileCount": 14,
+  "libvosk": true,
+  "libjnidispatch": true,
+  "nativeLibs": [
+    "libjnidispatch.so",
+    "libvosk.so"
+  ]
+}

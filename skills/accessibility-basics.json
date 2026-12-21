@@ -1,0 +1,31 @@
+{
+  "id": "accessibility-basics",
+  "title": "可访问性与键盘可达性检查",
+  "domain": "设计",
+  "kind": "skill",
+  "summary": "让界面可被键盘、读屏和触屏操作：所有按钮有可读名称、清晰焦点、足够对比度，状态变化有文字反馈。",
+  "steps": [
+    "每个按钮使用真实 button 或带 role/aria-label，并可用 Tab 到达。",
+    "方向键、Enter、空格的行为与可见标签一致，不反直觉。",
+    "正文与背景对比度尽量达到 WCAG AA，状态不只靠颜色区分。",
+    "为动态区域加 aria-live 或可见状态文字，避免只靠动画传达结果。"
+  ],
+  "tags": [
+    "可访问性",
+    "键盘",
+    "ARIA",
+    "触屏"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/accessibility-basics.json",
+  "aliases": [
+    "无障碍",
+    "读屏朗读",
+    "键盘可用",
+    "对比度",
+    "字体放大",
+    "视障"
+  ]
+}

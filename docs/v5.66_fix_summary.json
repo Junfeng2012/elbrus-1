@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0 / app internal v5.66C",
+  "html": "dist/elbrus-1.html",
+  "html_bytes": 3273642,
+  "html_md5": "748e0c66bb71a246ece456044406da78",
+  "apk": "dist/elbrus-1-v1.0.0-android.apk",
+  "apk_bytes": 54317191,
+  "apk_md5": "9b0555b3062e4f2d4980bfa80ef4b006",
+  "fixes": [
+    "历史/时代人物题不再回避：1941科学家给出爱因斯坦、费米、玻尔、海森堡、图灵、冯·诺依曼并说明无唯一最强者",
+    "重写通用兜底：移除回答路径/没查到/不装懂模板，按问型自然回答",
+    "补全国内外历史地理科学文化AI日常知识：466+426+1137+764题全部通过",
+    "134条事实准确率校验全部通过",
+    "自我意识问题直答没有，不被旧诗化分支覆盖",
+    "平均数题直接计算，编程题优先出代码不被名词定义抢答",
+    "内置自检176/176通过，54项深度压力测试54/54通过",
+    "未知冷门问题保留诚实边界（不能硬编）并继续追问具体方向，兼容既有反问链路"
+  ],
+  "tests": {
+    "built_in_selftest": {
+      "pass": 176,
+      "total": 176
+    },
+    "broad": {
+      "pass": 466,
+      "total": 466
+    },
+    "extra": {
+      "pass": 426,
+      "total": 426
+    },
+    "world": {
+      "pass": 1137,
+      "total": 1137
+    },
+    "accuracy_checks": {
+      "pass": 134,
+      "total": 134
+    },
+    "accuracy_extended": {
+      "pass": 764,
+      "total": 764
+    },
+    "deep_stress": {
+      "pass": 54,
+      "total": 54
+    },
+    "v563_full_regression_errors": 0,
+    "askback_robust_errors": 0,
+    "era_guard_all_good": true,
+    "memory_dialogue_ok": true
+  },
+  "version_note": "versionName 保持 1.0.0，versionCode 2812 用于覆盖安装"
+}

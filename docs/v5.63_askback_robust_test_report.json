@@ -1,0 +1,122 @@
+{
+  "version": "v5.63",
+  "checks": {
+    "legacyQuestionAnswered": {
+      "text": "你说「最享受把卡住的 bug 修好那一下」。这个回答能成立，但还有一个前提没交代。如果没人配合，这件事你还做不做？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 1,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "最享受把卡住的 bug 修好那一下。",
+      "noOld": true,
+      "hasAnswer": true,
+      "endsQuestion": true
+    },
+    "chain2": {
+      "text": "收到，因为修好后会很有成就感。这个回答把问题往前推了一步。接着问：再往深一层：你最怕漏掉哪个前提？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 2,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "因为修好后会很有成就感。",
+      "noOld": true,
+      "hasAnswer": true,
+      "endsQuestion": true
+    },
+    "chain3": {
+      "text": "收到，主要是自己验证通过了，不靠别人。我顺着你的逻辑往下推了一层，接下来要验证的是：这一步里，你最不确定的是哪一环？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 3,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "主要是自己验证通过了，不靠别人。",
+      "noOld": true,
+      "hasAnswer": true,
+      "endsQuestion": true
+    },
+    "switchByQuestion": {
+      "text": "太阳光看起来是白的，其实混着红橙黄绿蓝靛紫各种颜色。光穿过大气时，遇到空气分子会被散射，而波长越短的蓝紫光越容易被散开（这叫瑞利散射），蓝光散到整个天空，所以我们抬头看到满天的蓝。\n\n那为什么不是紫色？因为太阳光里紫光本来就少，而且人眼对蓝光更敏感。到了傍晚，阳光斜穿的大气更厚，蓝光大多被散掉了，剩下的红橙光透过来，所以晚霞偏红。",
+      "finish": "selfcore_local",
+      "askBack": false,
+      "ended": false,
+      "uReplyToAsk": false,
+      "uText": "天空为什么是蓝色",
+      "normal": true,
+      "noOld": true
+    },
+    "normalQuestionAnswered": {
+      "text": "收到，会去把没写完的小工具写完。我顺着你的逻辑往下推了一层，接下来要验证的是：如果只能保住一个条件，你会先保什么？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 1,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "会去把没写完的小工具写完。",
+      "noOld": true,
+      "hasAnswer": true,
+      "endsQuestion": true
+    },
+    "topicClosed": {
+      "text": "明白，这个话题翻篇。你问，我答。",
+      "finish": "selfcore_local",
+      "askBack": false,
+      "depth": 2,
+      "ended": true,
+      "uReplyToAsk": true,
+      "uText": "不聊了，结束这个话题。",
+      "noOld": true,
+      "noQuestion": true
+    },
+    "backToUserAsk": {
+      "text": "太阳光看起来是白的，其实混着红橙黄绿蓝靛紫各种颜色。光穿过大气时，遇到空气分子会被散射，而波长越短的蓝紫光越容易被散开（这叫瑞利散射），蓝光散到整个天空，所以我们抬头看到满天的蓝。\n\n那为什么不是紫色？因为太阳光里紫光本来就少，而且人眼对蓝光更敏感。到了傍晚，阳光斜穿的大气更厚，蓝光大多被散掉了，剩下的红橙光透过来，所以晚霞偏红。",
+      "finish": "selfcore_local",
+      "askBack": false,
+      "ended": false,
+      "uReplyToAsk": false,
+      "uText": "为什么天空是蓝色的？",
+      "noOld": true,
+      "normal": true
+    },
+    "unknownGeneric": {
+      "text": "这个我不装懂：关于「分析一下某某冷门材料的第 17 项次级参数」我这边没查到能核实的现成依据，硬编答案只会误导你。把具体对象、场景或你已经试过的做法再说清楚一点，我直接帮你拆。",
+      "finish": "selfcore_local",
+      "askBack": false,
+      "ended": false,
+      "uReplyToAsk": false,
+      "uText": "请分析一下某某冷门材料的第 17 项次级参数",
+      "noOld": true,
+      "short": true,
+      "honest": true
+    },
+    "answerWithEchoAndTrigger": {
+      "text": "我可以给答案，但那样就绕过了你的判断。先把你的话补完整：你最确定的那一点是什么？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 1,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "先看它的缺陷和图纸细节，你呢？",
+      "noOld": true,
+      "endsQuestion": true,
+      "noWrongBranch": true
+    },
+    "persistReload": {
+      "text": "收到，因为不检查细节后面会返工。我顺着你的逻辑往下推了一层，接下来要验证的是：如果没人配合，这件事你还做不做？",
+      "finish": "selfcore_local",
+      "askBack": true,
+      "depth": 2,
+      "ended": false,
+      "uReplyToAsk": true,
+      "uText": "因为不检查细节后面会返工。",
+      "pending": true,
+      "noOld": true,
+      "hasAnswer": true,
+      "endsQuestion": true
+    }
+  },
+  "errors": [],
+  "allPassed": true
+}

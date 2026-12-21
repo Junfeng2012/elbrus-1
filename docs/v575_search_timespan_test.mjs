@@ -1,0 +1,75 @@
+import fs from 'fs';
+import pw from '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.js';
+const { chromium } = pw;
+const ROOT='/home/user/Doubao/chats/38460859722799618';
+const URL='file://'+ROOT+'/dist/elbrus-1.html';
+const report={ok:false, checks:[], errors:[], startedAt:new Date().toISOString()};
+function chk(name, ok, detail){ report.checks.push({name, ok:!!ok, detail}); console.log((ok?'PASS ':'FAIL ')+name+(ok?'':' '+JSON.stringify(detail).slice(0,260))); }
+const b=await chromium.launch({executablePath:'/usr/local/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const ctx=await b.newContext({viewport:{width:1280,height:760}}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
+await p.goto(URL,{waitUntil:'load'});
+await p.waitForFunction(()=>typeof GHSKILL!=='undefined' && typeof TIMESPAN!=='undefined' && !document.body.classList.contains('boot-lock'),null,{timeout:25000});
+await p.evaluate(()=>{ window.__ghAutoOff=true; GHSKILL.reset(); });
+const sync=await p.evaluate(()=>GHSKILL.syncNow());
+report.sync=sync;
+chk('v575_sync_8cards_8live_16notes', sync.ok && sync.skills===8 && sync.live===8 && sync.notes===16 && sync.rejected===0, sync);
+// UI entry
+await p.evaluate(()=>{ document.getElementById('btn-foundation').click(); }); await p.waitForTimeout(250);
+const entry=await p.evaluate(()=>({gh:!!document.getElementById('ghskills-open'), ts:!!document.getElementById('timespan-open'), topNew:!!document.querySelector('#top #timespan-open, #top #ghskills-open')}));
+chk('ai_foundation_has_both_entries_no_topbar_change', entry.gh && entry.ts && !entry.topNew, entry);
+await p.evaluate(()=>{ document.getElementById('ghskills-open').click(); }); await p.waitForTimeout(300);
+const box=await p.evaluate(()=>{ const i=document.getElementById('ghskills-query'), b=document.getElementById('ghskills-search-btn'); const r=i&&i.getBoundingClientRect(); return {exists:!!i, btn:!!b, visible:!!(i&&r.width>100&&r.height>10), placeholder:i&&i.placeholder}; });
+chk('search_box_exists_visible', box.exists && box.btn && box.visible && /含糊|模糊/.test(box.placeholder||''), box);
+async function uiSearch(q){
+  await p.fill('#ghskills-query',''); await p.evaluate(()=>{ document.getElementById('ghskills-search-result').textContent=''; });
+  await p.fill('#ghskills-query',q); await p.click('#ghskills-search-btn');
+  await p.waitForFunction(()=>/已找到并下载|未找到|下载失败/.test((document.getElementById('ghskills-search-result')||{}).textContent||''),null,{timeout:20000});
+  await p.waitForTimeout(150);
+  return await p.evaluate(()=>({text:(document.getElementById('ghskills-search-result')||{}).textContent||'', last:GHSKILL.status().lastSearch, items:GHSKILL._items().map(x=>({id:x.id,title:x.title,origin:x.origin,repo:x.repo,path:x.path})), notes:mindEnsure().cultureNotes.map(n=>n.title)}));
+}
+let r1=await uiSearch('反对claude的许可证');
+report.search_mitnc=r1;
+chk('vague_query_mitnc_finds_and_downloads', r1.text.includes('已找到并下载') && r1.text.includes('MITNC'), r1.text.slice(0,160));
+chk('vague_query_mitnc_in_items_and_notes', r1.items.some(x=>x.id==='mitnc-apply'&&x.origin==='github') && r1.notes.includes('GitHub技能 · MITNC-1.0 许可证应用流程'), r1.notes.slice(-4));
+const kbHit=await p.evaluate(()=>kbSearch('MITNC 许可证 应用流程',4).map(x=>({t:x.n.title,s:x.score,snippet:x.n.snippet})).slice(0,2));
+report.kbHit=kbHit;
+chk('vague_query_mitnc_kb_search_hit', kbHit.some(x=>x.t.includes('MITNC-1.0 许可证应用流程')), kbHit.map(x=>x.t));
+let r2=await uiSearch('python 忽略规则');
+chk('vague_query_python_gitignore', r2.text.includes('Python.gitignore') && r2.items.some(x=>x.id==='live-gitignore-python') && r2.notes.some(t=>t.includes('Python.gitignore')), r2.text.slice(0,160));
+let r3=await uiSearch('java 忽略文件');
+chk('vague_query_java_gitignore', r3.text.includes('Java.gitignore') && r3.items.some(x=>x.id==='live-gitignore-java'), r3.text.slice(0,160));
+let r4=await uiSearch('无障碍');
+chk('vague_query_accessibility_skill', r4.text.includes('可访问性与键盘可达性检查') && r4.items.some(x=>x.id==='accessibility-basics'), r4.text.slice(0,160));
+let r5=await uiSearch('the-shop/mitnc');
+chk('repo_address_direct_download', r5.text.includes('the-shop/mitnc') && r5.items.some(x=>x.repo==='the-shop/mitnc'&&x.path==='README.md'&&x.origin==='github-search') && r5.notes.some(t=>t.includes('the-shop/mitnc')), {text:r5.text.slice(0,160), items:r5.items.filter(x=>x.repo==='the-shop/mitnc')});
+let r6=await uiSearch('https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE');
+chk('raw_url_direct_download', r6.text.includes('已找到并下载') && r6.text.includes('LICENSE') && r6.items.some(x=>x.repo==='the-shop/mitnc'&&x.path==='LICENSE'), r6.text.slice(0,180));
+let r7=await uiSearch('https://evil.example/x');
+chk('non_github_url_blocked', r7.text.includes('unsupported_url_host_only_github'), r7.text.slice(0,160));
+await uiSearch('反对claude的许可证'); await p.waitForTimeout(200); await p.screenshot({path:ROOT+'/tests/v575_search_box.png'});
+// persistence check for search result
+const st=await p.evaluate(()=>{const s=GHSKILL.status(); return {total:s.total,searchItems:s.searchItems,searches:s.searches,lastSearch:s.lastSearch,notes:s.notesInApp};});
+report.statusAfterSearch=st;
+chk('search_items_persisted_in_pool', st.total>=18 && st.searchItems>=2 && st.searches>=7, st);
+// Timespan
+const tsInit=await p.evaluate(()=>{TIMESPAN.open(); return TIMESPAN.snapshot();});
+report.tsInit=tsInit;
+chk('timespan_default_1h_3x_base_3h', tsInit.duration===3600 && tsInit.baseSpanSeconds===10800 && tsInit.speedup===3, tsInit);
+const snap=await p.evaluate(()=>{ const f=p=>TIMESPAN.setProgress(p); const a=f(0), b=f(0.30), c=f(0.72), d=f(1); return {a:{label:a.event.label,year:a.yearText,base:a.baseTimecode}, b:{label:b.event.label,year:b.yearText,base:b.baseTimecode}, c:{label:c.event.label,year:c.yearText,base:c.baseTimecode}, d:{label:d.event.label,year:d.yearText,base:d.baseTimecode}}; });
+report.tsSnaps=snap;
+chk('timespan_stone_age_start_10000bce', snap.a.label.includes('旧石器时代') && snap.a.year.includes('10,000') && snap.a.base==='00:00:00', snap.a);
+chk('timespan_present_2026', snap.b.label==='现在' && snap.b.year.includes('2,026'), snap.b);
+chk('timespan_red_giant_5b_years', snap.c.label.includes('红巨星') && snap.c.year.includes('5'), snap.c);
+chk('timespan_white_dwarf_end_3h_base', snap.d.label.includes('白矮星') && snap.d.base==='03:00:00', snap.d);
+const text=await p.evaluate(()=>document.getElementById('timespan-shell').textContent);
+chk('timespan_ui_text_has_3x_and_science_note', text.includes('3× 加速') && text.includes('基准 03:00:00') && text.includes('太阳不会“爆炸”'), text.slice(0,180));
+await p.evaluate(()=>TIMESPAN.setProgress(0.72)); await p.waitForTimeout(150); await p.screenshot({path:ROOT+'/tests/v575_timespan_redgiant.png'});
+await p.evaluate(()=>TIMESPAN.setProgress(0.30)); await p.waitForTimeout(150); await p.screenshot({path:ROOT+'/tests/v575_timespan_now.png'});
+const liveRun=await p.evaluate(async()=>{ TIMESPAN.start({duration:0.8}); const t0=performance.now(); while(performance.now()-t0<4000){ if(window.__TIMESPAN_STATE && window.__TIMESPAN_STATE.done) return window.__TIMESPAN_STATE; await new Promise(r=>setTimeout(r,50)); } return window.__TIMESPAN_STATE; });
+report.tsLive=liveRun;
+chk('timespan_animation_runs_to_done', liveRun && liveRun.done===true && liveRun.progress===1 && liveRun.elapsed>=0.7, liveRun && {done:liveRun.done,progress:liveRun.progress,elapsed:liveRun.elapsed});
+chk('no_pageerror', errs.length===0, errs.slice(0,3));
+report.errors=errs; report.ok=report.checks.every(c=>c.ok) && errs.length===0; report.finishedAt=new Date().toISOString();
+fs.writeFileSync(ROOT+'/tests/v575_search_timespan_report.json', JSON.stringify(report,null,2));
+console.log('\nSUMMARY', report.checks.filter(c=>c.ok).length+'/'+report.checks.length, 'ok:',report.ok);
+await b.close(); process.exit(report.ok?0:1);

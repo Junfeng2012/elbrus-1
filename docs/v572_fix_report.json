@@ -1,0 +1,358 @@
+{
+  "steps": [
+    {
+      "name": "continue_ui_entry",
+      "ok": true,
+      "paneInfo": {
+        "text": "；每个候选的机制指纹/布局都不同。共享的只是底层渲染/碰撞/输入/存档，不是玩法模板。\n星际探索\n深海潜艇\n机械骆驼\n赛博快递\n雨林甲虫\n失重维修\n随机题材\n生长并试玩\n真实试玩 10000 个候选\n待生成\n还没有评测。点「真实试玩 10000 个候选」会真实生成 10000 个不同机制/布局的候选，用自动玩家逐个跑规则引擎，并公开机制唯一率、自动通关率、覆盖生态位与失败样本；不是喊口号，也不冒称上亿/千亿次。\n对话式续作（v5.72）：生成一款后，在试玩窗里继续说「加两个敌人 / 加个Boss / 加二段跳 / 难度低一点 / 换个配色」，会固定同一款游戏打补丁继续长；每轮自动试玩验收，失败回退。\n真实先测 2000 款 × 4 轮续作\n待测试（共 8000 次续作指令）\n还没有续作测试。点按钮会真实生成 2000 款初始游戏，每款连续下 4 条续作指令并逐版自动试玩，公开补丁应用率、自动通过率、回退与失败样本；不是模拟数据。",
+        "cont": true
+      },
+      "init": {
+        "title": "星际探索 · 全收集·场地收缩 #WYTL",
+        "rev": 0,
+        "seed": 3997344585,
+        "input": "dir8",
+        "win": "collect_all",
+        "layout": "spiral",
+        "haz": 0,
+        "goods": 4,
+        "works": 1,
+        "workId": "wmxxz445xk3",
+        "box": true,
+        "boxText": "继续完善 · 固定这一款接着改 R0 · 星际探索 · 全收集·场地收缩 #WYTL\n版本链 0 次续作\n续作并试玩\n加敌人\n加Boss\n护盾+1\n磁吸\n难一点\n简单一点\n换配色\n每句只改你提到的部分；补丁后自动玩家先试玩，未通过自动修复或回退，不会把上一版改坏。"
+      }
+    },
+    {
+      "name": "refine_add_boss_play",
+      "ok": true,
+      "r1": {
+        "rev": 1,
+        "title": "星际探索 · 全收集·场地收缩·Boss #WYTL R1",
+        "boss": true,
+        "bossHp": 7,
+        "hist": 1,
+        "works": 1,
+        "workId": "wmxxz445xk3",
+        "workTitle": "星际探索 · 全收集·场地收缩·Boss #WYTL R1",
+        "status": "已续作 → R1：加 BOSS：新增 BOSS：追击玩家，行动键射击，击败后达成目标 · 自动试玩通过 4.03s"
+      },
+      "pre": {
+        "x": 108,
+        "y": 424,
+        "t": 0.15
+      },
+      "post": {
+        "x": 168,
+        "y": 424,
+        "t": 0.6000000000000002,
+        "bossHp": 7,
+        "bossDead": false
+      },
+      "moved": true
+    },
+    {
+      "name": "multi_turn_chain",
+      "ok": true,
+      "initHaz": 0,
+      "r3": {
+        "rev": 3,
+        "title": "星际探索 · 全收集·场地收缩·Boss #WYTL R3",
+        "input": "dir8",
+        "win": "collect_all",
+        "layout": "spiral",
+        "haz": 2,
+        "goods": 4,
+        "hp": 4,
+        "fail": [
+          "time",
+          "hp"
+        ],
+        "hist": 3,
+        "histText": [
+          "加一个Boss→加 BOSS",
+          "加两个敌人→加 2 个危险体",
+          "加个护盾→加护盾 +1"
+        ],
+        "mech": "dir8|collect_all|hp+time|spiral|patrol|2|orbit|4||magnet+shrink|152|4|48|||1,7,32"
+      }
+    },
+    {
+      "name": "reject_unrecognized_safely",
+      "ok": true,
+      "bad": {
+        "rev": 3,
+        "status": "未采纳：没识别出要加/改的内容；可试「加两个敌人 / 加个Boss / 加二段跳 / 简单一点 / 换个配色」。当前仍是 R3，没有改坏。",
+        "box": true
+      }
+    },
+    {
+      "name": "works_reopen_and_continue",
+      "ok": true,
+      "hasWork": 1,
+      "reopened": {
+        "rev": 3,
+        "title": "星际探索 · 全收集·场地收缩·Boss #WYTL R3",
+        "boxText": "继续完善 · 固定这一款接着改 R3 · 星际探索 · 全收集·场地收缩·Boss #WYTL R3\n版本链 3 次续作\n续作并试玩\n加敌人\n加Boss\n护盾+1\n磁吸\n难一点\n简单一点\n换配色\n未采纳：没识别出要加/改的内容；可试「加两个敌人 / 加个Boss / 加二段跳 / 简单一点 / 换个配色」。当前仍是 R3，没有改坏。",
+        "pal": "锈红荒原"
+      },
+      "r4": {
+        "rev": 4,
+        "pal": "紫电夜航",
+        "bg": "scan",
+        "hist": 4,
+        "works": 1,
+        "workTitle": "星际探索 · 全收集·场地收缩·Boss #WYTL R4"
+      }
+    },
+    {
+      "name": "ui_batch_8000",
+      "ok": true,
+      "summary": {
+        "pass": true,
+        "chains": 2000,
+        "turns": 8000,
+        "applied": 7992,
+        "appliedRate": 99.9,
+        "autoWinRate": 100,
+        "rollback": 8,
+        "unrecognized": 0,
+        "noop": 0,
+        "crashes": 0,
+        "preservedRate": 100,
+        "historyOK": 2000,
+        "uniqueInitial": 2000,
+        "uniqueFinal": 2000,
+        "elapsedMs": 11533,
+        "avgMs": 1.442,
+        "repairRounds": 38,
+        "failSamples": 8
+      },
+      "text": "真实对话式续作测试：2000 款 × 4 轮 = 8000 条续作指令\n补丁生效并自动通关：7992/8000（99.9%） · 自动试玩通过率 100% · 回退 8 · 无内容可改 0 · 未识别 0 · 崩溃 0\n未受影响的原有布局/操作/胜利条件保持：7992/7992（100%） · 版本链记录正确 2000/2000 · 至少改动过机制的链 2000/2000\n初始 2000 款机制唯一 2000 · 4 轮续作后最终机制唯一 2000 · 自动修复放宽 38 次 · 平均 1.442ms/轮 · 用时 11533ms\n范围：真实生成+对话式补丁+自动玩家逐版试玩；共 2000 款 × 4 轮 = 8000 次续作指令，不是上亿/千亿次\n\n失败/回退样本（如实公开）：\n· 局168 第2轮「难度高一点」→ 补丁后自动试玩未通过（bot_timeout），已回退上一版 [生长一个冰封荒原 坚持住冒险 · 全收集·磁吸收集 #TVAO R1]\n· 局287 第4轮「磁吸收集」→ 补丁后自动试玩未通过（护盾耗尽），已回退上一版 [来一个熔岩矿脉 坚持住 · 全收集·危险脉冲·Bo",
+      "status": "完成：7992/8000 补丁生效并自动通关 · 用时 11.53s"
+    },
+    {
+      "name": "real_browser_refined_12",
+      "ok": true,
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    {
+      "name": "v571_batch_regression",
+      "ok": true,
+      "valid": 2000,
+      "autoWinRate": 99.3,
+      "uniqueMechanicRate": 100,
+      "uniqueFullRate": 100,
+      "nicheCount": 42
+    }
+  ],
+  "samples": [
+    {
+      "i": 0,
+      "title": "星际探索游戏 #0 · 生存·二段跳·Boss #1VWG R2",
+      "rev": 2,
+      "input": "platformer",
+      "win": "survive",
+      "t": 0.45,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 1,
+      "title": "深海潜艇躲开危险收集能量 # · 冲分·Boss #1XON R2",
+      "rev": 2,
+      "input": "pointer",
+      "win": "score_goal",
+      "t": 0.45,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 6,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 2,
+      "title": "沙漠机械骆驼找水源 #2 · 生存·危险脉冲·Boss #1ZGU R2",
+      "rev": 2,
+      "input": "orbit",
+      "win": "survive",
+      "t": 0.37,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 3,
+      "title": "赛博快递员带着核心穿过城市  · 生存·边界回卷 #2191 R2",
+      "rev": 2,
+      "input": "dir8",
+      "win": "survive",
+      "t": 0.4,
+      "moved": true,
+      "started": true,
+      "bossDead": null,
+      "bossHp": null,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 4,
+      "title": "雨林里的发光甲虫清除障碍 # · 运送·低重力·Boss #2318 R2",
+      "rev": 2,
+      "input": "platformer",
+      "win": "deliver",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 5,
+      "title": "失重空间站修电路 #5 · 全收集·周期风力·Boss #24TF R2",
+      "rev": 2,
+      "input": "dir8",
+      "win": "collect_all",
+      "t": 0.37,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 6,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 6,
+      "title": "熔岩矿带坚持生存 #6 · 抵达·周期风力·Boss #26LM R2",
+      "rev": 2,
+      "input": "dir8",
+      "win": "reach_exit",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 6,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 7,
+      "title": "极光观测站清除目标 #7 · 运送·Boss #28DT R2",
+      "rev": 2,
+      "input": "orbit",
+      "win": "deliver",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 8,
+      "title": "午夜灯塔抵达终点 #8 · 运送·周期风力 #2A60 R2",
+      "rev": 2,
+      "input": "platformer",
+      "win": "deliver",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": null,
+      "bossHp": null,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 9,
+      "title": "云端群岛收集全部星核 #9 · 全收集·危险脉冲·Boss #2BY7 R2",
+      "rev": 2,
+      "input": "paddle",
+      "win": "collect_all",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 6,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 10,
+      "title": "星际探索游戏 #10 · 冲分·磁吸收集·Boss #2DQE R2",
+      "rev": 2,
+      "input": "pointer",
+      "win": "score_goal",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    },
+    {
+      "i": 11,
+      "title": "深海潜艇躲开危险收集能量 # · 清场·二段跳·Boss #2FIL R2",
+      "rev": 2,
+      "input": "platformer",
+      "win": "clear_targets",
+      "t": 0.35,
+      "moved": true,
+      "started": true,
+      "bossDead": false,
+      "bossHp": 7,
+      "errors": [],
+      "canvas": {
+        "w": 960,
+        "h": 540
+      }
+    }
+  ],
+  "errs": [],
+  "ok": true
+}

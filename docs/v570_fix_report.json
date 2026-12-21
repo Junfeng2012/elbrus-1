@@ -1,0 +1,642 @@
+{
+  "steps": [
+    {
+      "name": "theme_parse_16",
+      "ok": true,
+      "bad": [],
+      "space": [
+        {
+          "text": "这一款星际探索游戏",
+          "want": "openworld",
+          "mode": null,
+          "genMode": "openworld",
+          "title": "星际探索 · 3D 开放世界",
+          "modeLabel": "3D 开放世界",
+          "size": 51306,
+          "openworldMarkers": true,
+          "is2d": false
+        },
+        {
+          "text": "做一个星系探索游戏",
+          "want": "openworld",
+          "genMode": "openworld",
+          "title": "星系探索 · 3D 开放世界",
+          "modeLabel": "3D 开放世界",
+          "size": 51306,
+          "openworldMarkers": true,
+          "is2d": false
+        },
+        {
+          "text": "来一款宇宙探索游戏",
+          "want": "openworld",
+          "genMode": "openworld",
+          "title": "宇宙探索 · 3D 开放世界",
+          "modeLabel": "3D 开放世界",
+          "size": 51306,
+          "openworldMarkers": true,
+          "is2d": false
+        },
+        {
+          "text": "做个太空探索冒险游戏",
+          "want": "openworld",
+          "genMode": "openworld",
+          "title": "太空探索冒险 · 3D 开放世界",
+          "modeLabel": "3D 开放世界",
+          "size": 51313,
+          "openworldMarkers": true,
+          "is2d": false
+        },
+        {
+          "text": "银河探索游戏",
+          "want": "openworld",
+          "mode": null,
+          "genMode": "openworld",
+          "title": "银河探索 · 3D 开放世界",
+          "modeLabel": "3D 开放世界",
+          "size": 51303,
+          "openworldMarkers": true,
+          "is2d": false
+        }
+      ]
+    },
+    {
+      "name": "space_openworld_render",
+      "ok": true,
+      "title": "星际探索 · 3D 开放世界 · ELBRUS OPEN WORLD",
+      "hasCanvas": true,
+      "text": "ELBRUS CREATOR · OPEN WORLD ENGINE · 3D\n星际探索 · 3D 开放世界\n第三人称 3D · 精细主角 · AI NPC · 小地图 · 任务 · 本机离线模板生成\n当前任务 / QUEST\n数据碎片 1 / 5\n数据碎片 2 / 5\n数据碎片 3 / 5\n数据碎片 4 / 5\n数据"
+    },
+    {
+      "name": "arcade_hint_bottom_no_overlap",
+      "ok": true,
+      "h": {
+        "t": 337.5,
+        "b": 360,
+        "l": 0,
+        "r": 800
+      },
+      "a": {
+        "t": 216,
+        "b": 304
+      },
+      "l": {
+        "l": 238,
+        "b": 306
+      },
+      "vh": 360,
+      "touch": true
+    },
+    {
+      "name": "topbar_no_overflow",
+      "ok": true,
+      "tops": [
+        {
+          "w": 1600,
+          "sw": 1600,
+          "cw": 1600,
+          "right": 1600,
+          "vis": [
+            {
+              "id": "btn-autoswipe",
+              "t": "接管",
+              "r": {
+                "l": 1246,
+                "r": 1289,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-macro",
+              "t": "连点",
+              "r": {
+                "l": 1294,
+                "r": 1337,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-creator",
+              "t": "创作NEW",
+              "r": {
+                "l": 1342,
+                "r": 1408,
+                "w": 66
+              }
+            },
+            {
+              "id": "btn-settings",
+              "t": "设置",
+              "r": {
+                "l": 1413,
+                "r": 1456,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-new",
+              "t": "＋ 新对话",
+              "r": {
+                "l": 1461,
+                "r": 1531,
+                "w": 69
+              }
+            }
+          ],
+          "more": {
+            "l": 1536,
+            "r": 1588,
+            "w": 52
+          },
+          "menuHidden": true,
+          "status": {
+            "sw": 924,
+            "cw": 924
+          }
+        },
+        {
+          "w": 1366,
+          "sw": 1366,
+          "cw": 1366,
+          "right": 1366,
+          "vis": [
+            {
+              "id": "btn-autoswipe",
+              "t": "接管",
+              "r": {
+                "l": 1012,
+                "r": 1055,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-macro",
+              "t": "连点",
+              "r": {
+                "l": 1060,
+                "r": 1103,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-creator",
+              "t": "创作NEW",
+              "r": {
+                "l": 1108,
+                "r": 1174,
+                "w": 66
+              }
+            },
+            {
+              "id": "btn-settings",
+              "t": "设置",
+              "r": {
+                "l": 1179,
+                "r": 1222,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-new",
+              "t": "＋ 新对话",
+              "r": {
+                "l": 1227,
+                "r": 1297,
+                "w": 69
+              }
+            }
+          ],
+          "more": {
+            "l": 1302,
+            "r": 1354,
+            "w": 52
+          },
+          "menuHidden": true,
+          "status": {
+            "sw": 834,
+            "cw": 834
+          }
+        },
+        {
+          "w": 1280,
+          "sw": 1280,
+          "cw": 1280,
+          "right": 1280,
+          "vis": [
+            {
+              "id": "btn-autoswipe",
+              "t": "接管",
+              "r": {
+                "l": 926,
+                "r": 969,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-macro",
+              "t": "连点",
+              "r": {
+                "l": 974,
+                "r": 1017,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-creator",
+              "t": "创作NEW",
+              "r": {
+                "l": 1022,
+                "r": 1088,
+                "w": 66
+              }
+            },
+            {
+              "id": "btn-settings",
+              "t": "设置",
+              "r": {
+                "l": 1093,
+                "r": 1136,
+                "w": 43
+              }
+            },
+            {
+              "id": "btn-new",
+              "t": "＋ 新对话",
+              "r": {
+                "l": 1141,
+                "r": 1211,
+                "w": 69
+              }
+            }
+          ],
+          "more": {
+            "l": 1216,
+            "r": 1268,
+            "w": 52
+          },
+          "menuHidden": true,
+          "status": {
+            "sw": 748,
+            "cw": 748
+          }
+        },
+        {
+          "w": 800,
+          "sw": 800,
+          "cw": 800,
+          "right": 800,
+          "vis": [
+            {
+              "id": "btn-autoswipe",
+              "t": "接管",
+              "r": {
+                "l": 514,
+                "r": 548,
+                "w": 34
+              }
+            },
+            {
+              "id": "btn-macro",
+              "t": "连点",
+              "r": {
+                "l": 553,
+                "r": 587,
+                "w": 34
+              }
+            },
+            {
+              "id": "btn-creator",
+              "t": "创作NEW",
+              "r": {
+                "l": 592,
+                "r": 646,
+                "w": 54
+              }
+            },
+            {
+              "id": "btn-settings",
+              "t": "设置",
+              "r": {
+                "l": 651,
+                "r": 685,
+                "w": 34
+              }
+            },
+            {
+              "id": "btn-new",
+              "t": "＋ 新对话",
+              "r": {
+                "l": 690,
+                "r": 747,
+                "w": 57
+              }
+            }
+          ],
+          "more": {
+            "l": 752,
+            "r": 794,
+            "w": 42
+          },
+          "menuHidden": true,
+          "status": {
+            "sw": 350,
+            "cw": 350
+          }
+        }
+      ]
+    },
+    {
+      "name": "topbar_more_menu",
+      "ok": true,
+      "menu": {
+        "open": true,
+        "items": [
+          "btn-help",
+          "btn-foundation",
+          "btn-reader",
+          "btn-weakness"
+        ],
+        "rect": {
+          "l": 1428,
+          "r": 1592,
+          "t": 46,
+          "b": 220
+        },
+        "vw": 1600,
+        "vh": 720
+      },
+      "menuClosed": true,
+      "helpShown": {
+        "any": true,
+        "ids": [
+          "modal-help"
+        ]
+      }
+    },
+    {
+      "name": "mailbox_v570",
+      "ok": true,
+      "head": "v5.70\n修复星际探索误判 + 顶栏收拢 + 游戏提示条不遮画面\n2026-12-22\n修复题材误判：输入“这一款星际探索游戏”等星际/星系/宇宙/太空/银河探索类描述，现在直接生成 3D 开放世界探索游戏，不再降级为 2D 资源采集。\n修复标题残留：自动去掉“这一款/这款/一个/做”等口语前缀，标题只保留题材本身。\n顶栏收拢：把手册、AI底座、致敬、人民"
+    },
+    {
+      "name": "macro_intact",
+      "ok": true,
+      "steps": 1
+    }
+  ],
+  "widths": [
+    {
+      "w": 1600,
+      "sw": 1600,
+      "cw": 1600,
+      "right": 1600,
+      "vis": [
+        {
+          "id": "btn-autoswipe",
+          "t": "接管",
+          "r": {
+            "l": 1246,
+            "r": 1289,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-macro",
+          "t": "连点",
+          "r": {
+            "l": 1294,
+            "r": 1337,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-creator",
+          "t": "创作NEW",
+          "r": {
+            "l": 1342,
+            "r": 1408,
+            "w": 66
+          }
+        },
+        {
+          "id": "btn-settings",
+          "t": "设置",
+          "r": {
+            "l": 1413,
+            "r": 1456,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-new",
+          "t": "＋ 新对话",
+          "r": {
+            "l": 1461,
+            "r": 1531,
+            "w": 69
+          }
+        }
+      ],
+      "more": {
+        "l": 1536,
+        "r": 1588,
+        "w": 52
+      },
+      "menuHidden": true,
+      "status": {
+        "sw": 924,
+        "cw": 924
+      }
+    },
+    {
+      "w": 1366,
+      "sw": 1366,
+      "cw": 1366,
+      "right": 1366,
+      "vis": [
+        {
+          "id": "btn-autoswipe",
+          "t": "接管",
+          "r": {
+            "l": 1012,
+            "r": 1055,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-macro",
+          "t": "连点",
+          "r": {
+            "l": 1060,
+            "r": 1103,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-creator",
+          "t": "创作NEW",
+          "r": {
+            "l": 1108,
+            "r": 1174,
+            "w": 66
+          }
+        },
+        {
+          "id": "btn-settings",
+          "t": "设置",
+          "r": {
+            "l": 1179,
+            "r": 1222,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-new",
+          "t": "＋ 新对话",
+          "r": {
+            "l": 1227,
+            "r": 1297,
+            "w": 69
+          }
+        }
+      ],
+      "more": {
+        "l": 1302,
+        "r": 1354,
+        "w": 52
+      },
+      "menuHidden": true,
+      "status": {
+        "sw": 834,
+        "cw": 834
+      }
+    },
+    {
+      "w": 1280,
+      "sw": 1280,
+      "cw": 1280,
+      "right": 1280,
+      "vis": [
+        {
+          "id": "btn-autoswipe",
+          "t": "接管",
+          "r": {
+            "l": 926,
+            "r": 969,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-macro",
+          "t": "连点",
+          "r": {
+            "l": 974,
+            "r": 1017,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-creator",
+          "t": "创作NEW",
+          "r": {
+            "l": 1022,
+            "r": 1088,
+            "w": 66
+          }
+        },
+        {
+          "id": "btn-settings",
+          "t": "设置",
+          "r": {
+            "l": 1093,
+            "r": 1136,
+            "w": 43
+          }
+        },
+        {
+          "id": "btn-new",
+          "t": "＋ 新对话",
+          "r": {
+            "l": 1141,
+            "r": 1211,
+            "w": 69
+          }
+        }
+      ],
+      "more": {
+        "l": 1216,
+        "r": 1268,
+        "w": 52
+      },
+      "menuHidden": true,
+      "status": {
+        "sw": 748,
+        "cw": 748
+      }
+    },
+    {
+      "w": 800,
+      "sw": 800,
+      "cw": 800,
+      "right": 800,
+      "vis": [
+        {
+          "id": "btn-autoswipe",
+          "t": "接管",
+          "r": {
+            "l": 514,
+            "r": 548,
+            "w": 34
+          }
+        },
+        {
+          "id": "btn-macro",
+          "t": "连点",
+          "r": {
+            "l": 553,
+            "r": 587,
+            "w": 34
+          }
+        },
+        {
+          "id": "btn-creator",
+          "t": "创作NEW",
+          "r": {
+            "l": 592,
+            "r": 646,
+            "w": 54
+          }
+        },
+        {
+          "id": "btn-settings",
+          "t": "设置",
+          "r": {
+            "l": 651,
+            "r": 685,
+            "w": 34
+          }
+        },
+        {
+          "id": "btn-new",
+          "t": "＋ 新对话",
+          "r": {
+            "l": 690,
+            "r": 747,
+            "w": 57
+          }
+        }
+      ],
+      "more": {
+        "l": 752,
+        "r": 794,
+        "w": 42
+      },
+      "menuHidden": true,
+      "status": {
+        "sw": 350,
+        "cw": 350
+      }
+    }
+  ],
+  "errs": [],
+  "ok": true
+}

@@ -1,0 +1,241 @@
+{
+  "version": "v5.61",
+  "checks": {
+    "fresh": {
+      "nodes": 1,
+      "stored": 0,
+      "max": "Infinity",
+      "unlimited": true,
+      "memMarkers": 0,
+      "lastMemPts": 0,
+      "memDate0": 0,
+      "memPosRandom": true,
+      "memPosFinite": true,
+      "hint": "单指拖动 360° 旋转 · 双指捏合或滚轮缩放 · 点击记忆六角形看时间 · 双击复位"
+    },
+    "chat1": {
+      "reply": "「蛋糕」想卖得动，可以按这四步做：\n\n1. 找准客群和场景：先想谁会买、什么时候买（早餐/下午茶/生日/节日/公司团购），别对所有人都说同一句话。\n2. 让人先尝到：设一个低成本试吃点或小份体验款，好的产品先降低别人第一次下单的门槛。\n3. 铺渠道：线下位置靠客流，线上用朋友圈、本地生活平台、社区群、短视频展示真实制作",
+      "hasVideo": false,
+      "domVideos": 0,
+      "domImgs": 0,
+      "stored": 1,
+      "latest": 1797834150479,
+      "memDate": 1797834150479,
+      "memCount": 1,
+      "markerCount": 1,
+      "lastPtsN": 1,
+      "markerDate": 1797834150479,
+      "countLabel": "1",
+      "gpts": [
+        {
+          "x": 0.5067846311275671,
+          "y": 0.5226227713645457,
+          "z": -0.03569095581394199,
+          "t": 1797834150479,
+          "idx": 0
+        }
+      ]
+    },
+    "memoryClick1": {
+      "selected": {
+        "kind": "memory",
+        "pickIdx": 0,
+        "idx": 0,
+        "date": 1797834150479
+      },
+      "memSelDate": 1797834150479,
+      "dateText": "2026-12-21 14:22",
+      "count": 1,
+      "markers": 1
+    },
+    "memoryTooltip1": {
+      "dateOnly": true,
+      "dateTexts": [
+        "2026-12-21 14:22"
+      ],
+      "oldHits": [],
+      "geom": {
+        "bx": 413.0181534520955,
+        "by": 50.10947600709895,
+        "bw": 123.9609375,
+        "bh": 24,
+        "dt": "2026-12-21 14:22"
+      },
+      "crop": {
+        "x": 397,
+        "y": 533,
+        "width": 156,
+        "height": 56
+      }
+    },
+    "chat2": {
+      "reply": "接着你刚才说的「蛋糕」来说：\n\n「蛋糕」定价，别先看同行标多少，先算自己的账：\n\n1. 算单份成本：原料 + 包装 + 损耗 + 平台抽成 + 人工房租分摊，这些都要算进去。\n2. 倒推售价：售价 = 单份成本 ÷（1 − 目标毛利率）。毛利率 30% 是打底，60% 以上才有空间做活动。\n3. 做三档：引流入门款（低门槛小份）+ 主推利润款（招牌）+ 高客单款（礼盒/加料），别只靠一个价格打天下",
+      "hasVideo": false,
+      "domVideos": 0,
+      "contextCake": true,
+      "stored": 2,
+      "latest": 1797834155369,
+      "memDate": 1797834155369,
+      "memCount": 2,
+      "markerCount": 2,
+      "lastPtsN": 2,
+      "qs": [
+        "我想卖蛋糕",
+        "那定价呢？"
+      ],
+      "ts": [
+        1797834150479,
+        1797834155369
+      ],
+      "gpts": [
+        {
+          "x": 0.5067846311275671,
+          "y": 0.5226227713645457,
+          "z": -0.03569095581394199,
+          "t": 1797834150479,
+          "idx": 0
+        },
+        {
+          "x": 0.12630740761219078,
+          "y": 0.4309938667059766,
+          "z": 0.1420810878944954,
+          "t": 1797834155369,
+          "idx": 1
+        }
+      ]
+    },
+    "markersDistinct12": 0.4298391249143956,
+    "memoryClick2": {
+      "first": {
+        "selected": {
+          "kind": "memory",
+          "pickIdx": 0,
+          "idx": 0,
+          "date": 1797834150479
+        },
+        "memSelDate": 1797834150479,
+        "dateText": "2026-12-21 14:22",
+        "count": 2,
+        "markers": 2
+      },
+      "second": {
+        "selected": {
+          "kind": "memory",
+          "pickIdx": 1,
+          "idx": 1,
+          "date": 1797834155369
+        },
+        "memSelDate": 1797834155369,
+        "dateText": "2026-12-21 14:22",
+        "count": 2,
+        "markers": 2
+      }
+    },
+    "chat3": {
+      "reply": "接着你刚才说的「蛋糕」来说：\n\n「蛋糕」的包装和规格，别只图好看，按这四点选：\n\n1. 先保安全和保鲜：接触食品要用合规的食品级材料；蛋糕带奶油，优先选能稳住的底托 + 盒盖，别让奶油蹭到盖子。\n2. 按场景分两种规格：日常带走用低成本简洁款；送礼用礼盒/手提款，溢价空间更大，但别让包装成本超过售价的 10%~15%。",
+      "hasVideo": false,
+      "domVideos": 0,
+      "contextCake": true,
+      "stored": 3,
+      "memCount": 3,
+      "markerCount": 3,
+      "lastPtsN": 3,
+      "latest": 1797834160219,
+      "gpts": [
+        {
+          "x": 0.5067846311275671,
+          "y": 0.5226227713645457,
+          "z": -0.03569095581394199,
+          "t": 1797834150479,
+          "idx": 0
+        },
+        {
+          "x": 0.12630740761219078,
+          "y": 0.4309938667059766,
+          "z": 0.1420810878944954,
+          "t": 1797834155369,
+          "idx": 1
+        },
+        {
+          "x": 0.3332427690380802,
+          "y": -0.06832623982639738,
+          "z": -0.5951025807944902,
+          "t": 1797834160219,
+          "idx": 2
+        }
+      ]
+    },
+    "letter": {
+      "open": true,
+      "imgs": 0,
+      "evidence": 0,
+      "chars": 518,
+      "oldText": false,
+      "hasEvidenceWord": false
+    },
+    "reload": {
+      "stored": 3,
+      "memCount": 3,
+      "markerCount": 3,
+      "lastPtsN": 3,
+      "memDate": 1797834160219,
+      "latest": 1797834160219,
+      "dateText": "2026-12-21 14:22",
+      "samePos": true
+    },
+    "rotation": {
+      "pitchAfter1": -0.6949999999999998,
+      "pitchAfter2": -1.5400000000000003,
+      "yaw": 2.8363706143591694,
+      "pitch": -1.5400000000000003,
+      "finite": true,
+      "n": 181,
+      "memN": 3,
+      "pitchBeyondOldClamp": true
+    },
+    "fitBounds": {
+      "minX": 218.84190804084727,
+      "maxX": 468.15809195915267,
+      "minY": 10,
+      "maxY": 209.15625,
+      "w": 687,
+      "h": 221.15625,
+      "count": 184
+    },
+    "zoom": {
+      "zin": {
+        "zoom": 5,
+        "label": "ZOOM 5.00×",
+        "spanX": 1246.580919591527,
+        "spanY": 995.78125
+      },
+      "zout": {
+        "zoom": 0.16,
+        "label": "ZOOM 0.16×",
+        "spanX": 39.89058942692884,
+        "spanY": 31.86500000000001,
+        "allSpanX": 39.89058942692884,
+        "allSpanY": 31.86500000000001,
+        "canvasW": 687,
+        "canvasH": 221.15625,
+        "spanFracX": 0.058064904551570366,
+        "spanFracY": 0.14408365126466022
+      },
+      "ratioX": 31.250000000000018
+    },
+    "nodeClick": {
+      "selected": null,
+      "texts": [],
+      "ignored": true,
+      "noText": true
+    },
+    "visualCap": {
+      "points": 1200,
+      "cap": 1200,
+      "unlimited": true,
+      "markerPick": true
+    }
+  },
+  "errors": [],
+  "ok": true
+}

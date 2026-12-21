@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "releaseId": 490981720,
+  "releaseName": "v1.0.0 (v5.76) 单点生长 24fps 长测 + 三维网络手势修复",
+  "tag": "v1.0.0",
+  "releaseUrl": "https://github.com/Junfeng2012/elbrus-1/releases/tag/v1.0.0",
+  "assetCount": 9,
+  "assets": {
+    "elbrus-1-promo-2min.mp4": 21663694,
+    "elbrus-1-v1.0.0-android.apk": 54462836,
+    "elbrus-1-v1.0.0-open-source.zip": 16755835,
+    "elbrus-1.html": 3723484,
+    "elbrus-game-parallel-mirror-gameplay.mp4": 481990,
+    "elbrus-game-parallel-mirror-v1.0.0.apk": 69591,
+    "elbrus-v569-features-demo.mp4": 2929107,
+    "elbrus-v572-continue-demo.mp4": 1611868,
+    "elbrus-v576-growth-timespan-1h-3x.mp4": 101323987
+  },
+  "expectedSizes": {
+    "elbrus-1-v1.0.0-android.apk": 54462836,
+    "elbrus-1-v1.0.0-open-source.zip": 16755835,
+    "elbrus-1.html": 3723484,
+    "elbrus-v576-growth-timespan-1h-3x.mp4": 101323987
+  },
+  "assetsDetail": {
+    "elbrus-1-promo-2min.mp4": {
+      "id": 915109317,
+      "size": 21663694,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-1-promo-2min.mp4"
+    },
+    "elbrus-1-v1.0.0-android.apk": {
+      "id": 918805538,
+      "size": 54462836,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-1-v1.0.0-android.apk"
+    },
+    "elbrus-1-v1.0.0-open-source.zip": {
+      "id": 918806104,
+      "size": 16755835,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-1-v1.0.0-open-source.zip"
+    },
+    "elbrus-1.html": {
+      "id": 918806400,
+      "size": 3723484,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-1.html"
+    },
+    "elbrus-game-parallel-mirror-gameplay.mp4": {
+      "id": 918231028,
+      "size": 481990,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-game-parallel-mirror-gameplay.mp4"
+    },
+    "elbrus-game-parallel-mirror-v1.0.0.apk": {
+      "id": 918230932,
+      "size": 69591,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-game-parallel-mirror-v1.0.0.apk"
+    },
+    "elbrus-v569-features-demo.mp4": {
+      "id": 915923593,
+      "size": 2929107,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-v569-features-demo.mp4"
+    },
+    "elbrus-v572-continue-demo.mp4": {
+      "id": 918424728,
+      "size": 1611868,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-v572-continue-demo.mp4"
+    },
+    "elbrus-v576-growth-timespan-1h-3x.mp4": {
+      "id": 918806593,
+      "size": 101323987,
+      "downloadUrl": "https://github.com/Junfeng2012/elbrus-1/releases/download/v1.0.0/elbrus-v576-growth-timespan-1h-3x.mp4"
+    }
+  }
+}

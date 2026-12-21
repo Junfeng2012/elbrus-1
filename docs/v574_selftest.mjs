@@ -1,0 +1,13 @@
+import pkg from '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.js';
+import fs from 'fs';
+const {chromium}=pkg.default||pkg; const ROOT='/home/user/Doubao/chats/38460859722799618';
+const b=await chromium.launch({headless:true,executablePath:'/usr/local/bin/chromium',args:['--no-sandbox']});
+const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
+await p.goto('file://'+ROOT+'/dist/elbrus-1.html'); await p.evaluate(()=>{window.__ghAutoOff=true;});
+await p.waitForFunction(()=>typeof selfCoreSelfTest==='function',null,{timeout:15000}); await p.waitForTimeout(700);
+const r=await p.evaluate(()=>selfCoreSelfTest());
+const failed=(r.results||[]).filter(x=>!(Array.isArray(x)?x[1]:x.ok)).map(x=>Array.isArray(x)?x[0]:x.name);
+const ok=r.ok && failed.length===0;
+fs.writeFileSync(ROOT+'/tests/v574_selftest_report.json',JSON.stringify({ok, count:(r.results||[]).length, failed, results:r.results, pageErrors:errs},null,2));
+console.log('v574 selftest ok',ok,'count',(r.results||[]).length,'failed',failed.slice(0,10),'errs',errs.length);
+await b.close(); process.exit(ok?0:1);

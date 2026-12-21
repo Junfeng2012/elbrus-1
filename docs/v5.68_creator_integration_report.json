@@ -1,0 +1,50 @@
+{
+  "steps": [
+    {
+      "name": "capability",
+      "ok": true,
+      "tail": "，可下载。原有「生图：」「视频：」云端通道也保留。\n· 网站：说「登录 GitHub」或「打开 https://github.com」，会交给你设备上的官方浏览器页面，由你本人登录；不代填、不保存账号密码，也不绕过验证码。\n· 跨平台：生成物是单文件 HTML/PNG/WebM，安卓、iPhone/iPad、Windows、macOS、Linux 的浏览器都能直接打开或下载；本应用本身已有安卓 APK 和全平台网页版。原生 iOS 安装包需要苹果签名证书，当前环境不能伪造签名，但网页版可直接在 iPhone 使用。"
+    },
+    {
+      "name": "site_github",
+      "ok": true,
+      "opened": [
+        "https://github.com/login"
+      ],
+      "tail": "ithub.com/login\n\n登录说明：\n· 这是直接跳转到官方页面（网页版新标签页 / 安卓端系统浏览器）。\n· 账号、密码、验证码只在该网站官方页面里由你本人填写；本应用不读取、不代填、不保存你的密码或登录凭据，也不能绕过验证码或两步验证。\n· GitHub 等站点禁止被别的网页 iframe 嵌入，所以这里采用「外开官方页面」的方式，不伪造登录。\n· 如果要在应用内继续创作，可以回到「创作」→ 做游戏 / 做照片 / 做视频。"
+    },
+    {
+      "name": "game_openworld",
+      "ok": true,
+      "hasFrame": true,
+      "len": 51354,
+      "webgl": true,
+      "npc": true,
+      "minimap": true,
+      "human": true,
+      "chatTail": "ant.content) { lastTrialErr = null; break; }\n[19:53:28]\nasync function cultureFetchBaike(topic, domain){\n[19:53:28]\nif (!rec || !rec.enabled) return false;\n[19:53:28]\nextStop(id);\n[19:53:28]\ncultureTickState = {source:source, resource:resource, p:from, to:to};"
+    },
+    {
+      "name": "photo_local",
+      "ok": true,
+      "w": 1280,
+      "h": 800,
+      "srcLen": 2061206,
+      "title": "CREATOR / 概念图 · 量子沙漠里的未来城市与环形行星，电影感海",
+      "chatTail": "nt:center;background:#111111;padding:4px;pointer-ev;\n[19:53:31]\nif (e && e.name === 'KombainAbort') throw e;\n[19:53:31]\nif (!rec || !rec.enabled) return false;\n[19:53:31]\ncultureTickState = {source:source, resource:resource, p:from, to:to};",
+      "download": "量子沙漠里的未来城市与环形行星，电影感海.png"
+    },
+    {
+      "name": "video_local",
+      "ok": true,
+      "has": true,
+      "src": "blob:null/26cd0acc-d42a-4",
+      "w": 1280,
+      "h": 720,
+      "status": "录制完成",
+      "title": "CREATOR / 短视频 · 星环边境的曲率飞船穿越星门 2秒",
+      "chatTail": "已在本机录制一段短视频并打开预览：\n· 规格：2.0 秒 · 1280×720 · WebM（Canvas 程序化动画 + MediaRecorder，离线可用）\n· 可点预览窗右上「下载 WebM」保存；安卓/PC 可用浏览器或播放器打开，iPhone 建议用 Safari/支持 WebM 的播放器。\n· 这是程序化动画短片，不是云端写实视频模型；想要云端视频仍可用输入栏「视频：…」。"
+    }
+  ],
+  "errs": []
+}

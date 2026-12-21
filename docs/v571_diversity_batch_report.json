@@ -1,0 +1,406 @@
+{
+  "total": 10000,
+  "valid": 10000,
+  "simulated": 10000,
+  "autoWin": 9923,
+  "autoLose": 64,
+  "notOver": 13,
+  "uniqueMechanic": 10000,
+  "uniqueFull": 10000,
+  "uniqueStyle": 3686,
+  "duplicateMechanic": 0,
+  "nicheSet": {
+    "drift×survive": 1,
+    "dir4×collect_all": 1,
+    "drift×score_goal": 1,
+    "platformer×clear_targets": 1,
+    "paddle×collect_all": 1,
+    "orbit×deliver": 1,
+    "dir8×clear_targets": 1,
+    "dir4×deliver": 1,
+    "pointer×collect_all": 1,
+    "dir4×clear_targets": 1,
+    "platformer×collect_all": 1,
+    "drift×reach_exit": 1,
+    "dir8×deliver": 1,
+    "paddle×clear_targets": 1,
+    "dir4×score_goal": 1,
+    "pointer×deliver": 1,
+    "orbit×survive": 1,
+    "pointer×reach_exit": 1,
+    "platformer×reach_exit": 1,
+    "orbit×clear_targets": 1,
+    "dir8×collect_all": 1,
+    "paddle×deliver": 1,
+    "paddle×reach_exit": 1,
+    "platformer×score_goal": 1,
+    "orbit×reach_exit": 1,
+    "paddle×survive": 1,
+    "dir8×survive": 1,
+    "platformer×deliver": 1,
+    "dir4×survive": 1,
+    "pointer×survive": 1,
+    "drift×clear_targets": 1,
+    "orbit×score_goal": 1,
+    "pointer×clear_targets": 1,
+    "dir8×reach_exit": 1,
+    "dir8×score_goal": 1,
+    "pointer×score_goal": 1,
+    "orbit×collect_all": 1,
+    "platformer×survive": 1,
+    "dir4×reach_exit": 1,
+    "paddle×score_goal": 1,
+    "drift×collect_all": 1,
+    "drift×deliver": 1
+  },
+  "inputSet": {
+    "drift": 1,
+    "dir4": 1,
+    "platformer": 1,
+    "paddle": 1,
+    "orbit": 1,
+    "dir8": 1,
+    "pointer": 1
+  },
+  "winSet": {
+    "survive": 1,
+    "collect_all": 1,
+    "score_goal": 1,
+    "clear_targets": 1,
+    "deliver": 1,
+    "reach_exit": 1
+  },
+  "failureSamples": [
+    {
+      "title": "无声雪原 · 运送·二段跳 #VSC6",
+      "input": "platformer",
+      "win": "deliver",
+      "fail": [
+        "hp"
+      ],
+      "layout": "spiral",
+      "mods": [
+        "doublejump"
+      ],
+      "goodsMotion": "drift",
+      "hazardMotion": "patrol",
+      "seed": 1483062,
+      "reason": "护盾耗尽",
+      "t": 9.7,
+      "hp": 0,
+      "goodsGot": "0/1",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "晶体洞窟 躲开危险 · 全收集 #1DZ9",
+      "input": "orbit",
+      "win": "collect_all",
+      "fail": [
+        "hp"
+      ],
+      "layout": "clusters",
+      "mods": [],
+      "goodsMotion": "bob",
+      "hazardMotion": "pulse",
+      "seed": 1744389,
+      "reason": "bot_timeout",
+      "t": 56,
+      "hp": 2,
+      "goodsGot": "4/5",
+      "targets": "0/0",
+      "progress": "4/5"
+    },
+    {
+      "title": "来一个云端群岛 找齐星核 · 冲分·边界弹跳 #YBDV",
+      "input": "drift",
+      "win": "score_goal",
+      "fail": [
+        "hp",
+        "time"
+      ],
+      "layout": "spiral",
+      "mods": [
+        "bounce",
+        "portal",
+        "pulse"
+      ],
+      "goodsMotion": "orbit",
+      "hazardMotion": "chase",
+      "seed": 3280675,
+      "reason": "护盾耗尽",
+      "t": 4.85,
+      "hp": 0,
+      "goodsGot": "2/9",
+      "targets": "0/0",
+      "progress": "2/9"
+    },
+    {
+      "title": "做一个熔岩矿脉 坚持住 · 抵达·危险脉冲 #5E71",
+      "input": "orbit",
+      "win": "reach_exit",
+      "fail": [
+        "hp"
+      ],
+      "layout": "ring",
+      "mods": [
+        "pulse"
+      ],
+      "goodsMotion": "patrol",
+      "hazardMotion": "pulse",
+      "seed": 8649757,
+      "reason": "bot_timeout",
+      "t": 56,
+      "hp": 3,
+      "goodsGot": "0/1",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "来一个冰封荒原 收集核心 · 全收集·磁吸收集 #5KB0",
+      "input": "orbit",
+      "win": "collect_all",
+      "fail": [
+        "hp",
+        "time"
+      ],
+      "layout": "ring",
+      "mods": [
+        "magnet"
+      ],
+      "goodsMotion": "static",
+      "hazardMotion": "pulse",
+      "seed": 8657676,
+      "reason": "超时",
+      "t": 58.02,
+      "hp": 2,
+      "goodsGot": "1/4",
+      "targets": "0/0",
+      "progress": "1/4"
+    },
+    {
+      "title": "做一个重工业船坞 找齐星核 · 抵达·危险脉冲 #OEJX",
+      "input": "orbit",
+      "win": "reach_exit",
+      "fail": [
+        "time"
+      ],
+      "layout": "corridor",
+      "mods": [
+        "pulse"
+      ],
+      "goodsMotion": "static",
+      "hazardMotion": "pulse",
+      "seed": 9536685,
+      "reason": "超时",
+      "t": 58.02,
+      "hp": 999,
+      "goodsGot": "0/2",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "做晶体洞窟 躲开危险冒险 · 生存·二段跳 #VUST",
+      "input": "platformer",
+      "win": "survive",
+      "fail": [
+        "hp"
+      ],
+      "layout": "clusters",
+      "mods": [
+        "doublejump"
+      ],
+      "goodsMotion": "orbit",
+      "hazardMotion": "chase",
+      "seed": 11563949,
+      "reason": "护盾耗尽",
+      "t": 7.98,
+      "hp": 0,
+      "goodsGot": "1/2",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "地下菌林 带核心回家冒险 · 全收集 #XDSK",
+      "input": "dir4",
+      "win": "collect_all",
+      "fail": [
+        "hp",
+        "time"
+      ],
+      "layout": "ring",
+      "mods": [],
+      "goodsMotion": "orbit",
+      "hazardMotion": "chase",
+      "seed": 11635220,
+      "reason": "护盾耗尽",
+      "t": 4.83,
+      "hp": 0,
+      "goodsGot": "2/6",
+      "targets": "0/0",
+      "progress": "2/6"
+    },
+    {
+      "title": "做星门哨站 躲开危险 · 生存·低重力 #JM8X",
+      "input": "platformer",
+      "win": "survive",
+      "fail": [
+        "hp"
+      ],
+      "layout": "grid",
+      "mods": [
+        "lowgrav",
+        "magnet"
+      ],
+      "goodsMotion": "bob",
+      "hazardMotion": "pulse",
+      "seed": 12672609,
+      "reason": "护盾耗尽",
+      "t": 7.12,
+      "hp": 0,
+      "goodsGot": "1/2",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "生长一个万米海沟 带核心回家 · 冲分·场地收缩 #MUCE",
+      "input": "dir8",
+      "win": "score_goal",
+      "fail": [
+        "hp"
+      ],
+      "layout": "corridor",
+      "mods": [
+        "shrink",
+        "pulse"
+      ],
+      "goodsMotion": "static",
+      "hazardMotion": "chase",
+      "seed": 12823070,
+      "reason": "护盾耗尽",
+      "t": 3.92,
+      "hp": 0,
+      "goodsGot": "1/10",
+      "targets": "0/0",
+      "progress": "1/10"
+    },
+    {
+      "title": "生长一个时间裂缝 清除目标冒 · 全收集·低重力 #888W",
+      "input": "platformer",
+      "win": "collect_all",
+      "fail": [
+        "hp",
+        "time"
+      ],
+      "layout": "grid",
+      "mods": [
+        "lowgrav"
+      ],
+      "goodsMotion": "drift",
+      "hazardMotion": "chase",
+      "seed": 13820864,
+      "reason": "护盾耗尽",
+      "t": 13.25,
+      "hp": 0,
+      "goodsGot": "4/5",
+      "targets": "0/0",
+      "progress": "4/5"
+    },
+    {
+      "title": "量子沙漠 在黑暗中 · 运送·危险脉冲 #WI0X",
+      "input": "orbit",
+      "win": "deliver",
+      "fail": [
+        "hp"
+      ],
+      "layout": "corridor",
+      "mods": [
+        "pulse"
+      ],
+      "goodsMotion": "bob",
+      "hazardMotion": "pulse",
+      "seed": 14953281,
+      "reason": "bot_timeout",
+      "t": 56,
+      "hp": 3,
+      "goodsGot": "1/1",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "生长一个午夜灯塔 在黑暗中冒 · 运送 #IKDB",
+      "input": "orbit",
+      "win": "deliver",
+      "fail": [
+        "hp"
+      ],
+      "layout": "corridor",
+      "mods": [],
+      "goodsMotion": "orbit",
+      "hazardMotion": "pulse",
+      "seed": 15982751,
+      "reason": "bot_timeout",
+      "t": 56,
+      "hp": 3,
+      "goodsGot": "1/1",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "做地下菌林 带核心回家冒险 · 生存 #R7ZW",
+      "input": "platformer",
+      "win": "survive",
+      "fail": [
+        "hp"
+      ],
+      "layout": "grid",
+      "mods": [],
+      "goodsMotion": "drift",
+      "hazardMotion": "chase",
+      "seed": 16386620,
+      "reason": "护盾耗尽",
+      "t": 9.17,
+      "hp": 0,
+      "goodsGot": "0/2",
+      "targets": "0/0",
+      "progress": ""
+    },
+    {
+      "title": "生长一个无声雪原 · 生存 #2EO6",
+      "input": "platformer",
+      "win": "survive",
+      "fail": [
+        "hp"
+      ],
+      "layout": "spiral",
+      "mods": [],
+      "goodsMotion": "orbit",
+      "hazardMotion": "pulse",
+      "seed": 18588102,
+      "reason": "护盾耗尽",
+      "t": 7.12,
+      "hp": 0,
+      "goodsGot": "0/1",
+      "targets": "0/0",
+      "progress": ""
+    }
+  ],
+  "htmlSamples": 159,
+  "htmlMin": 31376,
+  "htmlMax": 34027,
+  "mechanicAttempts": 10010,
+  "ok": true,
+  "autoWinRate": 99.23,
+  "uniqueMechanicRate": 100,
+  "uniqueFullRate": 100,
+  "uniqueMechanicCount": 10000,
+  "uniqueFullCount": 10000,
+  "nicheCount": 42,
+  "nicheTotal": 42,
+  "inputsCovered": 7,
+  "winsCovered": 6,
+  "elapsedMs": 4813,
+  "avgMs": 0.481,
+  "engine": "ELBRUS_ATOM_ENGINE v5.71（共享底层原子运行时，非11类玩法模板）",
+  "scope": "本地真实生成+规则引擎自动试玩；不是 1 亿/1 万亿次，也不冒称"
+}

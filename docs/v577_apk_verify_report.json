@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "apkBytes": 54753007,
+  "versionCode": 2822,
+  "versionName": "1.0.0",
+  "package": "su.kombain.app",
+  "embeddedMd5": "5691579bb5227ba0d29aa749ea02a2d3",
+  "distMd5": "5691579bb5227ba0d29aa749ea02a2d3",
+  "embeddedMatches": true,
+  "containsV577": true,
+  "hasAvatarData": true,
+  "autoSwipeService": true,
+  "modelFileCount": 14,
+  "nativeLibs": [
+    "lib/arm64-v8a/libjnidispatch.so",
+    "lib/arm64-v8a/libvosk.so"
+  ],
+  "signed": true,
+  "signerDN": "CN=ELBRUS-1, OU=SelfDev, O=ELBRUS, L=Jinan, ST=Shandong, C=CN"
+}

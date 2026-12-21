@@ -1,0 +1,509 @@
+{
+  "ok": true,
+  "steps": {
+    "buttons": {
+      "left": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": -31.2,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -44.47,
+          "avgY": -4.2,
+          "rawX": 213.03,
+          "rawY": 156.49
+        },
+        "dx": -31.2,
+        "dy": 0
+      },
+      "right": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 31.2,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": 17.93,
+          "avgY": -4.2,
+          "rawX": 275.43,
+          "rawY": 156.49
+        },
+        "dx": 31.2,
+        "dy": 0
+      },
+      "up": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": -24,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -28.2,
+          "rawX": 244.23,
+          "rawY": 132.49
+        },
+        "dx": 0,
+        "dy": -24
+      },
+      "down": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 24,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": 19.8,
+          "rawX": 244.23,
+          "rawY": 180.49
+        },
+        "dx": 0,
+        "dy": 24
+      }
+    },
+    "drag": {
+      "left": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 300.4,
+          "panX": -100,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -112.34,
+          "avgY": -3.98,
+          "rawX": 145.16,
+          "rawY": 146.21
+        },
+        "shiftX": -99.07,
+        "shiftY": 0.22,
+        "expectX": -100,
+        "expectY": 0
+      },
+      "right": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 300.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -12.34,
+          "avgY": -3.98,
+          "rawX": 245.16,
+          "rawY": 146.21
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 300.4,
+          "panX": 100,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": 87.66,
+          "avgY": -3.98,
+          "rawX": 345.16,
+          "rawY": 146.21
+        },
+        "shiftX": 100,
+        "shiftY": 0,
+        "expectX": 100,
+        "expectY": 0
+      },
+      "up": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 300.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -12.34,
+          "avgY": -3.98,
+          "rawX": 245.16,
+          "rawY": 146.21
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": -55,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -59.2,
+          "rawX": 244.23,
+          "rawY": 101.49
+        },
+        "shiftX": -0.93,
+        "shiftY": -55.22,
+        "expectX": 0,
+        "expectY": -55
+      },
+      "down": {
+        "ok": true,
+        "before": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 0,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": -4.2,
+          "rawX": 244.23,
+          "rawY": 156.49
+        },
+        "after": {
+          "n": 121,
+          "w": 515,
+          "h": 321.4,
+          "panX": 0,
+          "panY": 55,
+          "yaw": -0.38,
+          "pitch": 0.15,
+          "zoom": 1,
+          "avgX": -13.27,
+          "avgY": 50.8,
+          "rawX": 244.23,
+          "rawY": 211.49
+        },
+        "shiftX": 0,
+        "shiftY": 55,
+        "expectX": 0,
+        "expectY": 55
+      }
+    },
+    "twoFingerRotate": {
+      "ok": true,
+      "before": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": -0.38,
+        "pitch": 0.15,
+        "zoom": 1,
+        "avgX": -13.27,
+        "avgY": -4.2,
+        "rawX": 244.23,
+        "rawY": 156.49
+      },
+      "afterTwist": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": 0.5232,
+        "pitch": 0.15,
+        "zoom": 1.131,
+        "avgX": -23.7,
+        "avgY": 4.01,
+        "rawX": 233.8,
+        "rawY": 164.7
+      },
+      "afterVertical": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": 0.5232,
+        "pitch": 0.475,
+        "zoom": 1.131,
+        "avgX": -22.22,
+        "avgY": 24.48,
+        "rawX": 235.28,
+        "rawY": 185.17
+      }
+    },
+    "reset": {
+      "ok": true,
+      "state": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": -0.38,
+        "pitch": 0.15,
+        "zoom": 1,
+        "avgX": -13.27,
+        "avgY": -4.2,
+        "rawX": 244.23,
+        "rawY": 156.49
+      }
+    },
+    "openworldKeys": {
+      "ok": true,
+      "detail": {
+        "a": {
+          "ok": true,
+          "delta": -1.51
+        },
+        "d": {
+          "ok": true,
+          "delta": 0.96
+        },
+        "w": {
+          "ok": true,
+          "delta": -1.35
+        },
+        "s": {
+          "ok": true,
+          "delta": 1.27
+        }
+      }
+    }
+  },
+  "report": {
+    "version": "v5.73",
+    "source": "dist/elbrus-1.html",
+    "viewport": {
+      "width": 1200,
+      "height": 720
+    },
+    "nodes": 121,
+    "buttonSummary": {
+      "left": {
+        "ok": true,
+        "dx": -31.2,
+        "dy": 0
+      },
+      "right": {
+        "ok": true,
+        "dx": 31.2,
+        "dy": 0
+      },
+      "up": {
+        "ok": true,
+        "dx": 0,
+        "dy": -24
+      },
+      "down": {
+        "ok": true,
+        "dx": 0,
+        "dy": 24
+      }
+    },
+    "dragSummary": {
+      "left": {
+        "ok": true,
+        "shiftX": -99.07,
+        "shiftY": 0.22,
+        "expectX": -100,
+        "expectY": 0
+      },
+      "right": {
+        "ok": true,
+        "shiftX": 100,
+        "shiftY": 0,
+        "expectX": 100,
+        "expectY": 0
+      },
+      "up": {
+        "ok": true,
+        "shiftX": -0.93,
+        "shiftY": -55.22,
+        "expectX": 0,
+        "expectY": -55
+      },
+      "down": {
+        "ok": true,
+        "shiftX": 0,
+        "shiftY": 55,
+        "expectX": 0,
+        "expectY": 55
+      }
+    },
+    "twoFingerRotate": {
+      "ok": true,
+      "before": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": -0.38,
+        "pitch": 0.15,
+        "zoom": 1,
+        "avgX": -13.27,
+        "avgY": -4.2,
+        "rawX": 244.23,
+        "rawY": 156.49
+      },
+      "afterTwist": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": 0.5232,
+        "pitch": 0.15,
+        "zoom": 1.131,
+        "avgX": -23.7,
+        "avgY": 4.01,
+        "rawX": 233.8,
+        "rawY": 164.7
+      },
+      "afterVertical": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": 0.5232,
+        "pitch": 0.475,
+        "zoom": 1.131,
+        "avgX": -22.22,
+        "avgY": 24.48,
+        "rawX": 235.28,
+        "rawY": 185.17
+      }
+    },
+    "reset": {
+      "ok": true,
+      "state": {
+        "n": 121,
+        "w": 515,
+        "h": 321.4,
+        "panX": 0,
+        "panY": 0,
+        "yaw": -0.38,
+        "pitch": 0.15,
+        "zoom": 1,
+        "avgX": -13.27,
+        "avgY": -4.2,
+        "rawX": 244.23,
+        "rawY": 156.49
+      }
+    },
+    "openworldKeys": {
+      "ok": true,
+      "detail": {
+        "a": {
+          "ok": true,
+          "delta": -1.51
+        },
+        "d": {
+          "ok": true,
+          "delta": 0.96
+        },
+        "w": {
+          "ok": true,
+          "delta": -1.35
+        },
+        "s": {
+          "ok": true,
+          "delta": 1.27
+        }
+      }
+    },
+    "pageErrors": []
+  }
+}

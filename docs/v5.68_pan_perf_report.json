@@ -1,0 +1,89 @@
+{
+  "layout": {
+    "count": 4,
+    "dirs": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "sameRow": true,
+    "evenGap": true,
+    "noHoles": true,
+    "inTopRight": true,
+    "rects": [
+      {
+        "dir": "up",
+        "x": 591,
+        "y": 503.8,
+        "w": 21,
+        "h": 21,
+        "right": 612
+      },
+      {
+        "dir": "down",
+        "x": 614,
+        "y": 503.8,
+        "w": 21,
+        "h": 21,
+        "right": 635
+      },
+      {
+        "dir": "left",
+        "x": 637,
+        "y": 503.8,
+        "w": 21,
+        "h": 21,
+        "right": 658
+      },
+      {
+        "dir": "right",
+        "x": 660,
+        "y": 503.8,
+        "w": 21,
+        "h": 21,
+        "right": 681
+      }
+    ]
+  },
+  "pan": {
+    "panX": 12,
+    "panY": 12,
+    "yawSame": true,
+    "pitchSame": true,
+    "zoomSame": true,
+    "movedRight": 12,
+    "movedDown": 12,
+    "memMovedRight": 12,
+    "memMovedDown": 12,
+    "afterReverse": {
+      "panX": -12,
+      "panY": 0
+    }
+  },
+  "rotate": {
+    "yawChanged": true,
+    "pitchChanged": true,
+    "panUnchanged": true
+  },
+  "wheel": {
+    "zoomChanged": true,
+    "yawUnchanged": true,
+    "pitchUnchanged": true,
+    "panUnchanged": true
+  },
+  "reset": {
+    "panX": 0,
+    "panY": 0,
+    "zoom": 1,
+    "yaw": -0.38,
+    "pitch": 0.15
+  },
+  "selftest": {
+    "ok": true,
+    "total": 176,
+    "failed": [],
+    "ver": "0.01"
+  },
+  "errs": []
+}

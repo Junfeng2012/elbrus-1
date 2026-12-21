@@ -1,0 +1,146 @@
+{
+  "version": "v5.60",
+  "file": "dist/elbrus-2min-promo-v2.mp4",
+  "duration": 120.0,
+  "size": 21663694,
+  "video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "25/1"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "44100",
+    "duration": "120.000000"
+  },
+  "intro_same_as_old": true,
+  "intro_frame_mad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "chapters_new": [
+    "先认识它",
+    "它能做什么",
+    "它自己长大"
+  ],
+  "scenes_new": 8,
+  "removed_chapter_4": true,
+  "tts_rate": "-12%",
+  "speech_rate_slower_than_old": true,
+  "jargon_hits": [],
+  "ending_start": 99.536,
+  "ending_dur": 20.46,
+  "ending_storyboard": [
+    "0.0–1.95s 正面手横持放大手机，屏幕显示应用原始启动加载画面：ЦЕХ-01 / ЭЛЬБРУС-1 / 厄尔布鲁士-1 · 大型机 / 进度条 0→100% / 俄文状态",
+    "2.15–3.50s 加载完成后手缓缓放下手机，手机彻底消失，不再升起",
+    "2.15s 起 机柜逐排逐台启动，真实机房混色指示灯（蓝/青/绿/琥珀/冷白为主，少量红）",
+    "2.15–10.6s 机位始终正面朝前、不横移不偏转，从 1.6m 缓慢升到约 6.75m 俯瞰一望无际的机柜灯海",
+    "10.55–19.1s 片名、免费公开字幕、纯器乐《欢乐颂》署名；下方横线宽度与片名实测宽度精确对齐",
+    "17.98s 终止和弦全城灯海轻亮一下；19.1–20.3s 淡出"
+  ],
+  "ending_frontal_metrics": {
+    "mirror_corr": 0.897,
+    "left_right_mean_diff": 0.1,
+    "horizon_band_ratio": 0.194,
+    "stage_mad_3.6_vs_6.2": 14.7
+  },
+  "ending_fullframe_blocks": {
+    "mean_min": 19.9,
+    "mean_avg": 35.2,
+    "colorful_blocks": 30,
+    "blank_blocks": 0
+  },
+  "ending_led_colors_px": {
+    "counts": {
+      "red": 25,
+      "amber": 19,
+      "green": 319,
+      "cyan": 2870,
+      "blue": 2020
+    },
+    "total": 5253,
+    "red_share": 0.005,
+    "prev_v5.58_red_pixels": 1413
+  },
+  "ending_phone_width_px": {
+    "hand_0.9s": 866,
+    "no_phone_9.8s": 0
+  },
+  "ending_title_line_alignment": {
+    "title_l": 535,
+    "title_r": 1384,
+    "title_cx": 959.5,
+    "line_l": 527,
+    "line_r": 1392,
+    "line_cx": 959.5,
+    "title_w": 849,
+    "line_w": 865
+  },
+  "ending_mad_vs_prev_v5.58": {
+    "6.2": 26.0,
+    "9.8": 28.4
+  },
+  "ending_ocr_hand": "IIbBPYC-1 |                       顾尔布鲁士-1 ， 大型机                      | | KO        7                            i | (| | NPOBEPKA ADPA                                                  42%",
+  "ending_ocr_title": "93JbPPyYCLC-1 | 免费， 公开 ， 给每一个普通人 | 结尾音乐 ”贝多芬《欢乐颁》 | Ludwig van Beethoven — Ode to Joy",
+  "ending_music": "贝多芬《欢乐颂》纯器乐（钢琴 + 小号 + 圆号 + 大号 + 弦乐 + 定音鼓），无仿生人声/男女人声",
+  "ending_audio_env_corr_instrumental": 1.0,
+  "ending_audio_env_corr_prev": 1.0,
+  "ending_audio_rms": 0.115,
+  "music_synth_defs": [
+    "midi",
+    "add",
+    "adsr",
+    "piano",
+    "strings",
+    "horn",
+    "trumpet",
+    "tuba",
+    "timpani",
+    "noise_swell",
+    "relay_click",
+    "reverb_st"
+  ],
+  "music_no_vocal_synth": true,
+  "letter_leak_in_promo": false,
+  "letter_leak_hits": [],
+  "letter_long12_hits": 0,
+  "letter_photo_in_video": false,
+  "evidence_frames": [
+    "dist/v5.60_promo_ending_0.9s_hand.jpg",
+    "dist/v5.60_promo_ending_2.02s_loaded.jpg",
+    "dist/v5.60_promo_ending_2.6s_lowering.jpg",
+    "dist/v5.60_promo_ending_3.6s_front_servers.jpg",
+    "dist/v5.60_promo_ending_6.2s_rising_camera.jpg",
+    "dist/v5.60_promo_ending_9.8s_no_phone.jpg",
+    "dist/v5.60_promo_ending_13.5s_title.jpg",
+    "dist/v5.60_promo_ending_17.9s_finale.jpg",
+    "dist/v5.60_promo_ending_sheet.jpg"
+  ],
+  "checks": {
+    "two_minutes": true,
+    "fhd": true,
+    "fps25": true,
+    "has_aac_audio": true,
+    "three_chapters_no_ch4": true,
+    "intro_same_as_old": true,
+    "slow_rate_no_jargon": true,
+    "ending_frontal_and_fullframe": true,
+    "ending_server_colors_realistic": true,
+    "ending_camera_rises": true,
+    "ending_no_slanted_old_hall": true,
+    "ending_hand_bootscreen_and_ocr": true,
+    "ending_no_phone_after_hand": true,
+    "ending_title_credit_ocr": true,
+    "ending_title_line_aligned": true,
+    "ending_storyboard_source": true,
+    "ending_remade_vs_prev": true,
+    "ending_instrumental_ode": true,
+    "ending_instrumental_same_audio": true,
+    "no_letter_leak": true
+  },
+  "ok": true
+}

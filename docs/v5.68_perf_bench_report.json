@@ -1,0 +1,25 @@
+{
+  "before": {
+    "nodes": 1500,
+    "links": 13283,
+    "memories": 1200,
+    "avgMs": 24.07,
+    "p95Ms": 44.7,
+    "minMs": 20.2,
+    "maxMs": 44.7,
+    "lastDrawMs": null,
+    "hasBatch": false
+  },
+  "after": {
+    "nodes": 1500,
+    "links": 13283,
+    "memories": 1200,
+    "avgMs": 12.74,
+    "p95Ms": 41.7,
+    "minMs": 8.5,
+    "maxMs": 41.7,
+    "lastDrawMs": 9.3,
+    "hasBatch": true
+  },
+  "speedup": 1.89
+}

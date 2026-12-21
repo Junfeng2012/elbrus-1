@@ -1,0 +1,30 @@
+{
+  "id": "git-commit-hygiene",
+  "title": "小步提交与可回滚版本卫生",
+  "domain": "工程",
+  "kind": "skill",
+  "summary": "让每次提交只表达一个可验证改动，保留可回滚点，并在强推前备份分支与记录校验和。",
+  "steps": [
+    "改前先备份关键文件或打本地标签，记录文件哈希。",
+    "一次提交只做一件事，提交信息写清“改了什么 + 验证结果”。",
+    "运行最小回归测试与真实浏览器冒烟测试后再推送。",
+    "需要保持单提交历史时使用 amend 并 force-with-lease，不覆盖他人提交。"
+  ],
+  "tags": [
+    "git",
+    "提交",
+    "回滚",
+    "版本"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/git-commit-hygiene.json",
+  "aliases": [
+    "提交规范",
+    "git怎么提交",
+    "版本回滚",
+    "小步提交",
+    "强推前备份"
+  ]
+}

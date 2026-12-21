@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "dbg": {
+    "title": "星环边境 · 开放世界 · ELBRUS OPEN WORLD",
+    "dbg": false,
+    "canvas": true,
+    "minimap": true,
+    "npc": true,
+    "body": "星环边境 · 开放世界"
+  },
+  "reply": {
+    "type": "ELBRUS_NPC_REPLY",
+    "requestId": "batch_npc_1",
+    "text": "我是 ЭЛЬБРУС-1 的 NPC 形态：由主应用的本机知识桥 + 世界状态 + 对话上下文驱动。不是固定台词贴图。"
+  },
+  "errs": []
+}

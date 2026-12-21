@@ -1,0 +1,32 @@
+{
+  "id": "mitnc-apply",
+  "title": "MITNC-1.0 许可证应用流程",
+  "domain": "法务",
+  "kind": "skill",
+  "summary": "把 MIT + NO CLAUDE（MITNC-1.0）应用到自己的 GitHub 仓库：替换版权行、保留 NO CLAUDE 条款、在 README 标明 source-available 而非 OSI 开源，并保留第三方组件原许可证。",
+  "steps": [
+    "备份现有 LICENSE，避免下载失败时截断文件。",
+    "从 the-shop/mitnc 的 LICENSE 原文复制全文，只替换 Copyright (c) 2026 版权行。",
+    "在 README 写明 SPDX: LicenseRef-MITNC-1.0 与 source-available 属性；不得移除第三方 Vosk/JNA 等原许可证声明。",
+    "提交并推送后检查 GitHub 许可证标签是否显示 Other / custom（预期如此）。"
+  ],
+  "tags": [
+    "MITNC",
+    "许可证",
+    "GitHub",
+    "版权"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/mitnc-apply.json",
+  "aliases": [
+    "反对ai的许可证",
+    "禁止claude",
+    "反anthropic",
+    "mitnc协议",
+    "怎么用MITNC",
+    "最大开源网站协议",
+    "许可证应用"
+  ]
+}

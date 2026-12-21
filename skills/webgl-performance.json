@@ -1,0 +1,30 @@
+{
+  "id": "webgl-performance",
+  "title": "WebGL 渲染性能检查",
+  "domain": "图形",
+  "kind": "skill",
+  "summary": "用最少状态切换与批量绘制保持实时 3D 流畅；先定位绘制调用、分辨率与每帧分配，再优化。",
+  "steps": [
+    "统计每帧 draw call、三角形数与缓冲区上传次数。",
+    "合并静态几何体，按材质与深度分桶，减少逐对象切换 shader/纹理。",
+    "限制 devicePixelRatio 上限，低端设备动态降低渲染分辨率。",
+    "用 requestAnimationFrame 时间差做 dt 钳制，避免后台恢复时物理爆炸。"
+  ],
+  "tags": [
+    "WebGL",
+    "性能",
+    "3D",
+    "渲染"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/webgl-performance.json",
+  "aliases": [
+    "3d卡顿",
+    "三维性能",
+    "帧率优化",
+    "批量绘制",
+    "canvas性能"
+  ]
+}

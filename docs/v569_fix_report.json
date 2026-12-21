@@ -1,0 +1,482 @@
+{
+  "ok": true,
+  "genres": {
+    "做一个未来游戏：轨道塔防，用炮塔守住基地": {
+      "got": "towerdef",
+      "want": "towerdef",
+      "ok": true,
+      "size": 48451
+    },
+    "做一个未来游戏：不要开放世界，做塔防游戏": {
+      "got": "towerdef",
+      "want": "towerdef",
+      "ok": true,
+      "size": 48487
+    },
+    "做一个未来游戏：农田经营，播种收获": {
+      "got": "manage",
+      "want": "manage",
+      "ok": true,
+      "size": 48487
+    },
+    "做一个未来游戏：星海卡牌策略，三路出牌": {
+      "got": "card",
+      "want": "card",
+      "ok": true,
+      "size": 48454
+    },
+    "做一个未来游戏：机甲格斗对决": {
+      "got": "fight",
+      "want": "fight",
+      "ok": true,
+      "size": 48452
+    },
+    "做一个未来游戏：引力球赛，先进三球": {
+      "got": "sport",
+      "want": "sport",
+      "ok": true,
+      "size": 48448
+    },
+    "做一个未来游戏：量子沙漠引力折叠平台跳跃": {
+      "got": "platformer",
+      "want": "platformer",
+      "ok": true,
+      "size": 48488
+    },
+    "做一个未来游戏：星舰弹幕护航": {
+      "got": "shooter",
+      "want": "shooter",
+      "ok": true,
+      "size": 48479
+    },
+    "做一个未来游戏：光路校准解谜": {
+      "got": "puzzle",
+      "want": "puzzle",
+      "ok": true,
+      "size": 48480
+    },
+    "做一个未来游戏：音波共鸣节奏": {
+      "got": "rhythm",
+      "want": "rhythm",
+      "ok": true,
+      "size": 48481
+    },
+    "做一个未来游戏：曲率公路竞速": {
+      "got": "racer",
+      "want": "racer",
+      "ok": true,
+      "size": 48483
+    },
+    "做一个未来游戏：黑洞打捞采集": {
+      "got": "collect",
+      "want": "collect",
+      "ok": true,
+      "size": 48513
+    },
+    "做一个开放世界 3D 游戏：星环边境": {
+      "got": "openworld",
+      "want": "openworld",
+      "ok": true,
+      "size": 51315
+    },
+    "做一款种田游戏": {
+      "got": "manage",
+      "want": "manage",
+      "ok": true,
+      "size": 48474
+    },
+    "做一款卡牌": {
+      "got": "card",
+      "want": "card",
+      "ok": true,
+      "size": 48424
+    },
+    "做一个塔防": {
+      "got": "towerdef",
+      "want": "towerdef",
+      "ok": true,
+      "size": 48429
+    }
+  },
+  "ui": {
+    "creatorModalOpen": true,
+    "previewTitle": "CREATOR / 试玩 · 平行镜海 · 跃迁平台\n× 关闭\n本机创作工坊生成 · 跃迁平台 · 48491 字符 · 单文件离线可运行 · 48491 字符 · 已自动存入我的作品\n保存到我的作品\n下载 HTML\n安装包 APK\n全屏\n关闭",
+    "saveBtn": "保存到我的作品",
+    "hasFullscreen": 1,
+    "saveBtnAfter": "已保存到我的作品 ✓",
+    "storageGateVisible": false,
+    "worksLS": 1,
+    "dialogs": [],
+    "worksTabText": "МАСТЕРСКАЯ / 本机创作工坊 · 游戏 / 照片 / 视频 / 网站\n× 关闭\n做游戏\n做照片\n做视频\n打开网站 / 登录\n我的作品 1\n所有生成过的游戏都会自动保存在本机作品库；关闭预览、刷新或重启应用后仍可点「继续游玩」，不用重新生成。最多保留最近 8 个作品（按生成时间倒序）。\n平行镜海 · 跃迁平台\n跃迁平台 · 48491 字符 · 2026-12-21 21:04\n继续游玩\n删除",
+    "reopenFrame": true,
+    "worksAfterReload": 1,
+    "openWorkAfterReload": true,
+    "frameAfterReload": true
+  },
+  "modes": {
+    "towerdef": {
+      "before": {
+        "mode": "towerdef",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 0,
+        "goal": 18,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 0.39999999999999986,
+        "player": {
+          "x": 204.8,
+          "y": 244.8
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 4,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 0,
+        "foes": 0,
+        "energy": 6.2479999999999976,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 0,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "after": {
+        "mode": "towerdef",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 1,
+        "goal": 18,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 2.9998999999999967,
+        "player": {
+          "x": 204.8,
+          "y": 244.8
+        },
+        "orbs": 0,
+        "enemies": 1,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 2,
+        "pads": 4,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 0,
+        "foes": 0,
+        "energy": 1.859938,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 0,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "ok": true,
+      "errs": [],
+      "mode": "towerdef"
+    },
+    "manage": {
+      "before": {
+        "mode": "manage",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 0,
+        "goal": 12,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 2.299899999999999,
+        "player": {
+          "x": 640,
+          "y": 360
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 12,
+        "plotsReady": 1,
+        "units": 0,
+        "foes": 0,
+        "energy": 6,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 0,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "after": {
+        "mode": "manage",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 1,
+        "goal": 12,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 2.4332999999999987,
+        "player": {
+          "x": 640,
+          "y": 360
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 12,
+        "plotsReady": 0,
+        "units": 0,
+        "foes": 0,
+        "energy": 6,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 0,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "ok": true,
+      "errs": [],
+      "mode": "manage"
+    },
+    "card": {
+      "before": {
+        "mode": "card",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 0,
+        "goal": 12,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 2.2832999999999983,
+        "player": {
+          "x": 256,
+          "y": 410.4
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 2,
+        "foes": 1,
+        "energy": 3.1691349999999856,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 1,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "after": {
+        "mode": "card",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 0,
+        "goal": 12,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 4.783200000000002,
+        "player": {
+          "x": 256,
+          "y": 410.4
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 2,
+        "foes": 3,
+        "energy": 5.544039999999993,
+        "playerHp": 100,
+        "foeHp": null,
+        "hand": 1,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "ok": true,
+      "errs": [],
+      "mode": "card"
+    },
+    "fight": {
+      "after": {
+        "mode": "fight",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 42,
+        "goal": 100,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 4.199799999999994,
+        "player": {
+          "x": 919.2725000000011,
+          "y": 547.2
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 0,
+        "foes": 0,
+        "energy": 6,
+        "playerHp": 76,
+        "foeHp": 58,
+        "hand": 0,
+        "lane": 1,
+        "ball": null,
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "ok": true,
+      "errs": [],
+      "mode": "fight"
+    },
+    "sport": {
+      "after": {
+        "mode": "sport",
+        "started": true,
+        "over": false,
+        "win": false,
+        "score": 0,
+        "goal": 3,
+        "shield": 3,
+        "canvas": [
+          1280,
+          720
+        ],
+        "t": 2.5665999999999976,
+        "player": {
+          "x": 621.0999999999998,
+          "y": 417.59999999999997
+        },
+        "orbs": 0,
+        "enemies": 0,
+        "notes": 0,
+        "platforms": 0,
+        "towers": 0,
+        "pads": 0,
+        "plots": 0,
+        "plotsReady": 0,
+        "units": 0,
+        "foes": 0,
+        "energy": 6,
+        "playerHp": 100,
+        "hand": 0,
+        "lane": 1,
+        "ball": {
+          "x": 992,
+          "y": 418,
+          "vx": 213
+        },
+        "goals": {
+          "p": 0,
+          "a": 0
+        }
+      },
+      "ok": true,
+      "errs": [],
+      "mode": "sport"
+    }
+  },
+  "mobile": {
+    "vw": 800,
+    "vh": 360,
+    "box": {
+      "l": 12,
+      "t": 10.8125,
+      "r": 788,
+      "b": 349.203125,
+      "w": 776,
+      "h": 338.390625
+    },
+    "frame": {
+      "l": 26,
+      "t": 109,
+      "r": 774,
+      "b": 337.203125,
+      "w": 748,
+      "h": 228.203125
+    }
+  },
+  "autoswipe": {
+    "started": true,
+    "advanced": 1,
+    "manualIdx": 2,
+    "pausedMs": 7846,
+    "idxChanged": true
+  },
+  "mailbox": {
+    "visible": true,
+    "text": "ПОЧТА / 邮箱 · 更新了什么\n× 关闭\nv5.69\n修复保存/题材/显示 + 接管滑动 + 连点器 + 独立安装包\n2026-12-21\n修复「保存到应用工坊无效果」：保存按钮直接写入本机「我的作品」，不再每次弹存储授权框；关闭预览、刷新或重启后都能点「继续游玩」。\n修复不同题材生成不正确：新增塔防、经营、卡牌、格斗、球赛 5 类真正可玩的玩法，共 11 类 2D + 3D 开放世界；修正“轨道”误判成竞速的问题。\n修复显示不完"
+  },
+  "errors": []
+}

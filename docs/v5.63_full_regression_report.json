@@ -1,0 +1,141 @@
+{
+  "version": "v5.63",
+  "checks": {
+    "selftest": {
+      "ok": true,
+      "total": 165,
+      "passed": 165,
+      "failed": []
+    },
+    "rootSeeds": {
+      "noFullProgram": true,
+      "globalsAbsent": true,
+      "stage0": {
+        "z": 5,
+        "gx": 1,
+        "gy": 1,
+        "hasMul": true
+      },
+      "stage4": {
+        "z": 8,
+        "gx": 4,
+        "gy": 2
+      },
+      "stage6": {
+        "z": 4,
+        "gx": 0.5,
+        "gy": -2
+      },
+      "stage8": {
+        "sig": 0.8807970779778823,
+        "grad": 1,
+        "hasSigmoid": true
+      },
+      "porter": {
+        "s0": "running",
+        "s4": "run",
+        "s8": "run",
+        "boxes": "box",
+        "happy": "happi",
+        "r0": 2,
+        "r8": 10
+      },
+      "src": {
+        "s0": 478,
+        "s8": 1633,
+        "src0HasMul": false,
+        "src8HasSigmoid": true,
+        "p0HasIng": false,
+        "p8HasAble": true
+      },
+      "cmd": "【原初根种子仓 · 不预置完整程序】当前 v0.01 · 第 0 阶：\n· 标量自动微分根种子：第 0 阶 · 已长出 加法（单个标量 + 一个加法反向节点（初始态））\n· 英文词干根种子：第 0 阶 · 已长出 转小写 / 去末尾复数 s（转小写 + 去末尾复数 s（初始态））\n所有根能力从最初始骨架起步，随应用版本每 +0.01 自行演化生长，不直接内置任何完整程序。\n短指令：/开源 · /开源 微梯度 2 3 · /开源 词干 running · /开源 源码 micrograd",
+      "cmdSrc": "原初根种子 · 标量自动微分（第 0 阶 · v0.01 · 无预置完整实现）：z = x + y（第 0 阶初始种子只有加法节点，乘法节点随版本演化长出） · x=2 y=3 · z=5 · dz/dx=1 · dz/dy=1。后续版本每 +0.01 自行多长出一层节点。",
+      "catalog": [
+        "原初根种子：初始只有标量+加法反向节点，随应用版本逐阶长出乘法/幂/ReLU/减法等（思路致敬 MIT micrograd）",
+        "原初根种子：初始只转小写+去末尾复数s，随应用版本逐阶长出词干规则（思路致敬 MIT Natural）"
+      ],
+      "ok": true
+    },
+    "voiceBridge": {
+      "part1": {
+        "val": "你好",
+        "on": true,
+        "busy": true
+      },
+      "part2": {
+        "val": "你好 世界",
+        "on": true
+      },
+      "final1": {
+        "val": "你好 世界",
+        "on": false,
+        "busy": false,
+        "starts": [
+          "zh-CN"
+        ],
+        "chip": true
+      },
+      "final2": {
+        "val": "前缀 后缀",
+        "on": false
+      },
+      "cancelCheck": {
+        "keep": true,
+        "sameToast": true
+      },
+      "perm": {
+        "toast": "语音识别失败：需要麦克风权限，请在系统设置里允许",
+        "on": false
+      },
+      "unavail": {
+        "toast": "语音识别失败：应用内置离线语音模型未就绪，请重新安装完整 APK",
+        "on": false,
+        "val": ""
+      },
+      "ok": true
+    },
+    "law": {
+      "before": 0,
+      "total": 8,
+      "added": 8,
+      "allValid": true,
+      "hasAmend": true,
+      "lastVer": "v0.09",
+      "ok": true
+    },
+    "evolution": {
+      "infiniteOk": true,
+      "g0": 0,
+      "g1": 600,
+      "params0": 12,
+      "params1": 58,
+      "era0": 1,
+      "era1": 47,
+      "u0": 80.5202,
+      "u1": 114.6653,
+      "ok": true
+    },
+    "audits": {
+      "defects": {
+        "ok": true,
+        "summary": "外部模型网关不稳定：高算力出图先走外部模型接口，遇到 HTTP 429 限流会失败一次，再回退本机自研 CAD 内核并显式标注 LOCAL-CAD AI，不伪造模型结果。,工程图纸是二维 SVG 示意级，不是可施工 / 可制造图纸：没有公差、焊接工艺、热处理、强度校核。,B1 材料叠层晶格每层只有 2–4 个原子示意位置，不是真实晶胞密度，也不是分子动力学模拟。,C 区化学键只画该题代表分子（可控"
+      },
+      "purity": {
+        "ok": true,
+        "score": 100,
+        "hits": []
+      },
+      "precision": {
+        "ok": true,
+        "scale": 0.0001
+      }
+    },
+    "offlineQA": {
+      "text": "太阳光看起来是白的，其实混着红橙黄绿蓝靛紫各种颜色。光穿过大气时，遇到空气分子会被散射，而波长越短的蓝紫光越容易被散开（这叫瑞利散射），蓝光散到整个天空，所以我们抬头看到满天的蓝。\n\n那为什么不是紫色？因为太阳光里紫光本来就少，而且人眼对蓝光更敏感。到了傍晚，阳光斜穿的大气更厚，蓝光大多被散掉了，剩下的红橙光透过来，所以晚霞偏红。",
+      "finish": "selfcore_local",
+      "ok": true
+    }
+  },
+  "errors": [],
+  "allPassed": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "actions-ci-basic",
+  "title": "GitHub Actions 最小 CI 流程",
+  "domain": "工程",
+  "kind": "skill",
+  "summary": "用一个最小 workflow 在 push 和 pull_request 时跑离线优先的检查，缓存依赖并上传失败日志。",
+  "steps": [
+    "在 .github/workflows/ci.yml 定义 on: [push, pull_request]。",
+    "固定 runner 与依赖版本，先跑语法检查，再跑单元/回归测试。",
+    "把失败报告与截图作为 artifact 上传，便于追溯。",
+    "只给 workflow 最小 permissions: contents: read。"
+  ],
+  "tags": [
+    "GitHub Actions",
+    "CI",
+    "自动化",
+    "测试"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/actions-ci-basic.json",
+  "aliases": [
+    "自动构建",
+    "持续集成",
+    "CI流水线",
+    "github actions",
+    "workflow"
+  ]
+}

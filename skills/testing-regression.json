@@ -1,0 +1,30 @@
+{
+  "id": "testing-regression",
+  "title": "回归测试与真实浏览器验收",
+  "domain": "测试",
+  "kind": "skill",
+  "summary": "每次修复都配一条能复现原问题的真实浏览器测试，并验证方向、坐标或状态量的实际变化，而不是只看代码存在。",
+  "steps": [
+    "先写一个真实页面测试，用可量化指标证明修复前后差异。",
+    "覆盖反例与边界：四个方向、重置、旋转、无 pageerror。",
+    "运行内置自检与上一版本全量回归，保存 JSON 报告与截图。",
+    "把测试脚本、报告与证据截图一起入库，保证可重复运行。"
+  ],
+  "tags": [
+    "测试",
+    "回归",
+    "Playwright",
+    "验收"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/testing-regression.json",
+  "aliases": [
+    "回归测试",
+    "自动化测试",
+    "浏览器测试",
+    "playwright",
+    "验收测试"
+  ]
+}

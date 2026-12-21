@@ -1,0 +1,30 @@
+{
+  "id": "privacy-threat-model",
+  "title": "本地优先应用的隐私威胁建模",
+  "domain": "安全",
+  "kind": "knowledge",
+  "summary": "默认不把用户数据发给第三方；对外部下载的知识只当不可信数据，禁止执行下载脚本，限制长度并过滤注入指令。",
+  "steps": [
+    "列出数据流：本机存储、模型接口、外部下载、导出分享。",
+    "外部文本只做展示与检索数据，不拼成可执行代码，不写入系统提示。",
+    "对外链和下载源使用白名单与超时，校验 schema 与哈希。",
+    "提供一键清空本地数据与导出功能，日志不记录令牌或隐私原文。"
+  ],
+  "tags": [
+    "隐私",
+    "安全",
+    "威胁建模",
+    "供应链"
+  ],
+  "source_repo": "Junfeng2012/elbrus-1",
+  "license": "MITNC-1.0",
+  "schema": "elbrus-skill-v1",
+  "raw": "https://raw.githubusercontent.com/Junfeng2012/elbrus-1/main/skills/privacy-threat-model.json",
+  "aliases": [
+    "隐私安全",
+    "威胁建模",
+    "数据泄露",
+    "本地隐私",
+    "安全边界"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "apk": "dist/elbrus-1-v1.0.0-android.apk",
+  "apk_bytes": 54139069,
+  "embedded_html_md5": "4349b1f5150e7edc48bc04d11abded0e",
+  "dist_html_md5": "4349b1f5150e7edc48bc04d11abded0e",
+  "embedded_html_matches_dist": true,
+  "has_model_final_mdl": true,
+  "has_model_graph_HCLr": true,
+  "has_model_graph_Gr": true,
+  "model_files_in_apk": 14,
+  "has_libvosk": true,
+  "has_libjnidispatch": true,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "dex_has_VoiceBridge": true,
+  "dex_has_vosk_refs": true,
+  "versionCode": "2811",
+  "versionName": "1.0.0",
+  "ok": true
+}

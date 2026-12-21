@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "top_dot_is_round_6px_not_square_tofu",
+      "ok": true,
+      "detail": {
+        "w": 6,
+        "h": 6,
+        "br": "50%",
+        "bg": "rgb(183, 183, 183)"
+      }
+    },
+    {
+      "name": "top_version_has_AI_prefix",
+      "ok": true,
+      "detail": {
+        "dot": {
+          "w": 6,
+          "h": 6,
+          "br": "50%",
+          "bg": "rgb(183, 183, 183)"
+        },
+        "before": "\"AI \"",
+        "ver": "v0.01",
+        "nameDisp": "block",
+        "nameW": 62.546875,
+        "tlW": 131.078125,
+        "tlX": 376.5,
+        "topScroll": 800,
+        "topClient": 800
+      }
+    },
+    {
+      "name": "top_ai_name_shown_without_overflow",
+      "ok": true,
+      "detail": {
+        "dot": {
+          "w": 6,
+          "h": 6,
+          "br": "50%",
+          "bg": "rgb(183, 183, 183)"
+        },
+        "before": "\"AI \"",
+        "ver": "v0.01",
+        "nameDisp": "block",
+        "nameW": 62.546875,
+        "tlW": 131.078125,
+        "tlX": 376.5,
+        "topScroll": 800,
+        "topClient": 800
+      }
+    },
+    {
+      "name": "pan_normal_up",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": -45.599999999999994,
+        "px": 0,
+        "py": -45.599999999999994
+      }
+    },
+    {
+      "name": "pan_normal_down",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": 31.200000000000003,
+        "px": 0,
+        "py": 31.2
+      }
+    },
+    {
+      "name": "pan_normal_left",
+      "ok": true,
+      "detail": {
+        "dx": -31.19999999999999,
+        "dy": 0,
+        "px": -31.2,
+        "py": 0
+      }
+    },
+    {
+      "name": "pan_normal_right",
+      "ok": true,
+      "detail": {
+        "dx": 31.19999999999999,
+        "dy": 0,
+        "px": 31.2,
+        "py": 0
+      }
+    },
+    {
+      "name": "pan_flipped_canvas_visual_up",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": 31.200000000000003,
+        "px": 0,
+        "py": 31.2
+      }
+    },
+    {
+      "name": "pan_flipped_canvas_visual_down",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": -31.2,
+        "px": 0,
+        "py": -31.2
+      }
+    },
+    {
+      "name": "pan_flipped_canvas_visual_left",
+      "ok": true,
+      "detail": {
+        "dx": 31.19999999999999,
+        "dy": 0,
+        "px": 31.2,
+        "py": 0
+      }
+    },
+    {
+      "name": "pan_flipped_canvas_visual_right",
+      "ok": true,
+      "detail": {
+        "dx": -31.19999999999999,
+        "dy": 0,
+        "px": -31.2,
+        "py": 0
+      }
+    },
+    {
+      "name": "touch_pan_up",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": -24
+      }
+    },
+    {
+      "name": "touch_pan_down",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "dy": 24
+      }
+    },
+    {
+      "name": "touch_pan_left",
+      "ok": true,
+      "detail": {
+        "dx": -24,
+        "dy": 0
+      }
+    },
+    {
+      "name": "touch_pan_right",
+      "ok": true,
+      "detail": {
+        "dx": 24,
+        "dy": 0
+      }
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-22T02:10:11.767Z",
+  "finishedAt": "2026-12-22T02:10:23.141Z"
+}
